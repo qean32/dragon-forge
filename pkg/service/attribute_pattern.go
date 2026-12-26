@@ -3,9 +3,9 @@ package service
 import (
 	"google.golang.org/grpc"
 
-	attribute "dfforge/gen/api/attribute"
-	"dfforge/pkg/client"
-	"dfforge/pkg/model"
+	attribute "dragonforge/gen/api/attribute"
+	"dragonforge/pkg/client"
+	"dragonforge/pkg/model"
 )
 
 type AttributePatternService struct {

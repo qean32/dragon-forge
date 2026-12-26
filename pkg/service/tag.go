@@ -3,9 +3,9 @@ package service
 import (
 	"google.golang.org/grpc"
 
-	tag "dfforge/gen/api/tag"
-	"dfforge/pkg/client"
-	"dfforge/pkg/model"
+	tag "dragonforge/gen/api/tag"
+	"dragonforge/pkg/client"
+	"dragonforge/pkg/model"
 )
 
 type TagService struct {

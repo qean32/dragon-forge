@@ -3,9 +3,9 @@ package service
 import (
 	"google.golang.org/grpc"
 
-	complited "dfforge/gen/api/complited"
-	"dfforge/pkg/client"
-	"dfforge/pkg/model"
+	complited "dragonforge/gen/api/complited"
+	"dragonforge/pkg/client"
+	"dragonforge/pkg/model"
 )
 
 type ComplitedService struct {

@@ -5,7 +5,7 @@ import (
 
 	"google.golang.org/grpc"
 
-	"dfforge/gen/api/attribute"
+	"dragonforge/gen/api/attribute"
 )
 
 type AttributeClient struct {

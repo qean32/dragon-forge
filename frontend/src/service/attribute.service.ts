@@ -1,7 +1,7 @@
-import { Create, Update, Delete, Get, GetList } from '../../bindings/dfforge/pkg/service/attributeservice';
+import { Create, Update, Delete, Get, GetList } from '../../bindings/dragonforge/pkg/service/attributeservice';
 import type { Attribute } from '@/model';
 import { DEFAULT_TAKE, validateId } from './base.service';
-import { ListResult } from '../../bindings/dfforge/pkg/service';
+import { ListResult } from '../../bindings/dragonforge/pkg/service';
 
 export interface AttributeFilters {
     skip?: number;

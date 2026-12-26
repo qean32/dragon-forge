@@ -1,6 +1,6 @@
-import { Create, Get, GetList, Update, Delete } from '../../bindings/dfforge/pkg/service/cardservice';
-import type { FileUploadInput, ListResult, UpdateInput } from '../../bindings/dfforge/pkg/service/index';
-import type { Card } from '../../bindings/dfforge/pkg/model/models';
+import { Create, Get, GetList, Update, Delete } from '../../bindings/dragonforge/pkg/service/cardservice';
+import type { FileUploadInput, ListResult, UpdateInput } from '../../bindings/dragonforge/pkg/service/index';
+import type { Card } from '../../bindings/dragonforge/pkg/model/models';
 import { toUploadInput } from '@/lib/func';
 import { DEFAULT_TAKE, validateId } from './base.service';
 import { CardFormSchema } from '@/model';

@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from 'react';
-import type { ListResult } from '../../../bindings/dfforge/pkg/service';
+import type { ListResult } from '../../../bindings/dragonforge/pkg/service';
 import { useDynamicPagination, type BaseParam } from '@/lib/hook';
 import type { IdType } from '@/model';
 import { Button } from '../ui';

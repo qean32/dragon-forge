@@ -5,7 +5,7 @@ import (
 
 	"google.golang.org/grpc"
 
-	card "dfforge/gen/api/card"
+	card "dragonforge/gen/api/card"
 )
 
 type CardClient struct {

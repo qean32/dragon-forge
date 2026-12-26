@@ -4,10 +4,10 @@ import {
     Delete,
     Get,
     GetList,
-} from '../../bindings/dfforge/pkg/service/attributepatternservice';
+} from '../../bindings/dragonforge/pkg/service/attributepatternservice';
 import type { AttributePattern } from '@/model';
 import { DEFAULT_TAKE, validateId } from './base.service';
-import { ListResult } from '../../bindings/dfforge/pkg/service';
+import { ListResult } from '../../bindings/dragonforge/pkg/service';
 
 export interface AttributePatternFilters {
     skip?: number;

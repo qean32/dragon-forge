@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import type { IdType } from '@/model';
-import type { ListResult } from '../../../bindings/dfforge/pkg/service';
+import type { ListResult } from '../../../bindings/dragonforge/pkg/service';
 import { useGetRequest } from './use-get-request';
 
 export function useMutationRequest<T extends IdType>(fetch: () => Promise<ListResult<T>>) {

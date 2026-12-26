@@ -5,7 +5,7 @@ import (
 
 	"google.golang.org/grpc"
 
-	user "dfforge/gen/api/user"
+	user "dragonforge/gen/api/user"
 )
 
 type UserClient struct {

@@ -5,8 +5,8 @@ import {
     Logout,
     ResetPassword,
     ChangePassword,
-} from '../../bindings/dfforge/pkg/service/authservice';
-import type { AuthResult } from '../../bindings/dfforge/pkg/service';
+} from '../../bindings/dragonforge/pkg/service/authservice';
+import type { AuthResult } from '../../bindings/dragonforge/pkg/service';
 import {
     AuthFormSchema,
     ChangePasswordFormSchema,

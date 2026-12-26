@@ -3,9 +3,9 @@ package service
 import (
 	"google.golang.org/grpc"
 
-	comment "dfforge/gen/api/comment"
-	"dfforge/pkg/client"
-	"dfforge/pkg/model"
+	comment "dragonforge/gen/api/comment"
+	"dragonforge/pkg/client"
+	"dragonforge/pkg/model"
 )
 
 type CommentService struct {

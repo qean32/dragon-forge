@@ -1,6 +1,6 @@
-import { Create, GetList, Delete } from '../../bindings/dfforge/pkg/service/tagservice';
-import type { Tag } from '../../bindings/dfforge/pkg/model/models';
-import type { ListResult } from '../../bindings/dfforge/pkg/service';
+import { Create, GetList, Delete } from '../../bindings/dragonforge/pkg/service/tagservice';
+import type { Tag } from '../../bindings/dragonforge/pkg/model/models';
+import type { ListResult } from '../../bindings/dragonforge/pkg/service';
 import { validateId } from './base.service';
 
 export class TagService {

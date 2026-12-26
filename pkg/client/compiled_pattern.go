@@ -5,7 +5,7 @@ import (
 
 	"google.golang.org/grpc"
 
-	complited "dfforge/gen/api/complited"
+	complited "dragonforge/gen/api/complited"
 )
 
 type ComplitedClient struct {

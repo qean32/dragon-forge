@@ -1,4 +1,4 @@
-import type { ListResult } from '../../bindings/dfforge/pkg/service';
+import type { ListResult } from '../../bindings/dragonforge/pkg/service';
 
 export const DEFAULT_TAKE = 20;
 

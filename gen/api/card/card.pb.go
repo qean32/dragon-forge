@@ -7,20 +7,19 @@
 package card
 
 import (
-	category "dfforge/gen/api/category"
-	comment "dfforge/gen/api/comment"
-	complited "dfforge/gen/api/complited"
-	file "dfforge/gen/api/file"
-	tag "dfforge/gen/api/tag"
-	user "dfforge/gen/api/user"
-	reflect "reflect"
-	sync "sync"
-	unsafe "unsafe"
-
+	category "dragonforge/gen/api/category"
+	comment "dragonforge/gen/api/comment"
+	complited "dragonforge/gen/api/complited"
+	file "dragonforge/gen/api/file"
+	tag "dragonforge/gen/api/tag"
+	user "dragonforge/gen/api/user"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
+	reflect "reflect"
+	sync "sync"
+	unsafe "unsafe"
 )
 
 const (
@@ -222,7 +221,7 @@ type CreateRequest struct {
 	state                        protoimpl.MessageState `protogen:"open.v1"`
 	CategoryId                   int32                  `protobuf:"varint,1,opt,name=category_id,json=categoryId,proto3" json:"category_id,omitempty"`
 	SubCategoryId                int32                  `protobuf:"varint,2,opt,name=sub_category_id,json=subCategoryId,proto3" json:"sub_category_id,omitempty"`
-	AttributePatternId           *int32                 `protobuf:"varint,3,opt,name=attribute_pattern_id,json=AttributePatternId,proto3,oneof" json:"attribute_pattern_id,omitempty"`
+	AttributePatternId           *int32                 `protobuf:"varint,3,opt,name=attribute_pattern_id,json=attributePatternId,proto3,oneof" json:"attribute_pattern_id,omitempty"`
 	Name                         string                 `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
 	Subtitle                     string                 `protobuf:"bytes,5,opt,name=subtitle,proto3" json:"subtitle,omitempty"`
 	Description                  string                 `protobuf:"bytes,6,opt,name=description,proto3" json:"description,omitempty"`
@@ -832,7 +831,7 @@ const file_card_proto_rawDesc = "" +
 	"\x06Delete\x12\x13.card.DeleteRequest\x1a\x16.google.protobuf.Empty\x12#\n" +
 	"\x03Get\x12\x10.card.GetRequest\x1a\n" +
 	".card.Card\x126\n" +
-	"\aGetList\x12\x14.card.GetListRequest\x1a\x15.card.GetListResponseB\x1bZ\x19dfforge/gen/api/card;cardb\x06proto3"
+	"\aGetList\x12\x14.card.GetListRequest\x1a\x15.card.GetListResponseB\x1fZ\x1ddragonforge/gen/api/card;cardb\x06proto3"
 
 var (
 	file_card_proto_rawDescOnce sync.Once

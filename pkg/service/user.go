@@ -3,9 +3,9 @@ package service
 import (
 	"google.golang.org/grpc"
 
-	user "dfforge/gen/api/user"
-	"dfforge/pkg/client"
-	"dfforge/pkg/model"
+	user "dragonforge/gen/api/user"
+	"dragonforge/pkg/client"
+	"dragonforge/pkg/model"
 )
 
 type UserService struct {

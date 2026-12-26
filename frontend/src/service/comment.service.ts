@@ -1,5 +1,5 @@
-import { Create, Delete } from '../../bindings/dfforge/pkg/service/commentservice';
-import type { FileUploadInput } from '../../bindings/dfforge/pkg/service/index';
+import { Create, Delete } from '../../bindings/dragonforge/pkg/service/commentservice';
+import type { FileUploadInput } from '../../bindings/dragonforge/pkg/service/index';
 import type { Comment, CommentFormSchema } from '@/model';
 import { toUploadInput } from '@/lib/func';
 import { validateId } from './base.service';

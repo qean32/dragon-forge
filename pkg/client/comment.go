@@ -5,7 +5,7 @@ import (
 
 	"google.golang.org/grpc"
 
-	comment "dfforge/gen/api/comment"
+	comment "dragonforge/gen/api/comment"
 )
 
 type CommentClient struct {

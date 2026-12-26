@@ -6,29 +6,29 @@
 import { Call as $Call, CancellablePromise as $CancellablePromise } from "@wailsio/runtime";
 
 export function Delete(): $CancellablePromise<void> {
-    return $Call.ByID(2274894468);
+    return $Call.ByID(3318108371);
 }
 
 export function Load(): $CancellablePromise<[string, string]> {
-    return $Call.ByID(2072612591);
+    return $Call.ByID(1083776644);
 }
 
 export function LoadAccess(): $CancellablePromise<string> {
-    return $Call.ByID(3096860093);
+    return $Call.ByID(3892534334);
 }
 
 export function LoadRefresh(): $CancellablePromise<string> {
-    return $Call.ByID(612055122);
+    return $Call.ByID(753360111);
 }
 
 export function Save(accessToken: string, refreshToken: string): $CancellablePromise<void> {
-    return $Call.ByID(515658978, accessToken, refreshToken);
+    return $Call.ByID(3384569765, accessToken, refreshToken);
 }
 
 export function UpdateAccess(accessToken: string): $CancellablePromise<void> {
-    return $Call.ByID(3742743360, accessToken);
+    return $Call.ByID(490914359, accessToken);
 }
 
 export function UpdateRefresh(refreshToken: string): $CancellablePromise<void> {
-    return $Call.ByID(3606411501, refreshToken);
+    return $Call.ByID(802078424, refreshToken);
 }

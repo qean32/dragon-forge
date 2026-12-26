@@ -5,7 +5,7 @@ import (
 
 	"google.golang.org/grpc"
 
-	category "dfforge/gen/api/category"
+	category "dragonforge/gen/api/category"
 )
 
 type CategoryClient struct {

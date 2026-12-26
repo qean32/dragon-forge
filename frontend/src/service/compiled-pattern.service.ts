@@ -1,7 +1,7 @@
-import { Create, Update, Delete, Get, GetList } from '../../bindings/dfforge/pkg/service/complitedservice';
+import { Create, Update, Delete, Get, GetList } from '../../bindings/dragonforge/pkg/service/complitedservice';
 import type { CompiledPattern } from '@/model';
 import { DEFAULT_TAKE, validateId } from './base.service';
-import { ListResult } from '../../bindings/dfforge/pkg/service';
+import { ListResult } from '../../bindings/dragonforge/pkg/service';
 
 export interface CompiledPatternFilters {
     skip?: number;

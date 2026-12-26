@@ -5,7 +5,7 @@ import (
 
 	"google.golang.org/grpc"
 
-	tag "dfforge/gen/api/tag"
+	tag "dragonforge/gen/api/tag"
 )
 
 type TagClient struct {

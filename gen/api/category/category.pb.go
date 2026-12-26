@@ -7,14 +7,13 @@
 package category
 
 import (
-	attribute "dfforge/gen/api/attribute"
-	reflect "reflect"
-	sync "sync"
-	unsafe "unsafe"
-
+	attribute "dragonforge/gen/api/attribute"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
+	reflect "reflect"
+	sync "sync"
+	unsafe "unsafe"
 )
 
 const (
@@ -28,7 +27,7 @@ type Category struct {
 	state              protoimpl.MessageState      `protogen:"open.v1"`
 	Id                 int32                       `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	Name               string                      `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	AttributePatternId *int32                      `protobuf:"varint,5,opt,name=attribute_pattern_id,json=AttributePatternId,proto3,oneof" json:"attribute_pattern_id,omitempty"`
+	AttributePatternId *int32                      `protobuf:"varint,5,opt,name=attribute_pattern_id,json=attributePatternId,proto3,oneof" json:"attribute_pattern_id,omitempty"`
 	SubCategories      []*SubCategory              `protobuf:"bytes,3,rep,name=sub_categories,json=subCategories,proto3" json:"sub_categories,omitempty"`
 	AttributePattern   *attribute.AttributePattern `protobuf:"bytes,9,opt,name=attribute_pattern,json=attributePattern,proto3" json:"attribute_pattern,omitempty"`
 	unknownFields      protoimpl.UnknownFields
@@ -208,7 +207,7 @@ type UpdateRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Id                 int32                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	Name               string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	AttributePatternId *int32                 `protobuf:"varint,5,opt,name=attribute_pattern_id,json=AttributePatternId,proto3,oneof" json:"attribute_pattern_id,omitempty"`
+	AttributePatternId *int32                 `protobuf:"varint,5,opt,name=attribute_pattern_id,json=attributePatternId,proto3,oneof" json:"attribute_pattern_id,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -676,7 +675,7 @@ const file_category_proto_rawDesc = "" +
 	"\tCreateSub\x12\x1a.category.CreateSubRequest\x1a\x15.category.SubCategory\x12>\n" +
 	"\tUpdateSub\x12\x1a.category.UpdateSubRequest\x1a\x15.category.SubCategory\x128\n" +
 	"\x06GetSub\x12\x17.category.GetSubRequest\x1a\x15.category.SubCategory\x12?\n" +
-	"\tDeleteSub\x12\x1a.category.DeleteSubRequest\x1a\x16.google.protobuf.EmptyB#Z!dfforge/gen/api/category;categoryb\x06proto3"
+	"\tDeleteSub\x12\x1a.category.DeleteSubRequest\x1a\x16.google.protobuf.EmptyB'Z%dragonforge/gen/api/category;categoryb\x06proto3"
 
 var (
 	file_category_proto_rawDescOnce sync.Once

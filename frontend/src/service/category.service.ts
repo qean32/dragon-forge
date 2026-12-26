@@ -8,9 +8,9 @@ import {
     UpdateSub,
     GetSub,
     DeleteSub,
-} from '../../bindings/dfforge/pkg/service/categoryservice';
-import type { Category, SubCategory } from '../../bindings/dfforge/pkg/model/models';
-import type { ListResult } from '../../bindings/dfforge/pkg/service';
+} from '../../bindings/dragonforge/pkg/service/categoryservice';
+import type { Category, SubCategory } from '../../bindings/dragonforge/pkg/model/models';
+import type { ListResult } from '../../bindings/dragonforge/pkg/service';
 import { validateId } from './base.service';
 
 export class CategoryService {

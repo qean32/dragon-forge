@@ -3,10 +3,10 @@ package service
 import (
 	"google.golang.org/grpc"
 
-	card "dfforge/gen/api/card"
-	file "dfforge/gen/api/file"
-	"dfforge/pkg/client"
-	"dfforge/pkg/model"
+	card "dragonforge/gen/api/card"
+	file "dragonforge/gen/api/file"
+	"dragonforge/pkg/client"
+	"dragonforge/pkg/model"
 )
 
 type CardService struct {

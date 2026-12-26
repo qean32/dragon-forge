@@ -1,5 +1,5 @@
 import z from "zod";
-import { FileUploadInput } from "../../../bindings/dfforge/pkg/service";
+import { FileUploadInput } from "../../../bindings/dragonforge/pkg/service";
 import { description, name, subtitle, tags } from "./core";
 
 export type FileValue = File | FileUploadInput | string;

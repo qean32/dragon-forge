@@ -1,14 +1,14 @@
 package service
 
 import (
-	attribute "dfforge/gen/api/attribute"
-	card "dfforge/gen/api/card"
-	category "dfforge/gen/api/category"
-	comment "dfforge/gen/api/comment"
-	complited "dfforge/gen/api/complited"
-	tag "dfforge/gen/api/tag"
-	user "dfforge/gen/api/user"
-	"dfforge/pkg/model"
+	attribute "dragonforge/gen/api/attribute"
+	card "dragonforge/gen/api/card"
+	category "dragonforge/gen/api/category"
+	comment "dragonforge/gen/api/comment"
+	complited "dragonforge/gen/api/complited"
+	tag "dragonforge/gen/api/tag"
+	user "dragonforge/gen/api/user"
+	"dragonforge/pkg/model"
 )
 
 func cardToModel(c *card.Card) model.Card {

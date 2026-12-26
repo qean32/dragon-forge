@@ -8,8 +8,8 @@ import (
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 
-	"dfforge/pkg/client"
-	"dfforge/pkg/service"
+	"dragonforge/pkg/client"
+	"dragonforge/pkg/service"
 )
 
 //go:embed all:frontend/dist

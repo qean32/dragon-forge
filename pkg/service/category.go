@@ -3,9 +3,9 @@ package service
 import (
 	"google.golang.org/grpc"
 
-	category "dfforge/gen/api/category"
-	"dfforge/pkg/client"
-	"dfforge/pkg/model"
+	category "dragonforge/gen/api/category"
+	"dragonforge/pkg/client"
+	"dragonforge/pkg/model"
 )
 
 type CategoryService struct {
