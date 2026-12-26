@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import * as React from 'react';
 import { Hint, HintContent, HintTrigger } from '@/component/ui/hint';
 import { cn } from '@/lib/func';
@@ -10,13 +11,7 @@ export interface SidebarItemProps {
     href?: string;
 }
 
-export const SidebarItem = ({
-    icon,
-    label,
-    active = false,
-    onClick,
-    href,
-}: SidebarItemProps) => {
+export const SidebarItem = ({ icon, label, active = false, onClick, href }: SidebarItemProps) => {
     const className = cn(
         'relative flex h-11 w-11 items-center justify-center rounded-xl',
         'transition-colors duration-200',
@@ -25,18 +20,13 @@ export const SidebarItem = ({
         active && 'bg-dragon/10 text-dragon-text-primary',
     );
 
-    const initials = React.useMemo(
-        () => label.trim().slice(0, 2).toUpperCase(),
-        [label],
-    );
+    const initials = React.useMemo(() => label.trim().slice(0, 2).toUpperCase(), [label]);
 
     const content = (
         <>
             <span className="flex h-5 w-5 items-center justify-center" aria-hidden="true">
                 {icon ?? (
-                    <span className="text-md font-semibold leading-none tracking-tight">
-                        {initials}
-                    </span>
+                    <span className="text-md font-semibold leading-none tracking-tight">{initials}</span>
                 )}
             </span>
             {active && (
@@ -52,24 +42,24 @@ export const SidebarItem = ({
         <Hint className="w-fit" positioning={{ placement: 'right', gutter: '0px' }}>
             <HintTrigger>
                 {href ? (
-                    <a
-                        href={href}
-                        onClick={onClick}
+                    <Link
+                        to={href}
                         aria-label={label}
                         aria-current={active ? 'page' : undefined}
                         className={className}
                     >
                         {content}
-                    </a>
+                    </Link>
                 ) : (
-                    <div
+                    <button
+                        type="button"
                         onClick={onClick}
                         aria-label={label}
                         aria-current={active ? 'page' : undefined}
                         className={className}
                     >
                         {content}
-                    </div>
+                    </button>
                 )}
             </HintTrigger>
             <HintContent>{label}</HintContent>

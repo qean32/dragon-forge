@@ -1,9 +1,6 @@
 package service
 
 import (
-	"context"
-	"time"
-
 	"google.golang.org/grpc"
 
 	card "dfforge/gen/api/card"
@@ -11,8 +8,6 @@ import (
 	"dfforge/pkg/client"
 	"dfforge/pkg/model"
 )
-
-const rpcTimeout = 10 * time.Second
 
 type CardService struct {
 	client *client.CardClient
@@ -23,21 +18,13 @@ func NewCardService(conn *grpc.ClientConn, tokens *TokenService) *CardService {
 	return &CardService{client: client.NewCardClient(conn), tokens: tokens}
 }
 
-func (s *CardService) accessToken() (string, error) {
-	token, err := s.tokens.LoadAccess()
-	if err != nil {
-		return "", toErrDTO(err)
-	}
-	return token, nil
-}
-
 func (s *CardService) Create(in CreateInput) (model.Card, error) {
-	token, err := s.accessToken()
+	token, err := s.tokens.accessToken()
 	if err != nil {
 		return model.Card{}, err
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	label, err := fileFromUpload(in.Label)
@@ -69,7 +56,7 @@ func (s *CardService) Create(in CreateInput) (model.Card, error) {
 }
 
 func (s *CardService) Get(id int32) (model.Card, error) {
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	res, err := s.client.Get(ctx, id)
@@ -79,18 +66,13 @@ func (s *CardService) Get(id int32) (model.Card, error) {
 	return cardToModel(res), nil
 }
 
-type ListResult struct {
-	Data  []any `json:"data"`
-	Total int32 `json:"total"`
-}
-
-func (s *CardService) GetList(skip, take int32, categoryId, subCategoryId, authorId *int32, search *string, tagIds []int32) (ListResult, error) {
-	token, err := s.accessToken()
+func (s *CardService) GetList(skip, take int32, categoryId, subCategoryId, authorId *int32, search *string, tagIds []int32) (ListResult[model.Card], error) {
+	token, err := s.tokens.accessToken()
 	if err != nil {
-		return ListResult{}, err
+		return ListResult[model.Card]{}, err
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	res, err := s.client.GetList(ctx, token, &card.GetListRequest{
@@ -103,30 +85,18 @@ func (s *CardService) GetList(skip, take int32, categoryId, subCategoryId, autho
 		TagIds:        tagIds,
 	})
 	if err != nil {
-		out := ListResult{Data: make([]any, 0)}
-		if res != nil {
-			out.Total = res.GetTotal()
-		}
-		return out, toErrDTO(err)
+		return ListResult[model.Card]{Data: []model.Card{}, Total: res.GetTotal()}, toErrDTO(err)
 	}
-
-	out := ListResult{
-		Data:  make([]any, 0, len(res.GetData())),
-		Total: res.GetTotal(),
-	}
-	for _, c := range res.GetData() {
-		out.Data = append(out.Data, cardToModel(c))
-	}
-	return out, nil
+	return mapList(res.GetData(), res.GetTotal(), cardToModel), nil
 }
 
 func (s *CardService) Update(in UpdateInput) (model.Card, error) {
-	token, err := s.accessToken()
+	token, err := s.tokens.accessToken()
 	if err != nil {
 		return model.Card{}, err
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	pb := &card.UpdateRequest{
@@ -168,12 +138,12 @@ func (s *CardService) Update(in UpdateInput) (model.Card, error) {
 }
 
 func (s *CardService) Delete(id int32) error {
-	token, err := s.accessToken()
+	token, err := s.tokens.accessToken()
 	if err != nil {
 		return err
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 	return toErrDTO(s.client.Delete(ctx, token, id))
 }

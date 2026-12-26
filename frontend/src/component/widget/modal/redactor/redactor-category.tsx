@@ -1,3 +1,4 @@
+import { EditorStatus } from './editor-status';
 import { useId } from 'react';
 import { useGetRequest } from '@/lib/hook';
 import type { Category } from '@/model';
@@ -6,14 +7,12 @@ import { CategoryForm } from '@/component/widget/form/modal/category';
 import { categoryService } from '@/service';
 import { DialogShell } from '@/component/core';
 
-type Mode = (typeof modeEnum)['create'] | (typeof modeEnum)['update'];
-
-interface Props {
-    mode: Mode;
+type Props = (
+    { mode: modeEnum.create; categoryId?: never } | { mode: modeEnum.update; categoryId: number }
+) & {
     onClose: () => void;
     onSuccess?: (category: Category) => void;
-    categoryId?: number;
-}
+};
 
 export const RedactorCategoryModal = (props: Props) => {
     const { mode, onClose, onSuccess } = props;
@@ -21,24 +20,20 @@ export const RedactorCategoryModal = (props: Props) => {
 
     const categoryId = mode === modeEnum.update ? props.categoryId : undefined;
 
-    const { result: category, loading } = useGetRequest<{ id: number }, Category>({
+    const {
+        result: category,
+        loading,
+        error,
+        refetch,
+    } = useGetRequest<{ id: number }, Category>({
         fetch: (d) => categoryService.get(d.id),
-        params: { id: categoryId! },
+        params: { id: categoryId ?? 0 },
         enabled: mode === modeEnum.update,
     });
 
     if (mode === modeEnum.update && (loading || !category)) {
-        return (
-            <div
-                role="status"
-                aria-live="polite"
-                className="flex items-center justify-center py-10 text-text-secondary"
-            >
-                Загрузка…
-            </div>
-        );
+        return <EditorStatus error={error} retry={refetch} onClose={onClose} />;
     }
-    console.log(category)
 
     return (
         <DialogShell
@@ -53,9 +48,9 @@ export const RedactorCategoryModal = (props: Props) => {
                 defaultValues={
                     mode === modeEnum.update && category
                         ? {
-                            name: category.name,
-                            AttributePatternId: category.attributePattern?.id ?? null,
-                        }
+                              name: category.name,
+                              AttributePatternId: category.attributePattern?.id ?? null,
+                          }
                         : undefined
                 }
                 onSuccess={onSuccess}

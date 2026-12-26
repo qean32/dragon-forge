@@ -3,7 +3,7 @@ import { FormProvider } from 'react-hook-form';
 import { Button, FormSectionTitle, TextInput } from '@/component/ui';
 import { cn, handleRequest, toast_ } from '@/lib/func';
 import { useMyForm } from '@/lib/hook';
-import { ChangePasswordFormSchema, ChangePasswordSchema } from '@/model';
+import { ChangePasswordSchema } from '@/model';
 import { authService } from '@/service';
 
 interface Props {
@@ -13,7 +13,7 @@ interface Props {
 export const ChangePasswordForm = ({ className }: Props) => {
     const [saved, setSaved] = React.useState(false);
 
-    const { form, submitHandler } = useMyForm<ChangePasswordFormSchema>({
+    const { form, submitHandler } = useMyForm({
         schema: ChangePasswordSchema,
         submitCallBack: async (data) => {
             await handleRequest({
@@ -57,11 +57,7 @@ export const ChangePasswordForm = ({ className }: Props) => {
 
     return (
         <FormProvider {...form}>
-            <form
-                onSubmit={submitHandler}
-                className={cn('flex flex-col gap-2', className)}
-                noValidate
-            >
+            <form onSubmit={submitHandler} className={cn('flex flex-col gap-2', className)} noValidate>
                 <section className="flex flex-col gap-4">
                     <FormSectionTitle>Новый пароль</FormSectionTitle>
                     <TextInput

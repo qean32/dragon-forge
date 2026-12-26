@@ -3,19 +3,20 @@ import { useHint } from './context';
 
 export interface HintTriggerProps {
     children: React.ReactNode;
-    asChild?: boolean;
 }
 
-export const HintTrigger = ({ children, asChild }: HintTriggerProps) => {
+export const HintTrigger = ({ children }: HintTriggerProps) => {
     const { setOpen } = useHint();
-    const Comp = asChild ? React.Fragment : 'button';
 
     return (
-        <Comp
+        <span
+            className="inline-flex"
+            onFocus={() => setOpen(true)}
+            onBlur={() => setOpen(false)}
             onMouseEnter={() => setOpen(true)}
             onMouseLeave={() => setOpen(false)}
         >
             {children}
-        </Comp>
+        </span>
     );
 };

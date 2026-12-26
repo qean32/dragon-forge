@@ -2,7 +2,8 @@ import { cn } from '@/lib/func';
 
 const IMAGES = Array.from(
     { length: 8 },
-    (_, i) => `https://raw.githubusercontent.com/qean32/RebornPhoenix/refs/heads/main/public/img/carousel-item-4.jpg`,
+    () =>
+        `https://raw.githubusercontent.com/qean32/RebornPhoenix/refs/heads/main/public/img/carousel-item-4.jpg`,
 );
 
 interface Props {
@@ -11,10 +12,7 @@ interface Props {
 }
 
 export const Carousel = ({ className, images = IMAGES }: Props) => (
-    <div
-        aria-hidden="true"
-        className={cn('overflow-hidden', className)}
-    >
+    <div aria-hidden="true" className={cn('overflow-hidden', className)}>
         <div className="carousel w-[200%] bg-dark py-4 motion-reduce:animate-none">
             {[0, 1].map((row) => (
                 <div

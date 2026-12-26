@@ -1,16 +1,9 @@
 import { useCallback } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { cn, getLogout } from '@/lib/func';
+import { useLocation } from 'react-router-dom';
+import { cn } from '@/lib/func';
 import { SidebarItem } from './sidebar-item';
-import {
-    ArrowIcon,
-    BookIcon,
-    CommunityIcon,
-    ForgeIcon,
-    HomeIcon,
-    LogoIcon,
-} from '@/assets/icon';
-import { useBack } from '@/lib/hook';
+import { ArrowIcon, BookIcon, CommunityIcon, ForgeIcon, HomeIcon, LogoIcon } from '@/assets/icon';
+import { useBack, useLogout } from '@/lib/hook';
 import { ProfileAvatar } from '@/component/ui/profile/profile-avatar';
 
 interface Props {
@@ -19,7 +12,7 @@ interface Props {
 
 const MAIN_NAV = [
     { href: '/', label: 'Главная', Icon: HomeIcon },
-    { href: '/about', label: 'about', Icon: ForgeIcon },
+    { href: '/about', label: 'О проекте', Icon: ForgeIcon },
     { href: '/community', label: 'Сообщество', Icon: CommunityIcon },
     { href: '/catalog', label: 'Каталог', Icon: BookIcon },
 ] as const;
@@ -32,16 +25,14 @@ const ADMIN_NAV = [
 ] as const;
 
 export const Sidebar = ({ className }: Props) => {
-    const navigate = useNavigate();
     const { pathname } = useLocation();
     const goBack = useBack();
 
     const isActive = useCallback(
-        (path: string) =>
-            path === '/' ? pathname === '/' : pathname.startsWith(path),
+        (path: string) => (path === '/' ? pathname === '/' : pathname.startsWith(path)),
         [pathname],
     );
-    const logout = getLogout();
+    const logout = useLogout();
 
     return (
         <aside
@@ -66,23 +57,18 @@ export const Sidebar = ({ className }: Props) => {
                         key={href}
                         icon={<Icon />}
                         label={label}
-                        onClick={() => navigate(href)}
+                        href={href}
                         active={isActive(href)}
                     />
                 ))}
 
                 {ADMIN_NAV.map(({ href, label }) => (
-                    <SidebarItem
-                        key={href}
-                        label={label}
-                        onClick={() => navigate(href)}
-                        active={isActive(href)}
-                    />
+                    <SidebarItem key={href} label={label} href={href} active={isActive(href)} />
                 ))}
             </nav>
 
             <div className="flex shrink-0 flex-col items-center gap-2">
-                <SidebarItem icon={<LogoIcon />} label="Настройки" onClick={logout} />
+                <SidebarItem icon={<LogoIcon />} label="Выйти" onClick={logout} />
                 <ProfileAvatar size="xs" />
             </div>
         </aside>

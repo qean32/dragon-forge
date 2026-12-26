@@ -1,0 +1,97 @@
+import { listAll } from '@/service/base.service';
+import { ManagementList } from './management-list';
+import { useCallback } from 'react';
+import { Layout } from '@/component/core';
+import { Button, CompiledPatternCard, StatBadge, PageHeader } from '@/component/ui';
+import { useMutationRequest } from '@/lib/hook';
+import { CompiledPatternLoading, ConfirmModal, RedactorCompiledPatternModal } from '@/component/widget';
+import { handleRequest, toast_ } from '@/lib/func';
+import type { CompiledPattern } from '@/model';
+import { modeEnum } from '@/config';
+import { useAttributeStore, useModal } from '@/store';
+import { compiledPatternService } from '@/service';
+
+export const CompiledPatterns = () => {
+    const { open, close } = useModal();
+    const refetch = useAttributeStore((state) => state.refetch);
+
+    const {
+        items: patterns,
+        loading,
+        error,
+        actions: { refetch: retry, deleteItem, pushItem, updateItem },
+    } = useMutationRequest(() => listAll(compiledPatternService.list));
+
+    const handleCreate = useCallback(() => {
+        open(RedactorCompiledPatternModal, {
+            mode: modeEnum.create,
+            onSuccess: pushItem,
+        });
+    }, [open, pushItem]);
+
+    const handleUpdate = useCallback(
+        (pattern: CompiledPattern) => {
+            open(RedactorCompiledPatternModal, {
+                compiledPatternId: pattern.id,
+                mode: modeEnum.update,
+                onSuccess: updateItem,
+            });
+        },
+        [open, updateItem],
+    );
+
+    const handleDelete = useCallback(
+        (pattern: CompiledPattern) => {
+            open(ConfirmModal, {
+                title: `Удалить заполненный набор #${pattern.id}?`,
+                variant: 'danger',
+                onConfirm: async () => {
+                    await handleRequest({
+                        data: { id: pattern.id },
+                        fetch: (d) => compiledPatternService.delete(d.id),
+                        callback: () => {
+                            deleteItem(pattern);
+                            toast_('Заполненный набор удалён');
+                        },
+                    });
+                    close();
+                    refetch();
+                },
+            });
+        },
+        [open, close, deleteItem, refetch],
+    );
+
+    return (
+        <Layout
+            breadcrumbs={[
+                { label: 'Главная', href: '/' },
+                { label: 'Заполненные наборы', href: '/complited' },
+            ]}
+        >
+            <PageHeader
+                title="Заполненные наборы"
+                description="Управление заполненными наборами атрибутов: создание, редактирование и удаление."
+                actions={
+                    <div className="flex flex-wrap items-center gap-2">
+                        <Button onClick={handleCreate}>Добавить набор</Button>
+                        <StatBadge label="Наборов" value={patterns.length} />
+                    </div>
+                }
+            />
+
+            <ManagementList
+                className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
+                items={patterns}
+                loading={loading}
+                error={error}
+                retry={retry}
+                Loading={CompiledPatternLoading}
+            >
+                {(pattern) => (
+                    <CompiledPatternCard pattern={pattern} onUpdate={handleUpdate} onDelete={handleDelete} />
+                )}
+            </ManagementList>
+        </Layout>
+    );
+};

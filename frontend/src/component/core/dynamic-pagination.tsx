@@ -1,89 +1,68 @@
-import type * as React from 'react';
-import { Fragment } from 'react';
-import { cn } from '@/lib/func';
+import type { ComponentType, ReactNode } from 'react';
+import type { ListResult } from '../../../bindings/dfforge/pkg/service';
 import { useDynamicPagination, type BaseParam } from '@/lib/hook';
 import type { IdType } from '@/model';
 import { Button } from '../ui';
 import { NoFoundNotification } from '../widget';
 
-interface Props<
-    ItemType extends IdType,
-    ParamsType extends object,
-    ResultType extends object,
-> {
+interface Props<T extends IdType, P extends object> {
     className?: string;
-
-    renderItem: (item: ItemType) => React.ReactNode;
-    fatchFn: (param: ParamsType & BaseParam) => Promise<ResultType>;
-    param: ParamsType & BaseParam;
-
-    totalKey?: keyof ResultType & string;
-
-    Loading: React.ComponentType;
-    ErrorNotification: React.ComponentType<{ error?: unknown }>;
-    EndNotification?: React.ComponentType;
+    renderItem: (item: T) => ReactNode;
+    fetchFn: (param: P & BaseParam) => Promise<ListResult<T>>;
+    param: P & BaseParam;
+    onTotal?: (count: number | null) => void;
+    Loading: ComponentType;
+    ErrorNotification: ComponentType<{ onRetry: () => void }>;
+    EndNotification?: ComponentType;
 }
 
-export const DynamicPagination = <
-    ItemType extends IdType,
-    ParamsType extends object,
-    ResultType extends object,
->({
+export function DynamicPagination<T extends IdType, P extends object>(props: Props<T, P>) {
+    // При смене фильтра сбрасываем смещение и игнорируем ответы для прежнего списка.
+    return <PageList key={JSON.stringify(props.param)} {...props} />;
+}
+
+function PageList<T extends IdType, P extends object>({
     className,
     renderItem,
-    fatchFn,
+    fetchFn,
     param,
+    onTotal,
+    Loading,
     ErrorNotification,
-    totalKey = "total" as keyof ResultType & string,
     EndNotification,
-}: Props<ItemType, ParamsType, ResultType>) => {
-    const { result, loading, end, next, error } = useDynamicPagination<
-        ItemType,
-        ParamsType & BaseParam,
-        any,
-        typeof totalKey
-    >({
-        fn: fatchFn,
-        param,
-        totalKey,
-    });
+}: Props<T, P>) {
+    const { result, loading, end, next, error } = useDynamicPagination({ fn: fetchFn, param, onTotal });
+    const empty = result.length === 0;
 
-    const items = result ?? [];
-    const isEmpty = items.length === 0;
-    const showNext = !end;
+    if (empty && loading) return <Loading />;
+    if (empty && !error) return <NoFoundNotification message="Ничего не найдено!" />;
 
     return (
         <>
-            <div className={cn(className)} aria-busy={loading}>
-                {items.length > 0 && (
-                    <>
-                        {items.map((item) => (
-                            <Fragment key={item.id}>{renderItem(item)}</Fragment>
-                        ))}
-                    </>
-                )}
-
-                {showNext && (
-                    <Button
-                        type="button"
-                        className="mt-5"
-                        size="lg"
-                        variant="secondary"
-                        onClick={next}
-                        disabled={loading}
-                    >
-                        Дальше
-                    </Button>
-                )}
-            </div>
-
-            {isEmpty && !loading && !error && (
-                <NoFoundNotification message={"Ничего не найденно!"} />
+            <ul className={className} aria-busy={loading}>
+                {result.map((item) => {
+                    const content = renderItem(item);
+                    return content == null ? null : (
+                        <li className="min-w-0" key={item.id}>
+                            {content}
+                        </li>
+                    );
+                })}
+            </ul>
+            {error && <ErrorNotification onRetry={next} />}
+            {!end && !error && (
+                <Button
+                    type="button"
+                    className="mt-5"
+                    size="lg"
+                    variant="secondary"
+                    onClick={next}
+                    disabled={loading}
+                >
+                    Дальше
+                </Button>
             )}
-
-            {error && <ErrorNotification error={error} />}
-
-            {end && !isEmpty && EndNotification && <EndNotification />}
+            {end && EndNotification && <EndNotification />}
         </>
     );
-};
+}

@@ -6,14 +6,15 @@ import {
     ResetPassword,
     ChangePassword,
 } from '../../bindings/dfforge/pkg/service/authservice';
-import type { User } from '../../bindings/dfforge/pkg/model/models';
-import { AuthFormSchema, ChangePasswordFormSchema, RegistrationFormSchema, ResetPasswordFormSchema } from '@/model';
+import type { AuthResult } from '../../bindings/dfforge/pkg/service';
+import {
+    AuthFormSchema,
+    ChangePasswordFormSchema,
+    RegistrationFormSchema,
+    ResetPasswordFormSchema,
+} from '@/model';
 
-export interface AuthResult {
-    accessToken: string;
-    refreshToken: string;
-    user: User;
-}
+export type { AuthResult };
 
 export class AuthService {
     registration(data: RegistrationFormSchema): Promise<AuthResult> {

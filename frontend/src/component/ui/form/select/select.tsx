@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useFormContext } from 'react-hook-form';
+import { useFormContext, useWatch } from 'react-hook-form';
 import { ChevronDownIcon } from '@/assets/icon';
 import { cn } from '@/lib/func';
 import { Option, type OptionItem } from './option';
@@ -38,23 +38,17 @@ export const Select = ({
     anyLabel = 'Любой',
     disabled = false,
 }: Props) => {
-    const { setValue } = useFormContext();
+    const { setValue, control } = useFormContext<Record<string, number | null>>();
 
-    const isControlled = valueProp !== undefined;
-
-    const [innerValue, setInnerValue] = React.useState<number>(() =>
-        toNumber(defaultValue),
+    const fieldValue = useWatch({ control, name });
+    const value = toNumber(
+        valueProp !== undefined ? valueProp : fieldValue === undefined ? defaultValue : fieldValue,
     );
-
-    const value = isControlled ? toNumber(valueProp) : innerValue;
     const isChanged = value !== ANY_VALUE;
 
     const { open, state, triggerRef, toggleMenu, closeMenu, panelProps } = useSelect();
 
-    const optionMap = React.useMemo(
-        () => new Map(options.map((o) => [Number(o.value), o])),
-        [options],
-    );
+    const optionMap = React.useMemo(() => new Map(options.map((o) => [Number(o.value), o])), [options]);
 
     const selectedLabel = React.useMemo(() => {
         if (value === ANY_VALUE) return anyLabel;
@@ -63,7 +57,6 @@ export const Select = ({
 
     const handleSelect = React.useCallback(
         (val: number) => {
-            if (!isControlled) setInnerValue(val);
             onChange?.(val);
             setValue(name, val === ANY_VALUE ? null : val, {
                 shouldValidate: true,
@@ -71,7 +64,7 @@ export const Select = ({
             });
             closeMenu();
         },
-        [isControlled, onChange, setValue, name, closeMenu],
+        [onChange, setValue, name, closeMenu],
     );
 
     const panelId = React.useId();
@@ -92,7 +85,7 @@ export const Select = ({
                     type="button"
                     onClick={toggleMenu}
                     disabled={disabled}
-                    aria-haspopup="listbox"
+                    aria-label={title + ': ' + (selectedLabel || 'Не выбрано')}
                     aria-expanded={open}
                     aria-controls={open ? panelId : undefined}
                     className={cn(
@@ -119,7 +112,8 @@ export const Select = ({
                     <div
                         {...panelProps}
                         id={panelId}
-                        role="listbox"
+                        role="group"
+                        aria-label={title}
                         className={cn(
                             'absolute z-50 flex max-h-[40vh] flex-col gap-1 overflow-y-auto rounded-xl bg-dark-primary p-1.5',
                             'shadow-[0_5px_6px_rgba(220,38,38,0.020)]',

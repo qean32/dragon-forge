@@ -3,8 +3,8 @@ import { TextInput, FormActions } from '@/component/ui';
 import { cn, handleRequest, toast_ } from '@/lib/func';
 import { useMyForm } from '@/lib/hook';
 import { tagService } from '@/service';
-import { TagsFormSchema, TagsSchema, type Tag } from '@/model';
-import { useTags } from '@/store';
+import { TagsSchema, type Tag } from '@/model';
+import { useTagsStore } from '@/store';
 
 interface Props {
     className?: string;
@@ -13,8 +13,8 @@ interface Props {
 }
 
 export const TagForm = ({ className, onClose, onSuccess }: Props) => {
-    const { refetch } = useTags()
-    const { form, submitHandler } = useMyForm<TagsFormSchema>({
+    const refetch = useTagsStore((state) => state.refetch);
+    const { form, submitHandler } = useMyForm({
         schema: TagsSchema,
         submitCallBack: async (data) => {
             await handleRequest({
@@ -24,7 +24,7 @@ export const TagForm = ({ className, onClose, onSuccess }: Props) => {
                     toast_('Тег создан');
                     onSuccess?.(created);
                     onClose();
-                    refetch()
+                    refetch();
                 },
             });
         },
@@ -41,7 +41,7 @@ export const TagForm = ({ className, onClose, onSuccess }: Props) => {
                     placeholder="Например: Фэнтези"
                     maxLength={60}
                 />
-                <FormActions onCancel={onClose} />
+                <FormActions isSubmitting={form.formState.isSubmitting} onCancel={onClose} />
             </form>
         </FormProvider>
     );

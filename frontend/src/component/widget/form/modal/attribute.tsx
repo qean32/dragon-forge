@@ -5,7 +5,7 @@ import { AttributeFormSchema, AttributeSchema, type Attribute } from '@/model';
 import { handleRequest, toast_, cn } from '@/lib/func';
 import { modeEnum } from '@/config';
 import { attributeService } from '@/service';
-import { useAttributes } from '@/store';
+import { useAttributeStore } from '@/store';
 
 interface Props {
     defaultValues?: AttributeFormSchema;
@@ -25,9 +25,9 @@ export const AttributeForm = ({
     onClose,
 }: Props) => {
     const isUpdate = mode === modeEnum.update;
-    const { refetch } = useAttributes()
+    const refetch = useAttributeStore((state) => state.refetch);
 
-    const { form, submitHandler } = useMyForm<AttributeFormSchema>({
+    const { form, submitHandler } = useMyForm({
         schema: AttributeSchema,
         submitCallBack: async (data) => {
             if (isUpdate && statId == null) {
@@ -53,7 +53,7 @@ export const AttributeForm = ({
                     toast_(isUpdate ? 'Атрибут обновлён' : 'Атрибут создан');
                     onSuccess?.(attribute);
                     onClose?.();
-                    refetch()
+                    refetch();
                 },
             });
         },
@@ -62,23 +62,9 @@ export const AttributeForm = ({
 
     return (
         <FormProvider {...form}>
-            <form
-                onSubmit={submitHandler}
-                className={cn('flex flex-col gap-6 flex-1', className)}
-                noValidate
-            >
-                <TextInput
-                    noError
-                    name="name"
-                    label="Название атрибута"
-                    placeholder="Например, Сила"
-                />
-                <TextInput
-                    noError
-                    name="formulaName"
-                    label="Имя формулы"
-                    placeholder="Например, strength"
-                />
+            <form onSubmit={submitHandler} className={cn('flex flex-col gap-6 flex-1', className)} noValidate>
+                <TextInput noError name="name" label="Название атрибута" placeholder="Например, Сила" />
+                <TextInput noError name="formulaName" label="Имя формулы" placeholder="Например, strength" />
                 <TextArea
                     onError
                     name="description"
@@ -93,12 +79,15 @@ export const AttributeForm = ({
                     placeholder="Например: Сила * 2 + Ловкость"
                 />
                 <p className="text-sm text-text-muted/70 leading-relaxed">
-                    Если формула не задана — атрибут заполняется вручную при
-                    создании карточки. Если задана — значение вычисляется
-                    автоматически из других атрибутов набора.
+                    Если формула не задана — атрибут заполняется вручную при создании карточки. Если задана —
+                    значение вычисляется автоматически из других атрибутов набора.
                 </p>
 
-                <FormActions submitLabel={isUpdate ? 'Обновить' : 'Создать'} onCancel={onClose} />
+                <FormActions
+                    isSubmitting={form.formState.isSubmitting}
+                    submitLabel={isUpdate ? 'Обновить' : 'Создать'}
+                    onCancel={onClose}
+                />
             </form>
         </FormProvider>
     );

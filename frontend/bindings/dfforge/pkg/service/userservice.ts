@@ -17,7 +17,7 @@ export function Get(id: number): $CancellablePromise<model$0.User> {
     return $Call.ByID(2937051201, id);
 }
 
-export function GetList(skip: number, take: number, search: string | null): $CancellablePromise<$models.ListResult> {
+export function GetList(skip: number, take: number, search: string | null): $CancellablePromise<$models.ListResult<model$0.User>> {
     return $Call.ByID(3362057037, skip, take, search);
 }
 

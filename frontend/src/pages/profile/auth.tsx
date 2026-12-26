@@ -19,6 +19,7 @@ export const Auth = () => {
                 <div className="grid">
                     <section
                         aria-hidden={!isLogin}
+                        {...(!isLogin && { inert: '' })}
                         className={cn(
                             'col-start-1 row-start-1 flex flex-col gap-4',
                             'transition-[opacity,transform] duration-300 ease-out',
@@ -28,16 +29,17 @@ export const Auth = () => {
                         )}
                     >
                         <header className="flex flex-col gap-1 text-center">
-                            <Title size="md">Вход</Title>
-                            <p className="text-sm text-dragon-text-muted">
-                                Войдите, чтобы продолжить
-                            </p>
+                            <Title as="h1" size="md">
+                                Вход
+                            </Title>
+                            <p className="text-sm text-dragon-text-muted">Войдите, чтобы продолжить</p>
                         </header>
                         <AuthForm onSwitch={toRegister} />
                     </section>
 
                     <section
                         aria-hidden={isLogin}
+                        {...(isLogin && { inert: '' })}
                         className={cn(
                             'col-start-1 row-start-1 flex flex-col gap-4',
                             'transition-[opacity,transform] duration-300 ease-out',
@@ -47,10 +49,10 @@ export const Auth = () => {
                         )}
                     >
                         <header className="flex flex-col gap-1 text-center">
-                            <Title size="md">Регистрация</Title>
-                            <p className="text-sm text-dragon-text-muted">
-                                Создайте аккаунт, чтобы начать
-                            </p>
+                            <Title as="h1" size="md">
+                                Регистрация
+                            </Title>
+                            <p className="text-sm text-dragon-text-muted">Создайте аккаунт, чтобы начать</p>
                         </header>
                         <RegistrationForm onSwitch={toLogin} />
                     </section>

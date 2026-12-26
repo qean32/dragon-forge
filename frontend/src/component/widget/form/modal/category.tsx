@@ -5,12 +5,10 @@ import { useMyForm } from '@/lib/hook';
 import { categoryService } from '@/service';
 import { handleRequest, toast_ } from '@/lib/func';
 import { modeEnum } from '@/config';
-import { useCategories } from '@/store';
-
-type Mode = (typeof modeEnum)['create'] | (typeof modeEnum)['update'];
+import { useCategoriesStore } from '@/store';
 
 interface Props {
-    mode?: Mode;
+    mode?: modeEnum;
     categoryId?: number;
     defaultValues?: Partial<CategoryFormSchema>;
     onClose: () => void;
@@ -24,9 +22,9 @@ export const CategoryForm = ({
     onClose,
     onSuccess,
 }: Props) => {
-    const { refetch } = useCategories();
+    const refetch = useCategoriesStore((state) => state.refetch);
 
-    const { form, submitHandler } = useMyForm<CategoryFormSchema>({
+    const { form, submitHandler } = useMyForm({
         schema: CategorySchema,
         defaultValues,
         submitCallBack: async (data) => {
@@ -34,18 +32,10 @@ export const CategoryForm = ({
                 data,
                 fetch: (d) =>
                     mode === modeEnum.update
-                        ? categoryService.update(
-                            categoryId!,
-                            d.name,
-                            d.AttributePatternId ?? null,
-                        )
+                        ? categoryService.update(categoryId!, d.name, d.AttributePatternId ?? null)
                         : categoryService.create(d.name),
                 callback: (r) => {
-                    toast_(
-                        mode === modeEnum.update
-                            ? 'Категория обновлена'
-                            : 'Категория создана',
-                    );
+                    toast_(mode === modeEnum.update ? 'Категория обновлена' : 'Категория создана');
                     onSuccess?.(r);
                     onClose();
                     refetch();
@@ -66,7 +56,11 @@ export const CategoryForm = ({
                     maxLength={60}
                 />
                 <SelectAttributePattern />
-                <FormActions onCancel={onClose} />
+                <FormActions
+                    submitLabel={mode === modeEnum.update ? 'Обновить' : 'Создать'}
+                    isSubmitting={form.formState.isSubmitting}
+                    onCancel={onClose}
+                />
             </form>
         </FormProvider>
     );

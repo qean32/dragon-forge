@@ -1,17 +1,12 @@
-import {
-    Create,
-    Delete,
-} from '../../bindings/dfforge/pkg/service/commentservice';
+import { Create, Delete } from '../../bindings/dfforge/pkg/service/commentservice';
 import type { FileUploadInput } from '../../bindings/dfforge/pkg/service/index';
 import type { Comment, CommentFormSchema } from '@/model';
 import { toUploadInput } from '@/lib/func';
-import { BaseService, validateId } from './base.service';
+import { validateId } from './base.service';
 
-export class CommentService extends BaseService {
+export class CommentService {
     async create(data: CommentFormSchema & { cardId: number }): Promise<Comment> {
-        const uploaded = data.files?.length
-            ? await Promise.all(data.files.map(toUploadInput))
-            : [];
+        const uploaded = data.files?.length ? await Promise.all(data.files.map(toUploadInput)) : [];
 
         const files: FileUploadInput[] = uploaded
             .filter((v): v is Exclude<typeof v, string> => typeof v !== 'string')

@@ -3,7 +3,7 @@ import { FormProvider } from 'react-hook-form';
 import { Button, FormSectionTitle, TextInput } from '@/component/ui';
 import { cn, handleRequest, toast_ } from '@/lib/func';
 import { useMyForm } from '@/lib/hook';
-import { ResetPasswordFormSchema, ResetPasswordSchema } from '@/model';
+import { ResetPasswordSchema } from '@/model';
 import { authService } from '@/service';
 
 interface Props {
@@ -13,7 +13,7 @@ interface Props {
 export const ResetPasswordForm = ({ className }: Props) => {
     const [sent, setSent] = React.useState(false);
 
-    const { form, submitHandler } = useMyForm<ResetPasswordFormSchema>({
+    const { form, submitHandler } = useMyForm({
         schema: ResetPasswordSchema,
         submitCallBack: async (data) => {
             await handleRequest({
@@ -36,13 +36,10 @@ export const ResetPasswordForm = ({ className }: Props) => {
                     role="status"
                     className="rounded-xl border border-dragon-magic/40 bg-dragon-magic/10 p-5"
                 >
-                    <p className="text-sm font-semibold text-text-primary">
-                        Письмо отправлено
-                    </p>
+                    <p className="text-sm font-semibold text-text-primary">Письмо отправлено</p>
                     <p className="mt-1 text-sm leading-relaxed text-text-secondary">
-                        Если такой email зарегистрирован, на него придёт ссылка
-                        для сброса пароля. Проверьте папку «Спам», если письма
-                        нет в течение пары минут.
+                        Если такой email зарегистрирован, на него придёт ссылка для сброса пароля. Проверьте
+                        папку «Спам», если письма нет в течение пары минут.
                     </p>
                 </div>
                 <Button
@@ -61,11 +58,7 @@ export const ResetPasswordForm = ({ className }: Props) => {
 
     return (
         <FormProvider {...form}>
-            <form
-                onSubmit={submitHandler}
-                className={cn('flex flex-col gap-2', className)}
-                noValidate
-            >
+            <form onSubmit={submitHandler} className={cn('flex flex-col gap-2', className)} noValidate>
                 <section className="flex flex-col gap-4">
                     <FormSectionTitle>Email</FormSectionTitle>
                     <TextInput

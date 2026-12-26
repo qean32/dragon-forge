@@ -1,8 +1,6 @@
 package service
 
 import (
-	"context"
-
 	"google.golang.org/grpc"
 
 	category "dfforge/gen/api/category"
@@ -19,21 +17,13 @@ func NewCategoryService(conn *grpc.ClientConn, tokens *TokenService) *CategorySe
 	return &CategoryService{client: client.NewCategoryClient(conn), tokens: tokens}
 }
 
-func (s *CategoryService) accessToken() (string, error) {
-	token, err := s.tokens.LoadAccess()
-	if err != nil {
-		return "", toErrDTO(err)
-	}
-	return token, nil
-}
-
 func (s *CategoryService) Create(name string) (model.Category, error) {
-	token, err := s.accessToken()
+	token, err := s.tokens.accessToken()
 	if err != nil {
 		return model.Category{}, err
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	res, err := s.client.Create(ctx, token, name)
@@ -44,12 +34,12 @@ func (s *CategoryService) Create(name string) (model.Category, error) {
 }
 
 func (s *CategoryService) Update(id int32, name string, AttributePatternId *int32) (model.Category, error) {
-	token, err := s.accessToken()
+	token, err := s.tokens.accessToken()
 	if err != nil {
 		return model.Category{}, err
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	res, err := s.client.Update(ctx, token, &category.UpdateRequest{
@@ -64,7 +54,7 @@ func (s *CategoryService) Update(id int32, name string, AttributePatternId *int3
 }
 
 func (s *CategoryService) Get(id int32) (model.Category, error) {
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	res, err := s.client.Get(ctx, id)
@@ -74,40 +64,35 @@ func (s *CategoryService) Get(id int32) (model.Category, error) {
 	return categoryToModel(res), nil
 }
 
-func (s *CategoryService) GetList() (ListResult, error) {
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+func (s *CategoryService) GetList() (ListResult[model.Category], error) {
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	res, err := s.client.GetList(ctx, &category.GetListRequest{})
 	if err != nil {
-		return ListResult{Data: make([]any, 0)}, toErrDTO(err)
+		return ListResult[model.Category]{Data: []model.Category{}, Total: 0}, toErrDTO(err)
 	}
-
-	out := make([]any, 0, len(res.GetData()))
-	for _, c := range res.GetData() {
-		out = append(out, categoryToModel(c))
-	}
-	return ListResult{Data: out}, nil
+	return mapList(res.GetData(), 0, categoryToModel), nil
 }
 
 func (s *CategoryService) Delete(id int32) error {
-	token, err := s.accessToken()
+	token, err := s.tokens.accessToken()
 	if err != nil {
 		return err
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 	return toErrDTO(s.client.Delete(ctx, token, id))
 }
 
 func (s *CategoryService) CreateSub(categoryId int32, name string) (model.SubCategory, error) {
-	token, err := s.accessToken()
+	token, err := s.tokens.accessToken()
 	if err != nil {
 		return model.SubCategory{}, err
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	res, err := s.client.CreateSub(ctx, token, &category.CreateSubRequest{
@@ -121,12 +106,12 @@ func (s *CategoryService) CreateSub(categoryId int32, name string) (model.SubCat
 }
 
 func (s *CategoryService) UpdateSub(id int32, name string) (model.SubCategory, error) {
-	token, err := s.accessToken()
+	token, err := s.tokens.accessToken()
 	if err != nil {
 		return model.SubCategory{}, err
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	res, err := s.client.UpdateSub(ctx, token, &category.UpdateSubRequest{
@@ -140,7 +125,7 @@ func (s *CategoryService) UpdateSub(id int32, name string) (model.SubCategory, e
 }
 
 func (s *CategoryService) GetSub(id int32) (model.SubCategory, error) {
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	res, err := s.client.GetSub(ctx, id)
@@ -151,12 +136,12 @@ func (s *CategoryService) GetSub(id int32) (model.SubCategory, error) {
 }
 
 func (s *CategoryService) DeleteSub(id int32) error {
-	token, err := s.accessToken()
+	token, err := s.tokens.accessToken()
 	if err != nil {
 		return err
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 	return toErrDTO(s.client.DeleteSub(ctx, token, id))
 }

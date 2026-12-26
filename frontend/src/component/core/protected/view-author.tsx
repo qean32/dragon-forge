@@ -1,33 +1,24 @@
-import { useUser } from '@/store/user'
-import React from 'react'
+import { useUserStore } from '@/store/user';
+import React from 'react';
 
 interface Props {
-    reverse?: boolean
-    children: React.ReactNode
-    payload_id: number | null
+    reverse?: boolean;
+    children: React.ReactNode;
+    payload_id: number | null;
 }
 
-
 export const ViewAuthor: React.FC<Props> = ({ children, payload_id, reverse = false }: Props) => {
-    const { user } = useUser()
+    const user = useUserStore((state) => state.user);
 
     if (!user || !payload_id) {
-        return
+        return;
     }
 
     if (reverse && payload_id != user?.id) {
-        return (
-            <>
-                {children}
-            </>
-        )
+        return <>{children}</>;
     }
 
     if (user && payload_id == user?.id) {
-        return (
-            <>
-                {children}
-            </>
-        )
+        return <>{children}</>;
     }
-}
+};

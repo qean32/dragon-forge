@@ -1,14 +1,8 @@
-import {
-    Create,
-    Get,
-    GetList,
-    Update,
-    Delete,
-} from '../../bindings/dfforge/pkg/service/cardservice';
+import { Create, Get, GetList, Update, Delete } from '../../bindings/dfforge/pkg/service/cardservice';
 import type { FileUploadInput, ListResult, UpdateInput } from '../../bindings/dfforge/pkg/service/index';
 import type { Card } from '../../bindings/dfforge/pkg/model/models';
 import { toUploadInput } from '@/lib/func';
-import { BaseService, validateId } from './base.service';
+import { DEFAULT_TAKE, validateId } from './base.service';
 import { CardFormSchema } from '@/model';
 
 export interface CardFilters {
@@ -26,13 +20,11 @@ const toUpload = async (v: Parameters<typeof toUploadInput>[0]): Promise<FileUpl
     return typeof res === 'string' ? null : res;
 };
 
-export class CardService extends BaseService {
+export class CardService {
     async create(data: CardFormSchema): Promise<Card> {
         const label = data.label ? await toUpload(data.label) : null;
         const gallery = data.gallery?.length
-            ? (await Promise.all(data.gallery.map(toUpload))).filter(
-                (v): v is FileUploadInput => v != null,
-            )
+            ? (await Promise.all(data.gallery.map(toUpload))).filter((v): v is FileUploadInput => v != null)
             : null;
 
         return Create({
@@ -55,16 +47,43 @@ export class CardService extends BaseService {
         return Get(id);
     }
 
-    list(filters: CardFilters = {}): Promise<ListResult> {
+    list(filters: CardFilters = {}): Promise<ListResult<Card>> {
         return GetList(
             filters.skip ?? 0,
-            filters.take ?? 20,
+            filters.take ?? DEFAULT_TAKE,
             filters.categoryId ?? null,
             filters.subCategoryId ?? null,
             filters.authorId ?? null,
             filters.search ?? null,
             filters.tagIds ?? [],
         );
+    }
+
+    async updateFromForm(id: number, data: CardFormSchema): Promise<Card> {
+        const galleryUrls: string[] = [];
+        const uploads: Promise<FileUploadInput | null>[] = [];
+        for (const file of data.gallery ?? []) {
+            if (typeof file === 'string') galleryUrls.push(file);
+            else if (!(file instanceof File) && file.content === null) galleryUrls.push(file.filename);
+            else uploads.push(toUpload(file));
+        }
+        const gallery = (await Promise.all(uploads)).filter((file) => file !== null);
+        const label = data.label ? await toUpload(data.label) : null;
+        return this.update({
+            id,
+            categoryId: data.categoryId,
+            subCategoryId: data.subCategoryId,
+            name: data.name,
+            subtitle: data.subtitle ?? null,
+            description: data.description ?? null,
+            label,
+            gallery,
+            galleryUrls,
+            tagIds: data.tagIds ?? [],
+            relatedIds: data.relatedIds ?? [],
+            attributes: data.attributes,
+            complitedAttributePatternIds: data.complitedAttributePatternIds,
+        });
     }
 
     update(req: UpdateInput): Promise<Card> {

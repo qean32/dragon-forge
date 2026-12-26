@@ -1,8 +1,6 @@
 package service
 
 import (
-	"context"
-
 	"google.golang.org/grpc"
 
 	user "dfforge/gen/api/user"
@@ -19,21 +17,13 @@ func NewUserService(conn *grpc.ClientConn, tokens *TokenService) *UserService {
 	return &UserService{client: client.NewUserClient(conn), tokens: tokens}
 }
 
-func (s *UserService) accessToken() (string, error) {
-	token, err := s.tokens.LoadAccess()
-	if err != nil {
-		return "", toErrDTO(err)
-	}
-	return token, nil
-}
-
 func (s *UserService) Update(name, bio *string) (model.User, error) {
-	token, err := s.accessToken()
+	token, err := s.tokens.accessToken()
 	if err != nil {
 		return model.User{}, err
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	res, err := s.client.Update(ctx, token, &user.UpdateRequest{
@@ -47,7 +37,7 @@ func (s *UserService) Update(name, bio *string) (model.User, error) {
 }
 
 func (s *UserService) Get(id int32) (model.User, error) {
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	res, err := s.client.Get(ctx, id)
@@ -57,8 +47,8 @@ func (s *UserService) Get(id int32) (model.User, error) {
 	return publicUserToModel(res), nil
 }
 
-func (s *UserService) GetList(skip, take int32, search *string) (ListResult, error) {
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+func (s *UserService) GetList(skip, take int32, search *string) (ListResult[model.User], error) {
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	req := &user.GetListRequest{Skip: skip, Take: take}
@@ -68,13 +58,7 @@ func (s *UserService) GetList(skip, take int32, search *string) (ListResult, err
 
 	res, err := s.client.GetList(ctx, req)
 	if err != nil {
-		return ListResult{Data: make([]any, 0)}, toErrDTO(err)
+		return ListResult[model.User]{Data: []model.User{}, Total: 0}, toErrDTO(err)
 	}
-
-	data := res.GetData()
-	out := make([]any, 0, len(data))
-	for _, u := range data {
-		out = append(out, publicUserToModel(u))
-	}
-	return ListResult{Data: out, Total: res.GetTotal()}, nil
+	return mapList(res.GetData(), res.GetTotal(), publicUserToModel), nil
 }

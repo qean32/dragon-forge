@@ -73,7 +73,6 @@ export const SelectRelatedCards = ({
         open(SelectRelatedCardsModal, {
             selected: cards.filter((c) => ids.includes(c.id)),
             excludeId,
-            onClose: close,
             onConfirm: (picked: CardModel[]) => {
                 setCards(picked);
                 field.onChange(picked.map((c) => c.id));
@@ -90,10 +89,7 @@ export const SelectRelatedCards = ({
         [field, ids],
     );
 
-    const visibleCards = useMemo(
-        () => cards.filter((c) => ids.includes(c.id)),
-        [cards, ids],
-    );
+    const visibleCards = useMemo(() => cards.filter((c) => ids.includes(c.id)), [cards, ids]);
 
     return (
         <div className={className}>
@@ -105,9 +101,7 @@ export const SelectRelatedCards = ({
             </div>
 
             {visibleCards.length === 0 ? (
-                <p className="text-sm text-smoke-muted">
-                    Связанные карточки не выбраны.
-                </p>
+                <p className="text-sm text-smoke-muted">Связанные карточки не выбраны.</p>
             ) : (
                 <ul className="flex flex-col gap-1.5">
                     {visibleCards.map((card) => {
@@ -130,9 +124,7 @@ export const SelectRelatedCards = ({
                                 </div>
                                 <div className="min-w-0 flex-1">
                                     <p className="truncate text-sm text-smoke">{card.name}</p>
-                                    <p className="truncate text-xs text-smoke-muted">
-                                        #{card.id}
-                                    </p>
+                                    <p className="truncate text-xs text-smoke-muted">#{card.id}</p>
                                 </div>
                                 <Button
                                     type="button"

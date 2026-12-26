@@ -25,7 +25,7 @@ export function Get(id: number): $CancellablePromise<model$0.Card> {
     return $Call.ByID(2042484938, id);
 }
 
-export function GetList(skip: number, take: number, categoryId: number | null, subCategoryId: number | null, authorId: number | null, search: string | null, tagIds: number[] | null): $CancellablePromise<$models.ListResult> {
+export function GetList(skip: number, take: number, categoryId: number | null, subCategoryId: number | null, authorId: number | null, search: string | null, tagIds: number[] | null): $CancellablePromise<$models.ListResult<model$0.Card>> {
     return $Call.ByID(3617373734, skip, take, categoryId, subCategoryId, authorId, search, tagIds);
 }
 

@@ -34,6 +34,7 @@ export function SelectSubCategory({
     }, [categories, categoryId]);
 
     React.useEffect(() => {
+        if (loading || !categories) return;
         if (categoryId == null) {
             if (subCategoryId != null) {
                 setValue(name, null, { shouldValidate: true, shouldDirty: true });
@@ -41,13 +42,10 @@ export function SelectSubCategory({
             return;
         }
 
-        if (
-            subCategoryId != null &&
-            !subCategories.some((s) => Number(s.id) === Number(subCategoryId))
-        ) {
+        if (subCategoryId != null && !subCategories.some((s) => Number(s.id) === Number(subCategoryId))) {
             setValue(name, null, { shouldValidate: true, shouldDirty: true });
         }
-    }, [categoryId, subCategoryId, subCategories, setValue, name]);
+    }, [categoryId, subCategoryId, subCategories, setValue, name, loading, categories]);
 
     const options = React.useMemo(
         () =>

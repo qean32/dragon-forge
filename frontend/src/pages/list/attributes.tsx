@@ -1,35 +1,29 @@
+import { listAll } from '@/service/base.service';
+import { ManagementList } from './management-list';
 import { useCallback, useMemo } from 'react';
 import { Layout } from '@/component/core';
 import { Button, AttributePatternCard, StatBadge, PageHeader } from '@/component/ui';
 import { useMutationRequest } from '@/lib/hook';
-import {
-    ConfirmModal,
-    NoFoundNotification,
-} from '@/component/widget';
+import { ConfirmModal } from '@/component/widget';
 import { handleRequest, toast_ } from '@/lib/func';
 import type { Attribute, AttributePattern } from '@/model';
 import { modeEnum } from '@/config';
-import { useAttributes, useModal } from '@/store';
+import { useAttributeStore, useModal } from '@/store';
 import { attributePatternService, attributeService } from '@/service';
-import { RedactorAttributePatternModal } from '@/component/widget/modal/redactor/redactor-attributepattern';
+import { RedactorAttributePatternModal } from '@/component/widget/modal/redactor/redactor-attribute-pattern';
 import { RedactorAttributeModal } from '@/component/widget/modal/redactor/redactor-attribute';
-import { AttributePatternLoading } from '@/component/widget/skeleton/loading/attributepattern-loading';
+import { AttributePatternLoading } from '@/component/widget/skeleton/loading/attribute-pattern-loading';
 
 export const AttributePatterns = () => {
     const { open, close } = useModal();
-    const { refetch } = useAttributes()
+    const refetch = useAttributeStore((state) => state.refetch);
 
-    const { items: patterns, loading, actions: { deleteItem, pushItem, updateItem } } =
-        useMutationRequest<undefined, { data: AttributePattern[] | null }, AttributePattern>(
-            attributePatternService.list,
-            'data',
-            { items: [] },
-        );
-
-    const isEmpty = useMemo(
-        () => !loading && patterns.length === 0,
-        [patterns, loading],
-    );
+    const {
+        items: patterns,
+        loading,
+        error,
+        actions: { refetch: retry, deleteItem, pushItem, updateItem },
+    } = useMutationRequest(() => listAll(attributePatternService.list));
 
     const totalAttributes = useMemo(
         () => patterns.reduce((acc, k) => acc + (k.attributes?.length ?? 0), 0),
@@ -39,31 +33,19 @@ export const AttributePatterns = () => {
     const handleCreate = useCallback(() => {
         open(RedactorAttributePatternModal, {
             mode: modeEnum.create,
-            onSuccess: (created) => {
-                pushItem(created);
-                toast_('Набор атрибутов создан');
-                close();
-                refetch()
-            },
-            onClose: close,
+            onSuccess: pushItem,
         });
-    }, [open, close, pushItem]);
+    }, [open, pushItem]);
 
     const handleUpdate = useCallback(
         (pattern: AttributePattern) => {
             open(RedactorAttributePatternModal, {
-                AttributePatternId: pattern.id,
+                attributePatternId: pattern.id,
                 mode: modeEnum.update,
-                onSuccess: (updated) => {
-                    updateItem(updated);
-                    toast_('Набор атрибутов обновлён');
-                    close();
-                    refetch()
-                },
-                onClose: close,
+                onSuccess: updateItem,
             });
         },
-        [open, close, updateItem],
+        [open, updateItem],
     );
 
     const handleDelete = useCallback(
@@ -81,25 +63,19 @@ export const AttributePatterns = () => {
                         },
                     });
                     close();
-                    refetch()
+                    refetch();
                 },
             });
         },
-        [open, close, deleteItem],
+        [open, close, deleteItem, refetch],
     );
 
     const handleCreateStat = useCallback(() => {
         open(RedactorAttributeModal, {
             mode: modeEnum.create,
-            onSuccess: () => {
-                toast_('Атрибут создан');
-                close();
-                refetch()
-            },
-            onClose: close,
         });
-    }, [open, close]);
-    
+    }, [open]);
+
     const handleDeleteStat = useCallback(
         (pattern: AttributePattern, attribute: Attribute) => {
             open(ConfirmModal, {
@@ -112,19 +88,17 @@ export const AttributePatterns = () => {
                         callback: () => {
                             updateItem({
                                 ...pattern,
-                                attributes:
-                                    pattern.attributes?.filter((s) => s.id !== attribute.id) ??
-                                    [],
+                                attributes: pattern.attributes?.filter((s) => s.id !== attribute.id) ?? [],
                             });
                             toast_('Атрибут удалён');
                         },
                     });
                     close();
-                    refetch()
+                    refetch();
                 },
             });
         },
-        [open, close, updateItem],
+        [open, close, updateItem, refetch],
     );
 
     const handleUpdateStat = useCallback(
@@ -132,29 +106,22 @@ export const AttributePatterns = () => {
             open(RedactorAttributeModal, {
                 mode: modeEnum.update,
                 statId: attribute.id,
-                onSuccess: (updated) => {
+                onSuccess: (updated: Attribute) => {
                     updateItem({
                         ...pattern,
-                        attributes:
-                            pattern.attributes?.map((s) =>
-                                s.id === updated.id ? updated : s,
-                            ) ?? [],
+                        attributes: pattern.attributes?.map((s) => (s.id === updated.id ? updated : s)) ?? [],
                     });
-                    toast_('Атрибут обновлён');
-                    close();
-                    refetch()
                 },
-                onClose: close,
             });
         },
-        [open, close, updateItem],
+        [open, updateItem],
     );
 
     return (
         <Layout
             breadcrumbs={[
                 { label: 'Главная', href: '/' },
-                { label: 'Наборы атрибутов', href: '/attribute-patterns' },
+                { label: 'Наборы атрибутов', href: '/stats' },
             ]}
         >
             <PageHeader
@@ -172,24 +139,24 @@ export const AttributePatterns = () => {
                 }
             />
 
-            <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {loading ? (
-                    <AttributePatternLoading />
-                ) : isEmpty ? (
-                    <NoFoundNotification />
-                ) : (
-                    patterns.map((pattern) => (
-                        <AttributePatternCard
-                            key={pattern.id}
-                            pattern={pattern}
-                            onUpdateStat={handleUpdateStat}
-                            onUpdate={handleUpdate}
-                            onDelete={handleDelete}
-                            onDeleteStat={handleDeleteStat}
-                        />
-                    ))
+            <ManagementList
+                className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
+                items={patterns}
+                loading={loading}
+                error={error}
+                retry={retry}
+                Loading={AttributePatternLoading}
+            >
+                {(pattern) => (
+                    <AttributePatternCard
+                        pattern={pattern}
+                        onUpdateStat={handleUpdateStat}
+                        onUpdate={handleUpdate}
+                        onDelete={handleDelete}
+                        onDeleteStat={handleDeleteStat}
+                    />
                 )}
-            </div>
-        </Layout >
+            </ManagementList>
+        </Layout>
     );
 };

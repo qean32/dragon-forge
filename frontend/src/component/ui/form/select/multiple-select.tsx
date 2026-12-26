@@ -1,16 +1,11 @@
 import * as React from 'react';
-import { useFormContext } from 'react-hook-form';
+import { useFormContext, useWatch } from 'react-hook-form';
 import { ChevronDownIcon } from '@/assets/icon';
 import { cn } from '@/lib/func';
-import { Option } from './option';
+import { Option, type OptionItem } from './option';
 import { useSelect, useLocalFilter } from '@/lib/hook';
 import { ControlledSearch } from '../controlled-search';
 import { TextButton } from '../hidden-button';
-
-interface OptionItem {
-    value: number;
-    label: string;
-}
 
 interface Props {
     icon: React.ReactNode;
@@ -35,12 +30,12 @@ export const MultipleSelect = ({
     onChange,
     disabled = false,
 }: Props) => {
-    const { setValue, watch } = useFormContext();
+    const { setValue, control } = useFormContext<Record<string, number[] | null | undefined>>();
 
-    const formValue = watch(name) as number[] | undefined;
+    const formValue = useWatch({ control, name });
     const values = React.useMemo<number[]>(() => {
         if (valueProp !== undefined) return valueProp;
-        if (formValue !== undefined) return formValue;
+        if (formValue != null) return formValue;
         return defaultValue ?? [];
     }, [valueProp, formValue, defaultValue]);
 
@@ -50,21 +45,21 @@ export const MultipleSelect = ({
     });
 
     React.useEffect(() => {
-        setValue(name, values, { shouldValidate: true, shouldDirty: true });
-    }, [name, values, setValue]);
+        const changed =
+            valueProp &&
+            (formValue == null ||
+                valueProp.length !== formValue.length ||
+                valueProp.some((v, i) => v !== formValue[i]));
+        if (formValue === undefined || changed) setValue(name, values);
+    }, [name, values, setValue, formValue, valueProp]);
 
     const selectedSet = React.useMemo(() => new Set(values), [values]);
-    const optionMap = React.useMemo(
-        () => new Map(options.map((o) => [o.value, o.label])),
-        [options],
-    );
+    const optionMap = React.useMemo(() => new Map(options.map((o) => [o.value, o.label])), [options]);
 
     const selectedLabel = React.useMemo(() => {
         if (values.length === 0) return '';
         if (values.length <= 2) {
-            return values
-                .map((v) => optionMap.get(v) ?? String(v))
-                .join(', ');
+            return values.map((v) => optionMap.get(v) ?? String(v)).join(', ');
         }
         return `Выбрано: ${values.length}`;
     }, [values, optionMap]);
@@ -85,9 +80,7 @@ export const MultipleSelect = ({
 
     const handleSelect = React.useCallback(
         (val: number) => {
-            const next = selectedSet.has(val)
-                ? values.filter((v) => v !== val)
-                : [...values, val];
+            const next = selectedSet.has(val) ? values.filter((v) => v !== val) : [...values, val];
             commit(next);
         },
         [values, selectedSet, commit],
@@ -121,7 +114,7 @@ export const MultipleSelect = ({
                     type="button"
                     onClick={toggleMenu}
                     disabled={disabled}
-                    aria-haspopup="listbox"
+                    aria-label={title + ': ' + (selectedLabel || 'Не выбрано')}
                     aria-expanded={open}
                     aria-controls={open ? panelId : undefined}
                     className={cn(
@@ -148,8 +141,8 @@ export const MultipleSelect = ({
                     <div
                         {...panelProps}
                         id={panelId}
-                        role="listbox"
-                        aria-multiselectable="true"
+                        role="group"
+                        aria-label={title}
                         className={cn(
                             'absolute z-50 flex flex-col rounded-xl bg-dark-primary p-3',
                             'shadow-[0_5px_6px_rgba(220,38,38,0.020)]',

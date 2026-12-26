@@ -12,20 +12,20 @@ import {
 } from '@/component/ui';
 import { useMyForm } from '@/lib/hook';
 import { cardService } from '@/service';
-import { handleRequest, toast_, cn, toUploadInput, isFileUploadInput } from '@/lib/func';
+import { handleRequest, toast_, cn } from '@/lib/func';
 import { modeEnum } from '@/config';
-import { AttributePattern, CardFormSchema, CardSchema, ComplitedAttributePattern, Card as CardModel } from '@/model';
+import { AttributePattern, CardFormSchema, CardSchema, CompiledPattern, Card as CardModel } from '@/model';
 import { SelectRelatedCards, SelectSubCategory } from '@/component/ui/form/widget';
-import { SelectComplitedPatterns } from '@/component/ui/form/widget/select-complited';
+import { SelectCompiledPatterns } from '@/component/ui/form/widget/select-compiled-patterns';
 
 interface Props {
-    defaultValues?: CardFormSchema;
+    defaultValues?: Partial<CardFormSchema>;
     aspect?: number;
     className?: string;
     mode?: modeEnum;
     cardId?: number;
-    AttributePattern?: AttributePattern | null;
-    complitedPatterns?: ComplitedAttributePattern[];
+    attributePattern?: AttributePattern | null;
+    compiledPatterns?: CompiledPattern[];
     initialRelated?: CardModel[];
 }
 
@@ -35,14 +35,14 @@ export const CardForm = ({
     defaultValues,
     cardId,
     mode = modeEnum.create,
-    AttributePattern,
-    complitedPatterns = [],
+    attributePattern,
+    compiledPatterns = [],
     initialRelated = [],
 }: Props) => {
     const navigate = useNavigate();
     const isUpdate = mode === modeEnum.update;
 
-    const { form, submitHandler } = useMyForm<CardFormSchema>({
+    const { form, submitHandler } = useMyForm({
         schema: CardSchema,
         submitCallBack: async (data) => {
             if (isUpdate && cardId == null) {
@@ -50,53 +50,10 @@ export const CardForm = ({
                 return;
             }
 
-            const fetchFn = isUpdate
-                ? async (d: typeof data) => {
-                    const labelRaw = d.label ? await toUploadInput(d.label) : null;
-                    const label = typeof labelRaw === 'string' ? null : labelRaw;
-
-                    const newFiles: File[] = [];
-                    const existingUrls: string[] = [];
-
-                    (d.gallery ?? []).forEach((v) => {
-                        if (v instanceof File) {
-                            newFiles.push(v);
-                        } else if (typeof v === 'string') {
-                            existingUrls.push(v);
-                        } else if (isFileUploadInput(v)) {
-                            if (v.content == null) {
-                                existingUrls.push(v.filename);
-                            } else {
-                                newFiles.push(new File([v.content], v.filename, { type: v.mimeType }));
-                            }
-                        }
-                    });
-
-                    const uploadedFiles = newFiles.length
-                        ? await Promise.all(newFiles.map(toUploadInput))
-                        : [];
-
-                    const gallery = uploadedFiles.filter(
-                        (v): v is Exclude<typeof v, string> => typeof v !== 'string',
-                    );
-
-                    return cardService.update({
-                        id: cardId!,
-                        categoryId: d.categoryId,
-                        subCategoryId: d.subCategoryId,
-                        name: d.name,
-                        subtitle: d.subtitle,
-                        description: d.description,
-                        label,
-                        gallery,
-                        galleryUrls: existingUrls,
-                        tagIds: d.tagIds ?? [],
-                        relatedIds: d.relatedIds ?? [],
-                        attributes: d.attributes ?? '',
-                        complitedAttributePatternIds: d.complitedAttributePatternIds ?? [],
-                    });
-                }
-                : (d: typeof data) => cardService.create(d);
+            const fetchFn =
+                cardId != null && isUpdate
+                    ? (values: CardFormSchema) => cardService.updateFromForm(cardId, values)
+                    : cardService.create;
             await handleRequest({
                 data,
                 fetch: fetchFn,
@@ -106,27 +63,19 @@ export const CardForm = ({
                 },
             });
         },
-        defaultValues,
+        defaultValues: { label: null, gallery: [], ...defaultValues },
     });
     const { isSubmitting } = form.formState;
 
     return (
         <FormProvider {...form}>
-            <form
-                onSubmit={submitHandler}
-                className={cn('flex flex-col gap-8', className)}
-                noValidate
-            >
+            <form onSubmit={submitHandler} className={cn('flex flex-col gap-8', className)} noValidate>
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
                     <section className="flex flex-col gap-4">
                         <FormSectionTitle>Основное</FormSectionTitle>
 
                         <div className="flex items-start gap-5">
-                            <CropImgInput
-                                aspect={aspect}
-                                name="label"
-                                labelClass="w-48 sm:w-56 bg-dark"
-                            />
+                            <CropImgInput aspect={aspect} name="label" labelClass="w-48 sm:w-56 bg-dark" />
 
                             <div className="flex min-w-0 flex-1 flex-col gap-4">
                                 <div className="flex flex-col gap-2">
@@ -160,27 +109,21 @@ export const CardForm = ({
 
                 <section className="flex flex-col gap-4">
                     <AttributesInput
-                        name="attributes"
-                        attributePattern={AttributePattern}
-                        complitedPatterns={complitedPatterns}
+                        attributePattern={attributePattern}
+                        compiledPatterns={compiledPatterns}
                     />
                 </section>
 
                 <section className="flex flex-col gap-4">
                     <FormSectionTitle>Наборы атрибутов</FormSectionTitle>
-                    <SelectComplitedPatterns name="complitedAttributePatternIds" />
+                    <SelectCompiledPatterns name="complitedAttributePatternIds" />
                     <p className="text-sm text-smoke-muted">
-                        Выберите заполненные наборы атрибутов, которые будут
-                        привязаны к карточке.
+                        Выберите заполненные наборы атрибутов, которые будут привязаны к карточке.
                     </p>
                 </section>
 
                 <section className="flex flex-col gap-4">
-                    <SelectRelatedCards
-                        name="relatedIds"
-                        excludeId={cardId}
-                        initialCards={initialRelated}
-                    />
+                    <SelectRelatedCards name="relatedIds" excludeId={cardId} initialCards={initialRelated} />
                 </section>
 
                 <div className="flex justify-end">

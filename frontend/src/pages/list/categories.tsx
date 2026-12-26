@@ -1,3 +1,4 @@
+import { ManagementList } from './management-list';
 import { useCallback, useMemo } from 'react';
 import { Layout } from '@/component/core';
 import { Button, CategoryCard, PageHeader, StatBadge } from '@/component/ui';
@@ -8,66 +9,44 @@ import {
     CategoriesLoading,
     ConfirmModal,
     RedactorCategoryModal,
-    NoFoundNotification,
     RedactorSubCategoryModal,
 } from '@/component/widget';
 import { handleRequest, toast_ } from '@/lib/func';
 import { modeEnum } from '@/config';
-import { useCategories, useModal } from '@/store';
+import { useCategoriesStore, useModal } from '@/store';
 
 export const Categories = () => {
     const { open, close } = useModal();
-    const { refetch } = useCategories();
+    const refetch = useCategoriesStore((state) => state.refetch);
 
-    const { items: categories, loading, actions: { deleteItem, pushItem, updateItem } } =
-        useMutationRequest<undefined, { data: Category[] | null }, Category>(
-            categoryService.list,
-            'data',
-            { items: [] },
-        );
-
-    const isEmpty = useMemo(
-        () => !loading && categories.length === 0,
-        [categories, loading],
-    );
+    const {
+        items: categories,
+        loading,
+        error,
+        actions: { refetch: retry, deleteItem, pushItem, updateItem },
+    } = useMutationRequest(categoryService.list);
 
     const totalSubs = useMemo(
-        () =>
-            categories.reduce(
-                (acc, c) => acc + (c.subCategories?.length ?? 0),
-                0,
-            ),
+        () => categories.reduce((acc, c) => acc + (c.subCategories?.length ?? 0), 0),
         [categories],
     );
 
     const handleCreateCategory = useCallback(() => {
         open(RedactorCategoryModal, {
             mode: modeEnum.create,
-            onSuccess: (created) => {
-                pushItem(created);
-                toast_('Категория создана');
-                close();
-                refetch();
-            },
-            onClose: close,
+            onSuccess: pushItem,
         });
-    }, [open, close, pushItem, refetch]);
+    }, [open, pushItem]);
 
     const handleUpdateCategory = useCallback(
         (category: Category) => {
             open(RedactorCategoryModal, {
                 mode: modeEnum.update,
                 categoryId: category.id,
-                onSuccess: (updated) => {
-                    updateItem(updated);
-                    toast_('Категория обновлена');
-                    close();
-                    refetch();
-                },
-                onClose: close,
+                onSuccess: updateItem,
             });
         },
-        [open, close, updateItem, refetch],
+        [open, updateItem],
     );
 
     const handleCreateSubCategory = useCallback(
@@ -76,22 +55,15 @@ export const Categories = () => {
                 mode: modeEnum.create,
                 categoryId: category.id,
                 categoryName: category.name,
-                onSuccess: (createdSub) => {
+                onSuccess: (createdSub: SubCategory) => {
                     updateItem({
                         ...category,
-                        subCategories: [
-                            ...(category.subCategories ?? []),
-                            createdSub,
-                        ],
+                        subCategories: [...(category.subCategories ?? []), createdSub],
                     });
-                    toast_('Подкатегория создана');
-                    close();
-                    refetch();
                 },
-                onClose: close,
             });
         },
-        [open, close, updateItem, refetch],
+        [open, updateItem],
     );
 
     const handleUpdateSubCategory = useCallback(
@@ -101,7 +73,7 @@ export const Categories = () => {
                 subId: sub.id,
                 categoryId: category.id,
                 categoryName: category.name,
-                onSuccess: (updatedSub) => {
+                onSuccess: (updatedSub: SubCategory) => {
                     updateItem({
                         ...category,
                         subCategories:
@@ -109,14 +81,10 @@ export const Categories = () => {
                                 sc.id === updatedSub.id ? updatedSub : sc,
                             ) ?? [],
                     });
-                    toast_('Подкатегория обновлена');
-                    close();
-                    refetch();
                 },
-                onClose: close,
             });
         },
-        [open, close, updateItem, refetch],
+        [open, updateItem],
     );
 
     const handleDeleteCategory = useCallback(
@@ -153,10 +121,7 @@ export const Categories = () => {
                         callback: () => {
                             updateItem({
                                 ...category,
-                                subCategories:
-                                    category.subCategories?.filter(
-                                        (sc) => sc.id !== sub.id,
-                                    ) ?? [],
+                                subCategories: category.subCategories?.filter((sc) => sc.id !== sub.id) ?? [],
                             });
                             toast_('Подкатегория удалена');
                         },
@@ -181,33 +146,31 @@ export const Categories = () => {
                 description="Управление структурой каталога: категории и вложенные подкатегории."
                 actions={
                     <div className="flex items-center gap-2">
-                        <Button onClick={handleCreateCategory}>
-                            Добавить категорию
-                        </Button>
+                        <Button onClick={handleCreateCategory}>Добавить категорию</Button>
                         <StatBadge label="Категорий" value={categories.length} />
                         <StatBadge label="Подкатегорий" value={totalSubs} />
                     </div>
                 }
             />
-            <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {loading ? (
-                    <CategoriesLoading />
-                ) : isEmpty ? (
-                    <NoFoundNotification />
-                ) : (
-                    categories.map((category) => (
-                        <CategoryCard
-                            key={category.id}
-                            category={category}
-                            onUpdateCategory={handleUpdateCategory}
-                            onDeleteCategory={handleDeleteCategory}
-                            onUpdateSub={handleUpdateSubCategory}
-                            onDeleteSub={handleDeleteSubCategory}
-                            onCreateSub={handleCreateSubCategory}
-                        />
-                    ))
+            <ManagementList
+                className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
+                items={categories}
+                loading={loading}
+                error={error}
+                retry={retry}
+                Loading={CategoriesLoading}
+            >
+                {(category) => (
+                    <CategoryCard
+                        category={category}
+                        onUpdateCategory={handleUpdateCategory}
+                        onDeleteCategory={handleDeleteCategory}
+                        onUpdateSub={handleUpdateSubCategory}
+                        onDeleteSub={handleDeleteSubCategory}
+                        onCreateSub={handleCreateSubCategory}
+                    />
                 )}
-            </div>
+            </ManagementList>
         </Layout>
     );
 };

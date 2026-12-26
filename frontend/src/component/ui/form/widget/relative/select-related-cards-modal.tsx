@@ -4,7 +4,7 @@ import { CatalogLoading, ErrorNotification } from '@/component/widget';
 import { DialogShell, DynamicPagination } from '@/component/core';
 import { cardService, type CardFilters } from '@/service';
 import type { Card as CardModel } from '@/model';
-import { ListResult } from '../../../../../../bindings/dfforge/pkg/service';
+import { useDebounce } from '@/lib/hook';
 import { SelectCard } from './select-card';
 
 interface Props {
@@ -16,57 +16,45 @@ interface Props {
 
 const take = 12;
 
-export const SelectRelatedCardsModal = ({
-    selected,
-    excludeId,
-    onClose,
-    onConfirm,
-}: Props) => {
+export const SelectRelatedCardsModal = ({ selected, excludeId, onClose, onConfirm }: Props) => {
     const [rawSearch, setRawSearch] = useState('');
+    const search = useDebounce(rawSearch);
     const [draft, setDraft] = useState<CardModel[]>(selected);
 
     const selectedIds = useMemo(() => new Set(draft.map((c) => c.id)), [draft]);
 
     const param = useMemo(
         () => ({
-            search: rawSearch,
+            search,
             skip: 0,
             take,
             categoryId: null,
             subCategoryId: null,
             tagIds: [],
         }),
-        [rawSearch],
+        [search],
     );
 
     const handleToggle = useCallback((card: CardModel) => {
         setDraft((prev) =>
-            prev.some((c) => c.id === card.id)
-                ? prev.filter((c) => c.id !== card.id)
-                : [...prev, card],
+            prev.some((c) => c.id === card.id) ? prev.filter((c) => c.id !== card.id) : [...prev, card],
         );
     }, []);
 
     const renderItem = useCallback(
         (card: CardModel) => {
             if (card.id === excludeId) return null;
-            return (
-                <SelectCard
-                    data={card}
-                    selected={selectedIds.has(card.id)}
-                    onToggle={handleToggle}
-                />
-            );
+            return <SelectCard data={card} selected={selectedIds.has(card.id)} onToggle={handleToggle} />;
         },
         [excludeId, selectedIds, handleToggle],
     );
 
     const renderError = useCallback(
-        () => (
+        ({ onRetry }: { onRetry: () => void }) => (
             <ErrorNotification
+                onRetry={onRetry}
                 title="Связанные карточки"
                 message="Не удалось загрузить карточки"
-                onRetry={() => window.location.reload()}
             />
         ),
         [],
@@ -93,11 +81,10 @@ export const SelectRelatedCardsModal = ({
             </div>
 
             <div className="min-h-0 flex-1 overflow-y-auto pr-1">
-                <DynamicPagination<CardModel, CardFilters, ListResult>
-                    fatchFn={cardService.list}
+                <DynamicPagination<CardModel, CardFilters>
+                    fetchFn={cardService.list}
                     param={param}
                     className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:grid-cols-5"
-                    totalKey="total"
                     ErrorNotification={renderError}
                     Loading={CatalogLoading}
                     renderItem={renderItem}
@@ -108,11 +95,7 @@ export const SelectRelatedCardsModal = ({
                 <Button variant="ghost" type="button" onClick={onClose}>
                     Отмена
                 </Button>
-                <Button
-                    type="button"
-                    variant="secondary"
-                    onClick={() => onConfirm(draft)}
-                >
+                <Button type="button" variant="secondary" onClick={() => onConfirm(draft)}>
                     Выбрать ({draft.length})
                 </Button>
             </div>

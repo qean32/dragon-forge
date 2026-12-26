@@ -6,7 +6,7 @@ import { createCardKit, modeEnum } from '@/config';
 import { useGetRequest } from '@/lib/hook';
 import { cardService } from '@/service';
 import { isFileUploadInput } from '@/lib/func';
-import { useCategories, useAttributes } from '@/store';
+import { useCategoriesStore, useAttributeStore } from '@/store';
 import type { Card, FileValue } from '@/model';
 
 const toDefaultUpload = (s: unknown): FileValue | null => {
@@ -33,9 +33,7 @@ const RedactorShell = ({ mode, children, breadcrumbLabel }: ShellProps) => (
         <div className="relative">
             <header className="mb-8 flex flex-col gap-2">
                 <h1 className="text-3xl font-extrabold tracking-tight text-platinum sm:text-4xl min-[900px]:text-5xl">
-                    {mode === modeEnum.update
-                        ? 'Редактирование карточки'
-                        : 'Создание карточки'}
+                    {mode === modeEnum.update ? 'Редактирование карточки' : 'Создание карточки'}
                 </h1>
                 <div className="mt-1 h-1 w-16 rounded-full bg-linear-to-r from-dragon-magic to-transparent" />
             </header>
@@ -53,7 +51,7 @@ const UpdateCard = ({ id, category }: { id: number; category: string }) => {
         params: { id },
     });
 
-    const { attributePatterns } = useAttributes();
+    const attributePatterns = useAttributeStore((state) => state.attributePatterns);
 
     const defaultValues = React.useMemo(() => {
         if (!card) return undefined;
@@ -63,15 +61,12 @@ const UpdateCard = ({ id, category }: { id: number; category: string }) => {
             name: card.name,
             subtitle: card.subtitle,
             description: card.description,
-            label: toDefaultUpload((card as unknown as { label?: unknown }).label),
-            gallery: ((card as unknown as { gallery?: unknown[] }).gallery ?? [])
-                .map(toDefaultUpload)
-                .filter((v): v is FileValue => v != null),
+            label: toDefaultUpload(card.label),
+            gallery: (card.gallery ?? []).map(toDefaultUpload).filter((v): v is FileValue => v != null),
             tagIds: card.tags?.map((t) => t.id) ?? [],
             relatedIds: card.related?.map((c) => c.id) ?? [],
             attributes: card.attributes ?? '',
-            complitedAttributePatternIds:
-                card.complitedAttributePatterns?.map((p) => p.id) ?? [],
+            complitedAttributePatternIds: card.complitedAttributePatterns?.map((p) => p.id) ?? [],
             complitedAttributePatterns:
                 card.complitedAttributePatterns?.map((p) => ({
                     id: p.id,
@@ -93,16 +88,17 @@ const UpdateCard = ({ id, category }: { id: number; category: string }) => {
         return <NoFoundNotification message="Ничего не нашёл!" />;
     }
 
-    const AttributePattern = attributePatterns?.find((item) => item.id === card.category?.AttributePatternId);
+    const attributePattern = attributePatterns?.find((item) => item.id === card.category?.AttributePatternId);
 
     return (
         <RedactorShell mode={modeEnum.update} breadcrumbLabel={category}>
             <CardForm
-                AttributePattern={AttributePattern}
-                complitedPatterns={card.complitedAttributePatterns ?? []}
+                attributePattern={attributePattern}
+                compiledPatterns={card.complitedAttributePatterns ?? []}
                 {...(createCardKit[category] ?? {})}
                 defaultValues={defaultValues}
                 mode={modeEnum.update}
+                initialRelated={card.related ?? []}
                 cardId={card.id}
             />
         </RedactorShell>
@@ -110,15 +106,15 @@ const UpdateCard = ({ id, category }: { id: number; category: string }) => {
 };
 
 const CreateCard = ({ category }: { category: string }) => {
-    const { categories } = useCategories();
-    const AttributePattern = categories?.find((item) => item.name === category)?.attributePattern;
-    console.log(categories?.find(item => item.name === category)?.id, categories?.find((item) => item.name === category), categories)
+    const categories = useCategoriesStore((state) => state.categories);
+    const selected = categories?.find((item) => item.name === category);
 
     return (
         <RedactorShell mode={modeEnum.create} breadcrumbLabel={category}>
             <CardForm
-                AttributePattern={AttributePattern}
-                defaultValues={{ categoryId: categories?.find(item => item.name === category)?.id }}
+                attributePattern={selected?.attributePattern}
+                key={selected?.id}
+                defaultValues={{ categoryId: selected?.id }}
                 {...(createCardKit[category] ?? {})}
                 mode={modeEnum.create}
             />

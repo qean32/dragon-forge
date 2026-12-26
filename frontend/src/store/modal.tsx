@@ -1,47 +1,38 @@
-import * as React from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import { create } from 'zustand';
 
-export type ModalComponent<P = Record<string, unknown>> = React.ComponentType<
-    P & { onClose: () => void }
->;
+type ModalComponent<P> = ComponentType<P & { onClose: () => void }>;
 
-interface Entry {
+export interface ModalEntry {
     id: number;
-    Component: ModalComponent<any>;
-    props: Record<string, unknown>;
+    render: (onClose: () => void) => ReactNode;
 }
 
 interface ModalState {
-    stack: Entry[];
-    open: <P>(Component: ModalComponent<P>, props?: P) => void;
+    stack: ModalEntry[];
+    open: <const P extends object>(Component: ModalComponent<P>, props: P) => void;
     close: (id?: number) => void;
-    closeAll: () => void;
 }
 
 let nextId = 0;
 
 export const useModalStore = create<ModalState>((set) => ({
     stack: [],
-
-    open: (Component, props) =>
-        set((state) => ({
-            stack: [
-                ...state.stack,
-                {
-                    id: ++nextId,
-                    Component,
-                    props: (props ?? {}) as Record<string, unknown>,
-                },
-            ],
-        })),
-
+    open: (Component, props) => {
+        const entry: ModalEntry = {
+            id: ++nextId,
+            render: (onClose) => <Component {...props} onClose={onClose} />,
+        };
+        set((state) => ({ stack: [...state.stack, entry] }));
+    },
     close: (id) =>
-        set((state) => {
-            if (id == null) return { stack: state.stack.slice(0, -1) };
-            return { stack: state.stack.filter((e) => e.id !== id) };
-        }),
-
-    closeAll: () => set({ stack: [] }),
+        set((state) => ({
+            stack: id == null ? state.stack.slice(0, -1) : state.stack.filter((entry) => entry.id !== id),
+        })),
 }));
 
-export const useModal = () => useModalStore();
+export function useModal() {
+    const open = useModalStore((state) => state.open);
+    const close = useModalStore((state) => state.close);
+    return { open, close };
+}

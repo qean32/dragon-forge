@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Title } from '@/component/ui/title';
-import { cn, getLogout } from '@/lib/func';
+import { cn } from '@/lib/func';
+import { useLogout } from '@/lib/hook/use-logout';
 import type { User } from '@/model';
 import { ViewAuthor } from '@/component/core/protected';
 import { TextButton } from '../form';
@@ -8,13 +9,12 @@ import { TextButton } from '../form';
 interface Props {
     user: User;
     className?: string;
-    stats?: { works: number };
     onEdit?: () => void;
 }
 
-export const ProfileHeader = ({ user, className, stats, onEdit }: Props) => {
+export const ProfileHeader = ({ user, className, onEdit }: Props) => {
     const initial = user.name?.trim().charAt(0).toUpperCase() || '?';
-    const logout = getLogout()
+    const logout = useLogout();
 
     const titleId = React.useId();
 
@@ -47,9 +47,7 @@ export const ProfileHeader = ({ user, className, stats, onEdit }: Props) => {
                             {user.name}
                         </Title>
                         {user.email && (
-                            <p className="mt-1 text-sm font-medium text-text-secondary">
-                                {user.email}
-                            </p>
+                            <p className="mt-1 text-sm font-medium text-text-secondary">{user.email}</p>
                         )}
                         {user.role && (
                             <span className="mt-1 inline-block rounded-full bg-border-hover px-2 py-0.5 text-xs font-medium text-text-secondary">
@@ -63,17 +61,13 @@ export const ProfileHeader = ({ user, className, stats, onEdit }: Props) => {
                             <TextButton onClick={onEdit} disabled={!onEdit}>
                                 Редактировать профиль
                             </TextButton>
-                            <TextButton onClick={logout}>
-                                Выход
-                            </TextButton>
+                            <TextButton onClick={logout}>Выход</TextButton>
                         </div>
                     </ViewAuthor>
                 </div>
 
                 {user.bio && (
-                    <p className="max-w-2xl text-sm leading-relaxed text-text-secondary">
-                        {user.bio}
-                    </p>
+                    <p className="max-w-2xl text-sm leading-relaxed text-text-secondary">{user.bio}</p>
                 )}
             </div>
         </section>

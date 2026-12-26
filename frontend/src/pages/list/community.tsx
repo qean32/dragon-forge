@@ -5,7 +5,6 @@ import { userService } from '@/service';
 import { ErrorNotification, UsersLoading } from '@/component/widget';
 import { ControlledSearch, PageHeader, UserCard } from '@/component/ui';
 import { useDebounce } from '@/lib/hook';
-import { ListResult } from '../../../bindings/dfforge/pkg/service';
 
 const take = 10;
 
@@ -29,8 +28,9 @@ export const Community = () => {
     const renderCard = useCallback((user: User) => <UserCard user={user} />, []);
 
     const renderError = useCallback(
-        () => (
+        ({ onRetry }: { onRetry: () => void }) => (
             <ErrorNotification
+                onRetry={onRetry}
                 title="Пользователи"
                 message="Не удалось загрузить пользователей"
             />
@@ -39,12 +39,7 @@ export const Community = () => {
     );
 
     return (
-        <Layout
-            breadcrumbs={[
-                { label: 'Главная', href: '/' },
-                { label: 'Пользователи' },
-            ]}
-        >
+        <Layout breadcrumbs={[{ label: 'Главная', href: '/' }, { label: 'Пользователи' }]}>
             <PageHeader
                 title="Пользователи"
                 description="Список зарегистрированных пользователей. Используйте поиск для фильтрации."
@@ -52,19 +47,22 @@ export const Community = () => {
 
             <div className="mt-4">
                 <ControlledSearch
-                    value={search}
+                    value={rawSearch}
                     setValue={handleSearch}
                     placeholder="Поиск по имени или email"
                 />
             </div>
 
-            <DynamicPagination<User, {
-                search?: string
-            }, ListResult>
+            <DynamicPagination<
+                User,
+                {
+                    search?: string;
+                }
+            >
                 ErrorNotification={renderError}
                 Loading={UsersLoading}
                 className="mt-6 grid grid-cols-1 gap-4 transition duration-1000 sm:grid-cols-2 xl:grid-cols-3"
-                fatchFn={userService.list}
+                fetchFn={userService.list}
                 param={param}
                 renderItem={renderCard}
             />

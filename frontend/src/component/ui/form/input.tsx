@@ -50,7 +50,7 @@ export const TextInput = ({
                     id={id}
                     placeholder={placeholder}
                     aria-invalid={textError ? true : undefined}
-                    aria-describedby={textError ? `${id}-error` : undefined}
+                    aria-describedby={textError && !noError ? `${id}-error` : undefined}
                     className={cn(
                         'w-full rounded-md px-3.5 py-2.5 text-sm transition-all duration-200',
                         'disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-dark-muted',

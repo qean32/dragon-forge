@@ -1,17 +1,13 @@
+import { ManagementList } from './management-list';
 import * as React from 'react';
 import { Layout } from '@/component/core';
 import { Button, StatBadge, TagCard, ControlledSearch, PageHeader } from '@/component/ui';
 import { useMutationRequest, useDebounce, useLocalFilter } from '@/lib/hook';
 import { tagService } from '@/service';
-import {
-    ConfirmModal,
-    CreateTagModal,
-    NoFoundNotification,
-    TagLoading,
-} from '@/component/widget';
+import { ConfirmModal, CreateTagModal, TagLoading } from '@/component/widget';
 import { handleRequest, toast_ } from '@/lib/func';
 import type { Tag } from '@/model';
-import { useModal, useTags } from '@/store';
+import { useModal, useTagsStore } from '@/store';
 
 interface TagOption {
     value: number;
@@ -21,14 +17,14 @@ interface TagOption {
 
 export const Tags = () => {
     const { open, close } = useModal();
-    const { refetch } = useTags();
+    const refetch = useTagsStore((state) => state.refetch);
 
-    const { items: tags, loading, actions: { deleteItem, pushItem } } =
-        useMutationRequest<undefined, { data: Tag[] | null }, Tag>(
-            () => tagService.list(),
-            'data',
-            { items: [] },
-        );
+    const {
+        items: tags,
+        loading,
+        error,
+        actions: { refetch: retry, deleteItem, pushItem },
+    } = useMutationRequest(() => tagService.list());
 
     const [rawSearch, setRawSearch] = React.useState('');
     const search = useDebounce(rawSearch, 300);
@@ -38,31 +34,20 @@ export const Tags = () => {
         [tags],
     );
 
-    const { filtered: filteredOptions, isEmpty: noMatches } = useLocalFilter<TagOption>({
+    const { filtered: filteredOptions } = useLocalFilter<TagOption>({
         options: tagOptions,
         query: search,
         rank: true,
         getSearchText: (o) => o.label,
     });
 
-    const filtered = React.useMemo(
-        () => filteredOptions.map((o) => o.tag),
-        [filteredOptions],
-    );
-
-    const isEmpty = !loading && noMatches;
+    const filtered = React.useMemo(() => filteredOptions.map((o) => o.tag), [filteredOptions]);
 
     const handleCreate = React.useCallback(() => {
         open(CreateTagModal, {
-            onSuccess: (created) => {
-                pushItem(created);
-                toast_('Тег создан');
-                close();
-                refetch();
-            },
-            onClose: () => { },
+            onSuccess: pushItem,
         });
-    }, [open, close, pushItem, refetch]);
+    }, [open, pushItem]);
 
     const handleDelete = React.useCallback(
         (tag: Tag) => {
@@ -105,34 +90,20 @@ export const Tags = () => {
             />
 
             <div className="mt-4">
-                <ControlledSearch
-                    value={rawSearch}
-                    setValue={setRawSearch}
-                    placeholder="Поиск по названию"
-                />
+                <ControlledSearch value={rawSearch} setValue={setRawSearch} placeholder="Поиск по названию" />
             </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                {loading ? (
-                    <TagLoading />
-                ) : isEmpty ? (
-                    <NoFoundNotification
-                        message={
-                            search
-                                ? `По запросу «${search}» ничего не найдено`
-                                : undefined
-                        }
-                    />
-                ) : (
-                    filtered.map((tag) => (
-                        <TagCard
-                            key={tag.id}
-                            tag={tag}
-                            onDelete={handleDelete}
-                        />
-                    ))
-                )}
-            </div>
+            <ManagementList
+                className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3"
+                items={filtered}
+                loading={loading}
+                error={error}
+                retry={retry}
+                Loading={TagLoading}
+                emptyMessage={search ? 'По запросу «' + search + '» ничего не найдено' : undefined}
+            >
+                {(tag) => <TagCard tag={tag} onDelete={handleDelete} />}
+            </ManagementList>
         </Layout>
     );
 };

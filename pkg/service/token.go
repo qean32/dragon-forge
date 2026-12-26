@@ -98,3 +98,11 @@ func (s *TokenService) Delete() error {
 	}
 	return nil
 }
+
+func (s *TokenService) accessToken() (string, error) {
+	token, err := s.LoadAccess()
+	if err != nil {
+		return "", toErrDTO(err)
+	}
+	return token, nil
+}

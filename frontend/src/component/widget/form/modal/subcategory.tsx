@@ -4,15 +4,13 @@ import { useMyForm } from '@/lib/hook';
 import { categoryService } from '@/service';
 import { handleRequest, toast_, cn } from '@/lib/func';
 import { CategorySchema, type SubCategory, type SubCategoryFormSchema } from '@/model';
-import { useCategories } from '@/store';
+import { useCategoriesStore } from '@/store';
 import { modeEnum } from '@/config';
 
 const subCategorySchema = CategorySchema.pick({ name: true });
 
-type Mode = (typeof modeEnum)['create'] | (typeof modeEnum)['update'];
-
 interface Props {
-    mode?: Mode;
+    mode?: modeEnum;
     subId?: number;
     categoryId?: number;
     defaultValues?: Partial<SubCategoryFormSchema>;
@@ -30,9 +28,9 @@ export const SubCategoryForm = ({
     onSuccess,
     className,
 }: Props) => {
-    const { refetch } = useCategories();
+    const refetch = useCategoriesStore((state) => state.refetch);
 
-    const { form, submitHandler } = useMyForm<SubCategoryFormSchema>({
+    const { form, submitHandler } = useMyForm({
         schema: subCategorySchema,
         defaultValues,
         submitCallBack: async (data) => {
@@ -43,11 +41,7 @@ export const SubCategoryForm = ({
                         ? categoryService.updateSub(subId!, d.name)
                         : categoryService.createSub(categoryId!, d.name),
                 callback: (result) => {
-                    toast_(
-                        mode === modeEnum.update
-                            ? 'Подкатегория обновлена'
-                            : 'Подкатегория создана',
-                    );
+                    toast_(mode === modeEnum.update ? 'Подкатегория обновлена' : 'Подкатегория создана');
                     onSuccess?.(result);
                     onClose();
                     refetch();
@@ -58,11 +52,7 @@ export const SubCategoryForm = ({
 
     return (
         <FormProvider {...form}>
-            <form
-                onSubmit={submitHandler}
-                noValidate
-                className={cn('flex flex-1 flex-col gap-4', className)}
-            >
+            <form onSubmit={submitHandler} noValidate className={cn('flex flex-1 flex-col gap-4', className)}>
                 <TextInput
                     name="name"
                     type="text"
@@ -71,7 +61,11 @@ export const SubCategoryForm = ({
                     placeholder="Например: Маги"
                     maxLength={60}
                 />
-                <FormActions onCancel={onClose} />
+                <FormActions
+                    submitLabel={mode === modeEnum.update ? 'Обновить' : 'Создать'}
+                    isSubmitting={form.formState.isSubmitting}
+                    onCancel={onClose}
+                />
             </form>
         </FormProvider>
     );

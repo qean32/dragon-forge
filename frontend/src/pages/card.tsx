@@ -2,14 +2,7 @@ import { useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Card as CardItem, DownloadJsonButton, GalleryCard, Slider } from '@/component/ui';
 import { Layout } from '@/component/core';
-import {
-    Credits,
-    Description,
-    Header,
-    Stats,
-    CardAttributes,
-    LeftSide,
-} from '@/component/widget/card';
+import { Credits, Description, Header, Stats, CardAttributes, LeftSide } from '@/component/widget/card';
 import { Comments } from '@/component/widget/comment';
 import { ConfirmModal, NoFoundNotification } from '@/component/widget';
 import type { Card as CardModel } from '@/model';
@@ -88,7 +81,7 @@ export const Card = () => {
                     <CardAttributes
                         attributes={card.attributes}
                         attributePattern={card.category?.attributePattern}
-                        complitedPatterns={card.complitedAttributePatterns}
+                        compiledPatterns={card.complitedAttributePatterns}
                     />
 
                     {card.gallery?.length ? (
@@ -113,11 +106,7 @@ export const Card = () => {
 
                     {card.author && <Credits author={card.author} />}
 
-                    <Comments
-                        key={card.id}
-                        cardId={card.id}
-                        initialComments={card.comments}
-                    />
+                    <Comments key={card.id} cardId={card.id} initialComments={card.comments} />
                 </div>
             </div>
         </Layout>

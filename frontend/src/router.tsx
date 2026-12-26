@@ -22,7 +22,7 @@ export const Router = () => (
             <Route element={<page.Catalog />} path="/catalog" />
             <Route element={<page.Categories />} path="/categories" />
             <Route element={<page.AttributePatterns />} path="/stats" />
-            <Route element={<page.ComplitedPatterns />} path="/complited" />
+            <Route element={<page.CompiledPatterns />} path="/complited" />
             <Route element={<page.Tags />} path="/tags" />
 
             {/* redactor */}

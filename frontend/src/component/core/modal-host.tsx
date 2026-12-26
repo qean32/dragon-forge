@@ -1,4 +1,3 @@
-// src/component/ModalHost.tsx
 import * as React from 'react';
 import { Root } from '@/component/widget/modal';
 import { useModalStore } from '@/store';

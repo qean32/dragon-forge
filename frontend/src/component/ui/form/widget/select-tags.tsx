@@ -31,8 +31,8 @@ export const SelectTags = ({
     disabled = false,
     allowCreate = true,
 }: Props) => {
-    const { tags, loading, refetch } = useTags();
-    const { open, close } = useModal();
+    const { tags, loading } = useTags();
+    const { open } = useModal();
 
     const options = React.useMemo<OptionItem[]>(
         () =>
@@ -46,14 +46,8 @@ export const SelectTags = ({
     const isEmpty = !loading && options.length === 0;
 
     const handleCreateTag = React.useCallback(() => {
-        open(CreateTagModal, {
-            onSuccess: (created) => {
-                refetch();
-                close();
-            },
-            onClose: close,
-        });
-    }, [open, close, refetch]);
+        open(CreateTagModal, {});
+    }, [open]);
 
     return (
         <div className="flex flex-col gap-1">
@@ -70,7 +64,11 @@ export const SelectTags = ({
             />
 
             {allowCreate && !disabled && (
-                <TextButton children={"Создать тег"} className='w-fit pl-2 text-sm' onClick={handleCreateTag} />
+                <TextButton
+                    children={'Создать тег'}
+                    className="w-fit pl-2 text-sm"
+                    onClick={handleCreateTag}
+                />
             )}
         </div>
     );

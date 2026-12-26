@@ -14,16 +14,13 @@ export const CommentList = ({ comments, onDelete, deletingId, className }: Props
 
     return (
         <section aria-label="Комментарии" className={className}>
-            <div className="flex flex-col">
+            <ul className="flex flex-col divide-y divide-white/10">
                 {list.map((comment) => (
-                    <CommentItem
-                        key={comment.id}
-                        comment={comment}
-                        onDelete={onDelete}
-                        busy={deletingId === comment.id}
-                    />
+                    <li key={comment.id}>
+                        <CommentItem comment={comment} onDelete={onDelete} busy={deletingId === comment.id} />
+                    </li>
                 ))}
-            </div>
+            </ul>
         </section>
     );
 };

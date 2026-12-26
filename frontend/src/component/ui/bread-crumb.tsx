@@ -41,38 +41,37 @@ export const BreadCrumbs = ({
     if (items.length === 0) return null;
 
     return (
-        <nav
-            aria-label="breadcrumb"
-            className={cn('flex flex-wrap items-center gap-2 text-xs font-medium', className)}
-        >
-            {items.map((item, i) => {
-                const isLast = i === items.length - 1;
-                return (
-                    <React.Fragment key={`${item.href ?? 'last'}-${i}`}>
-                        {item.href && !isLast ? (
-                            <Link
-                                to={item.href}
-                                className="text-text-muted transition-colors hover:text-text-primary"
-                            >
-                                {item.label}
-                            </Link>
-                        ) : (
-                            <span
-                                className={cn(
-                                    'min-w-0 truncate',
-                                    isLast ? 'text-text-primary' : 'text-text-muted',
-                                )}
-                                aria-current={isLast ? 'page' : undefined}
-                            >
-                                {item.label}
-                            </span>
-                        )}
-                        {!isLast && (
-                            <ChevronRightIcon className="shrink-0 text-border-hover" aria-hidden="true" />
-                        )}
-                    </React.Fragment>
-                );
-            })}
+        <nav aria-label="Хлебные крошки">
+            <ol className={cn('flex flex-wrap items-center gap-2 text-xs font-medium', className)}>
+                {items.map((item, i) => {
+                    const isLast = i === items.length - 1;
+                    return (
+                        <li className="flex min-w-0 items-center gap-2" key={`${item.href ?? 'last'}-${i}`}>
+                            {item.href && !isLast ? (
+                                <Link
+                                    to={item.href}
+                                    className="text-text-muted transition-colors hover:text-text-primary"
+                                >
+                                    {item.label}
+                                </Link>
+                            ) : (
+                                <span
+                                    className={cn(
+                                        'min-w-0 truncate',
+                                        isLast ? 'text-text-primary' : 'text-text-muted',
+                                    )}
+                                    aria-current={isLast ? 'page' : undefined}
+                                >
+                                    {item.label}
+                                </span>
+                            )}
+                            {!isLast && (
+                                <ChevronRightIcon className="shrink-0 text-border-hover" aria-hidden="true" />
+                            )}
+                        </li>
+                    );
+                })}
+            </ol>
         </nav>
     );
 };

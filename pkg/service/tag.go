@@ -1,8 +1,6 @@
 package service
 
 import (
-	"context"
-
 	"google.golang.org/grpc"
 
 	tag "dfforge/gen/api/tag"
@@ -19,21 +17,13 @@ func NewTagService(conn *grpc.ClientConn, tokens *TokenService) *TagService {
 	return &TagService{client: client.NewTagClient(conn), tokens: tokens}
 }
 
-func (s *TagService) accessToken() (string, error) {
-	token, err := s.tokens.LoadAccess()
-	if err != nil {
-		return "", toErrDTO(err)
-	}
-	return token, nil
-}
-
 func (s *TagService) Create(name string) (model.Tag, error) {
-	token, err := s.accessToken()
+	token, err := s.tokens.accessToken()
 	if err != nil {
 		return model.Tag{}, err
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	res, err := s.client.Create(ctx, token, name)
@@ -43,8 +33,8 @@ func (s *TagService) Create(name string) (model.Tag, error) {
 	return tagToModel(res), nil
 }
 
-func (s *TagService) GetList(search *string) (ListResult, error) {
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+func (s *TagService) GetList(search *string) (ListResult[model.Tag], error) {
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	req := &tag.GetListRequest{}
@@ -54,26 +44,18 @@ func (s *TagService) GetList(search *string) (ListResult, error) {
 
 	res, err := s.client.GetList(ctx, req)
 	if err != nil {
-		return ListResult{Data: make([]any, 0)}, toErrDTO(err)
+		return ListResult[model.Tag]{Data: []model.Tag{}, Total: 0}, toErrDTO(err)
 	}
-
-	data := res.GetData()
-	out := ListResult{
-		Data: make([]any, 0, len(data)),
-	}
-	for _, t := range data {
-		out.Data = append(out.Data, tagToModel(t))
-	}
-	return out, nil
+	return mapList(res.GetData(), 0, tagToModel), nil
 }
 
 func (s *TagService) Delete(id int32) error {
-	token, err := s.accessToken()
+	token, err := s.tokens.accessToken()
 	if err != nil {
 		return err
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 	return toErrDTO(s.client.Delete(ctx, token, id))
 }

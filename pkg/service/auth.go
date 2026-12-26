@@ -1,9 +1,7 @@
 package service
 
 import (
-	"context"
 	"errors"
-	"fmt"
 
 	"google.golang.org/grpc"
 
@@ -28,7 +26,7 @@ func NewAuthService(conn *grpc.ClientConn, tokens *TokenService) *AuthService {
 }
 
 func (s *AuthService) Registration(name, email, password string) (AuthResult, error) {
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	res, err := s.client.Registration(ctx, name, email, password)
@@ -39,7 +37,7 @@ func (s *AuthService) Registration(name, email, password string) (AuthResult, er
 }
 
 func (s *AuthService) Auth(email, password string) (AuthResult, error) {
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	res, err := s.client.Auth(ctx, email, password)
@@ -55,7 +53,7 @@ func (s *AuthService) Refresh() (AuthResult, error) {
 		return AuthResult{}, toErrDTO(err)
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	res, err := s.client.Refresh(ctx, refresh)
@@ -67,26 +65,32 @@ func (s *AuthService) Refresh() (AuthResult, error) {
 }
 
 func (s *AuthService) Logout() error {
-	access, refresh, err := s.tokens.Load()
+	access, refresh, loadErr := s.tokens.Load()
 
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 
-	err = s.client.Logout(ctx, access, refresh)
-	if delErr := s.tokens.Delete(); delErr != nil {
-		return toErrDTO(fmt.Errorf("logout: %v; delete tokens: %w", err, delErr))
+	var logoutErr error
+	if loadErr == nil {
+		logoutErr = s.client.Logout(ctx, access, refresh)
 	}
-	return toErrDTO(err)
+	if delErr := s.tokens.Delete(); delErr != nil {
+		return toErrDTO(errors.Join(loadErr, logoutErr, delErr))
+	}
+	if loadErr != nil {
+		return toErrDTO(loadErr)
+	}
+	return toErrDTO(logoutErr)
 }
 
 func (s *AuthService) ResetPassword(email string) error {
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 	return toErrDTO(s.client.ResetPassword(ctx, email))
 }
 
 func (s *AuthService) ChangePassword(newPassword string) error {
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 	return toErrDTO(s.client.ChangePassword(ctx, newPassword))
 }
@@ -95,7 +99,7 @@ func (s *AuthService) persistResult(res *auth.AuthResponse) (AuthResult, error) 
 	if res == nil {
 		return AuthResult{}, toErrDTO(errors.New("empty auth response"))
 	}
-	if err := s.saveTokens(res.GetAccessToken(), res.GetRefreshToken()); err != nil {
+	if err := s.tokens.Save(res.GetAccessToken(), res.GetRefreshToken()); err != nil {
 		return AuthResult{}, toErrDTO(err)
 	}
 	return AuthResult{
@@ -103,11 +107,4 @@ func (s *AuthService) persistResult(res *auth.AuthResponse) (AuthResult, error) 
 		RefreshToken: res.GetRefreshToken(),
 		User:         userToModel(res.GetUser()),
 	}, nil
-}
-
-func (s *AuthService) saveTokens(access, refresh string) error {
-	if err := s.tokens.Save(access, refresh); err != nil {
-		return fmt.Errorf("save tokens: %w", err)
-	}
-	return nil
 }

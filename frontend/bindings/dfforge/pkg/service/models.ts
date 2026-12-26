@@ -48,8 +48,8 @@ export interface FileUploadInput {
     "content": string | null;
 }
 
-export interface ListResult {
-    "data": any[] | null;
+export interface ListResult<T> {
+    "data": T[] | null;
     "total": number;
 }
 

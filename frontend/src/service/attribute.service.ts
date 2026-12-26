@@ -1,12 +1,6 @@
-import {
-    Create,
-    Update,
-    Delete,
-    Get,
-    GetList,
-} from '../../bindings/dfforge/pkg/service/attributeservice';
+import { Create, Update, Delete, Get, GetList } from '../../bindings/dfforge/pkg/service/attributeservice';
 import type { Attribute } from '@/model';
-import { BaseService, validateId } from './base.service';
+import { DEFAULT_TAKE, validateId } from './base.service';
 import { ListResult } from '../../bindings/dfforge/pkg/service';
 
 export interface AttributeFilters {
@@ -30,14 +24,9 @@ export interface UpdateAttributeInput {
     formula?: string | null;
 }
 
-export class AttributeService extends BaseService {
+export class AttributeService {
     create(data: CreateAttributeInput): Promise<Attribute> {
-        return Create(
-            data.name,
-            data.formulaName,
-            data.description ?? '',
-            data.formula,
-        );
+        return Create(data.name, data.formulaName, data.description ?? '', data.formula);
     }
 
     update(req: UpdateAttributeInput): Promise<Attribute> {
@@ -61,12 +50,8 @@ export class AttributeService extends BaseService {
         return Get(id);
     }
 
-    list(filters: AttributeFilters = {}): Promise<ListResult> {
-        return GetList(
-            filters.skip ?? 0,
-            filters.take ?? 20,
-            filters.search ?? null,
-        );
+    list(filters: AttributeFilters = {}): Promise<ListResult<Attribute>> {
+        return GetList(filters.skip ?? 0, filters.take ?? DEFAULT_TAKE, filters.search ?? null);
     }
 }
 

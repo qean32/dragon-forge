@@ -1,4 +1,4 @@
-﻿package main
+package main
 
 import (
 	"embed"
@@ -12,6 +12,7 @@ import (
 	"dfforge/pkg/service"
 )
 
+//go:embed all:frontend/dist
 var assets embed.FS
 
 const grpcAddr = "localhost:50051"

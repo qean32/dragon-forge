@@ -1,3 +1,5 @@
+import type { ListResult } from '../../bindings/dfforge/pkg/service';
+
 export const DEFAULT_TAKE = 20;
 
 /**
@@ -12,13 +14,17 @@ export function validateId(id: unknown, fieldName = 'id'): number {
     return num;
 }
 
-/**
- * Базовый класс для всех сервисов. Предоставляет общие утилиты.
- */
-export class BaseService {
-    protected readonly defaultTake = DEFAULT_TAKE;
-
-    protected validateId(id: unknown, fieldName = 'id'): number {
-        return validateId(id, fieldName);
-    }
+// Для справочников нужны все варианты, а сервер отдаёт до 100 за один запрос.
+export async function listAll<T>(
+    fetchPage: (page: { skip: number; take: number }) => Promise<ListResult<T>>,
+): Promise<ListResult<T>> {
+    const data: T[] = [];
+    let total: number;
+    do {
+        const page = await fetchPage({ skip: data.length, take: 100 });
+        total = page.total;
+        if (!page.data?.length) break;
+        data.push(...page.data);
+    } while (data.length < total);
+    return { data, total };
 }

@@ -6,24 +6,24 @@ import { TextButton, Search, Select, SelectTags, Title } from '@/component/ui';
 import { SelectSubCategory } from '@/component/ui/form/widget/select-subcategory';
 import { useMyForm, useDebouncedCallback } from '@/lib/hook';
 import { FilterFormSchema, FilterSchema } from '@/model';
-import { useCategories } from '@/store';
+import { useCategoriesStore } from '@/store';
 
 interface Props {
     className?: string;
-    onChange?: (values: ReturnType<typeof FilterSchema.parse>) => void;
+    onChange?: (values: FilterFormSchema) => void;
 }
 
 export const FilterCatalog = ({ className, onChange }: Props) => {
-    const { form, clear } = useMyForm<FilterFormSchema>({
+    const { form, clear } = useMyForm({
         schema: FilterSchema,
-        submitCallBack: async () => { },
+        submitCallBack: async () => {},
     });
 
-    const { categories } = useCategories();
+    const categories = useCategoriesStore((state) => state.categories);
 
-    const values = useWatch({ control: form.control }) as ReturnType<typeof FilterSchema.parse>;
+    const values = useWatch({ control: form.control }) as FilterFormSchema;
 
-    const debouncedOnChange = useDebouncedCallback(onChange ?? (() => { }), 400);
+    const debouncedOnChange = useDebouncedCallback(onChange ?? (() => {}), 400);
 
     React.useEffect(() => {
         debouncedOnChange?.(values);
@@ -51,10 +51,6 @@ export const FilterCatalog = ({ className, onChange }: Props) => {
                 >
                     <div className="flex items-center justify-between gap-2">
                         <div className="flex min-w-0 items-center gap-2">
-                            {/* <ThreePointIcon
-                                aria-hidden="true"
-                                className="w-5 shrink-0 translate-y-1 rotate-90"
-                            /> */}
                             <Title as="h2" size="sm" className="mt-0 truncate">
                                 Фильтры
                             </Title>
@@ -66,12 +62,7 @@ export const FilterCatalog = ({ className, onChange }: Props) => {
 
                     <Search name="search" placeholder="Поиск..." />
                     <SelectTags name="tags" />
-                    <Select
-                        icon={<LogoIcon />}
-                        title="Категория"
-                        options={options}
-                        name="categoryId"
-                    />
+                    <Select icon={<LogoIcon />} title="Категория" options={options} name="categoryId" />
                     <SelectSubCategory />
                 </aside>
             </form>

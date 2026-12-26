@@ -1,8 +1,6 @@
 package service
 
 import (
-	"context"
-
 	"google.golang.org/grpc"
 
 	comment "dfforge/gen/api/comment"
@@ -19,14 +17,6 @@ func NewCommentService(conn *grpc.ClientConn, tokens *TokenService) *CommentServ
 	return &CommentService{client: client.NewCommentClient(conn), tokens: tokens}
 }
 
-func (s *CommentService) accessToken() (string, error) {
-	token, err := s.tokens.LoadAccess()
-	if err != nil {
-		return "", toErrDTO(err)
-	}
-	return token, nil
-}
-
 type CreateCommentInput struct {
 	CardId  int32             `json:"cardId"`
 	Message string            `json:"message"`
@@ -34,12 +24,12 @@ type CreateCommentInput struct {
 }
 
 func (s *CommentService) Create(in CreateCommentInput) (model.Comment, error) {
-	token, err := s.accessToken()
+	token, err := s.tokens.accessToken()
 	if err != nil {
 		return model.Comment{}, err
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 
 	files, err := filesFromUploads(in.Files)
@@ -59,12 +49,12 @@ func (s *CommentService) Create(in CreateCommentInput) (model.Comment, error) {
 }
 
 func (s *CommentService) Delete(id int32) error {
-	token, err := s.accessToken()
+	token, err := s.tokens.accessToken()
 	if err != nil {
 		return err
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	ctx, cancel := rpcContext()
 	defer cancel()
 	return toErrDTO(s.client.Delete(ctx, token, id))
 }

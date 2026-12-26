@@ -21,6 +21,6 @@ export function Delete(id: number): $CancellablePromise<void> {
     return $Call.ByID(3466744245, id);
 }
 
-export function GetList(search: string | null): $CancellablePromise<$models.ListResult> {
+export function GetList(search: string | null): $CancellablePromise<$models.ListResult<model$0.Tag>> {
     return $Call.ByID(1055932754, search);
 }

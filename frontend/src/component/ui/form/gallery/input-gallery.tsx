@@ -12,7 +12,6 @@ interface Props {
     max?: number;
     accept?: string;
     disabled?: boolean;
-    onChange?: (files: File[]) => void;
 }
 
 export const GalleryInput: React.FC<Props> = ({
@@ -22,7 +21,6 @@ export const GalleryInput: React.FC<Props> = ({
     max = 10,
     accept = 'image/*',
     disabled = false,
-    onChange,
 }) => {
     const {
         files,
@@ -34,6 +32,7 @@ export const GalleryInput: React.FC<Props> = ({
         handleFiles,
         handleDrop,
         handleDragLeave,
+        handleDragEnter,
         handleDragOver,
         remove,
     } = useGallery({ name, max, accept });
@@ -57,19 +56,15 @@ export const GalleryInput: React.FC<Props> = ({
                 dragOver={dragOver}
                 hasError={!!error}
                 disabled={disabled}
-                onDragOver={(e) => handleDragOver(e as unknown as React.DragEvent<HTMLDivElement>)}
-                onDragLeave={(e) => handleDragLeave(e as unknown as React.DragEvent<HTMLDivElement>)}
-                onDrop={(e) => handleDrop(e as unknown as React.DragEvent<HTMLDivElement>)}
+                onDragEnter={handleDragEnter}
+                onDragOver={handleDragOver}
+                onDragLeave={handleDragLeave}
+                onDrop={handleDrop}
                 onPick={() => inputRef.current?.click()}
                 onChange={(e) => handleFiles(e)}
             />
 
-            <GalleryPreview
-                entries={entries}
-                removing={removing}
-                onRemove={remove}
-                disabled={disabled}
-            />
+            <GalleryPreview entries={entries} removing={removing} onRemove={remove} disabled={disabled} />
 
             <p
                 id={errorId}

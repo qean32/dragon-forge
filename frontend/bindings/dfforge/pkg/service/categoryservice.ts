@@ -33,7 +33,7 @@ export function Get(id: number): $CancellablePromise<model$0.Category> {
     return $Call.ByID(1313770440, id);
 }
 
-export function GetList(): $CancellablePromise<$models.ListResult> {
+export function GetList(): $CancellablePromise<$models.ListResult<model$0.Category>> {
     return $Call.ByID(1194847216);
 }
 

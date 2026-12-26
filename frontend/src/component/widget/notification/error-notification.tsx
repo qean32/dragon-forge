@@ -13,19 +13,12 @@ export const ErrorNotification: React.FC<ErrorStateProps> = ({
     className,
     title,
     message,
-    onRetry = window.location.reload,
+    onRetry = () => window.location.reload(),
     retryLabel = 'Повторить',
 }) => {
     return (
-        <div
-            role="alert"
-            className={cn('py-10 text-center', className)}
-        >
-            {title && (
-                <h2 className="text-xl font-semibold text-platinum">
-                    {title}
-                </h2>
-            )}
+        <div role="alert" className={cn('py-10 text-center', className)}>
+            {title && <h2 className="text-xl font-semibold text-platinum">{title}</h2>}
             <div className="mt-8 flex flex-col items-center gap-3">
                 <p className="text-dragon">{message}</p>
                 <button

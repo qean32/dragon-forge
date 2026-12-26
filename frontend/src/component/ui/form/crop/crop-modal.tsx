@@ -50,7 +50,7 @@ export const CropModal = ({
                 return;
             }
 
-            const ext = mimeType === 'image/jpeg' ? 'jpg' : mimeType.split('/')[1] ?? 'png';
+            const ext = mimeType === 'image/jpeg' ? 'jpg' : (mimeType.split('/')[1] ?? 'png');
             const file = new File([blob], `cropped.${ext}`, { type: mimeType });
             onCropped(file);
         } catch (e) {
@@ -63,7 +63,7 @@ export const CropModal = ({
     }, [src, croppedAreaPixels, mimeType, quality, onCropped, onCancel, busy]);
 
     return (
-        <div className="flex flex-col gap-4">
+        <div role="dialog" aria-modal="true" aria-label="Обрезка изображения" className="flex flex-col gap-4">
             <div className="relative h-[60vh] min-h-75 w-full overflow-hidden rounded-lg bg-black">
                 {src && (
                     <Cropper

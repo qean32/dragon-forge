@@ -11,9 +11,9 @@ import {
 } from '../../bindings/dfforge/pkg/service/categoryservice';
 import type { Category, SubCategory } from '../../bindings/dfforge/pkg/model/models';
 import type { ListResult } from '../../bindings/dfforge/pkg/service';
-import { BaseService, validateId } from './base.service';
+import { validateId } from './base.service';
 
-export class CategoryService extends BaseService {
+export class CategoryService {
     create(name: string): Promise<Category> {
         return Create(name);
     }
@@ -28,7 +28,7 @@ export class CategoryService extends BaseService {
         return Get(id);
     }
 
-    list(): Promise<ListResult> {
+    list(): Promise<ListResult<Category>> {
         return GetList();
     }
 

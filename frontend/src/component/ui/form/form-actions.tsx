@@ -23,7 +23,7 @@ export const FormActions = ({
     children,
     className,
 }: FormActionsProps) => (
-    <div className={cn("mt-auto flex w-full justify-end gap-2 pt-4", className)}>
+    <div className={cn('mt-auto flex w-full justify-end gap-2 pt-4', className)}>
         {children ?? (
             <>
                 <Button
@@ -37,7 +37,7 @@ export const FormActions = ({
                     {cancelLabel}
                 </Button>
                 <Button
-                    type="submit"
+                    type={onConfirm ? 'button' : 'submit'}
                     variant={submitVariant}
                     size="sm"
                     onClick={onConfirm}

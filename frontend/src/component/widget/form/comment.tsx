@@ -3,7 +3,7 @@ import { AttachmentInput, Button, TextInput } from '@/component/ui';
 import { cn, handleRequest, toast_, toUploadInput } from '@/lib/func';
 import { useMyForm } from '@/lib/hook';
 import { commentService } from '@/service';
-import { Comment, CommentFormSchema, CommentSchema } from '@/model';
+import { Comment, CommentSchema } from '@/model';
 
 interface Props {
     cardId: number;
@@ -12,12 +12,10 @@ interface Props {
 }
 
 export const CommentForm = ({ cardId, className, onCreated }: Props) => {
-    const { form, submitHandler } = useMyForm<CommentFormSchema>({
+    const { form, submitHandler } = useMyForm({
         schema: CommentSchema,
         submitCallBack: async (data) => {
-            const files = data.files?.length
-                ? await Promise.all(data.files.map(toUploadInput))
-                : [];
+            const files = data.files?.length ? await Promise.all(data.files.map(toUploadInput)) : [];
 
             await handleRequest({
                 data: { cardId, message: data.message, files },
@@ -30,8 +28,8 @@ export const CommentForm = ({ cardId, className, onCreated }: Props) => {
             });
         },
         defaultValues: {
-            cardId
-        }
+            cardId,
+        },
     });
 
     const { isSubmitting } = form.formState;
@@ -53,19 +51,9 @@ export const CommentForm = ({ cardId, className, onCreated }: Props) => {
                     />
                 </div>
 
-                <AttachmentInput
-                    name="files"
-                    max={5}
-                    accept="*/*"
-                    disabled={isSubmitting}
-                />
+                <AttachmentInput name="files" max={5} accept="*/*" disabled={isSubmitting} />
 
-                <Button
-                    type="submit"
-                    variant="secondary"
-                    className="shrink-0"
-                    loading={isSubmitting}
-                >
+                <Button type="submit" variant="secondary" className="shrink-0" loading={isSubmitting}>
                     Отправить
                 </Button>
             </form>

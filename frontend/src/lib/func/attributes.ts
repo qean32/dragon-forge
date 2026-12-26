@@ -1,56 +1,44 @@
-import type { Attribute, AttributePattern } from '@/model';
+import type { Attribute } from '@/model';
 
 export type AttributesMap = Record<string, number | null>;
 
-export const parseAttributes = (raw: string | null | undefined): AttributesMap => {
+function readAttributes(raw: string | null | undefined): Record<string, unknown> {
     if (!raw) return {};
     try {
-        const parsed = JSON.parse(raw);
+        const parsed: unknown = JSON.parse(raw);
         if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-            return parsed as AttributesMap;
+            return Object.fromEntries(Object.entries(parsed));
         }
-        return {};
     } catch {
         return {};
     }
-};
+    return {};
+}
 
-export const stringifyAttributes = (attrs: AttributesMap): string => {
-    const cleaned = Object.fromEntries(
-        Object.entries(attrs).filter(
-            ([, v]) => v !== undefined && v !== ('' as any),
+export function parseAttributes(raw: string | null | undefined): AttributesMap {
+    const entries = Object.entries(readAttributes(raw));
+    return Object.fromEntries(
+        entries.filter(
+            (pair): pair is [string, number | null] => pair[1] === null || typeof pair[1] === 'number',
         ),
     );
-    return JSON.stringify(cleaned);
-};
+}
 
-export const buildInitialAttributes = (
-    attributePattern: AttributePattern | undefined | null,
-    raw: string | null | undefined,
-): AttributesMap => {
-    const existing = parseAttributes(raw);
-    const result: AttributesMap = {};
-    (attributePattern?.attributes ?? []).forEach((s: Attribute) => {
-        result[s.name] = existing[s.name] ?? null;
-    });
-    return result;
-};
+// Сохраняем поля старых шаблонов, которые не отображаются в числовом редакторе.
+export function mergeAttributes(raw: string | undefined, changes: AttributesMap): string {
+    return JSON.stringify({ ...readAttributes(raw), ...changes });
+}
 
 /**
  * Вычисляет значение по арифметической формуле, подставляя значения переменных.
  * Формула может содержать имена атрибутов, числа, скобки и операторы + - * /.
  * Возвращает null, если не все переменные заданы или формула некорректна.
  */
-export const evaluateFormula = (
-    formula: string | null | undefined,
-    values: AttributesMap,
-): number | null => {
+export const evaluateFormula = (formula: string | null | undefined, values: AttributesMap): number | null => {
     if (!formula) return null;
 
     // Извлекаем все имена переменных из формулы
-    const varNames = [...formula.matchAll(/[a-zA-Z_][a-zA-Z0-9_]*/g)].map(
-        (m) => m[0],
-    );
+    const varNames = [...formula.matchAll(/[a-zA-Z_][a-zA-Z0-9_]*/g)].map((m) => m[0]);
 
     // Каждая переменная должна быть задана и не null
     for (const v of varNames) {
@@ -73,3 +61,17 @@ export const evaluateFormula = (
         return null;
     }
 };
+
+export function calculateAttributes(stats: Attribute[], values: AttributesMap): AttributesMap {
+    const computed: AttributesMap = {};
+    for (const stat of stats) {
+        if (stat.formula?.trim()) computed[stat.name] = evaluateFormula(stat.formula, values);
+    }
+    return computed;
+}
+
+export function updateAttribute(raw: string | undefined, key: string, input: string): string {
+    const value = input.trim().replace(',', '.');
+    const number = Number(value);
+    return mergeAttributes(raw, { [key]: value && Number.isFinite(number) ? number : null });
+}

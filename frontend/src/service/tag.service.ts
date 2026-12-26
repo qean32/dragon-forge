@@ -1,18 +1,14 @@
-import {
-    Create,
-    GetList,
-    Delete,
-} from '../../bindings/dfforge/pkg/service/tagservice';
+import { Create, GetList, Delete } from '../../bindings/dfforge/pkg/service/tagservice';
 import type { Tag } from '../../bindings/dfforge/pkg/model/models';
 import type { ListResult } from '../../bindings/dfforge/pkg/service';
-import { BaseService, validateId } from './base.service';
+import { validateId } from './base.service';
 
-export class TagService extends BaseService {
+export class TagService {
     create(name: string): Promise<Tag> {
         return Create(name);
     }
 
-    list(search: string | null = null): Promise<ListResult> {
+    list(search: string | null = null): Promise<ListResult<Tag>> {
         return GetList(search);
     }
 

@@ -1,13 +1,9 @@
-import {
-    Get,
-    GetList,
-    Update,
-} from '../../bindings/dfforge/pkg/service/userservice';
+import { Get, GetList, Update } from '../../bindings/dfforge/pkg/service/userservice';
 import type { User } from '../../bindings/dfforge/pkg/model/models';
 import type { ListResult } from '../../bindings/dfforge/pkg/service';
-import { BaseService, validateId } from './base.service';
+import { validateId } from './base.service';
 
-export class UserService extends BaseService {
+export class UserService {
     get(id: number): Promise<User> {
         validateId(id);
         return Get(id);
@@ -17,7 +13,7 @@ export class UserService extends BaseService {
         skip = 0,
         take = 50,
         search = '',
-    }: any & { search?: string }): Promise<ListResult> {
+    }: { skip?: number; take?: number; search?: string } = {}): Promise<ListResult<User>> {
         return GetList(skip, take, search);
     }
 

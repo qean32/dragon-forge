@@ -1,3 +1,4 @@
+import { EditorStatus } from './editor-status';
 import { useId } from 'react';
 import { useGetRequest } from '@/lib/hook';
 import type { Attribute } from '@/model';
@@ -6,14 +7,10 @@ import { AttributeForm } from '../../form';
 import { attributeService } from '@/service';
 import { DialogShell } from '@/component/core';
 
-type Mode = (typeof modeEnum)['create'] | (typeof modeEnum)['update'];
-
-interface Props {
-    mode: Mode;
+type Props = ({ mode: modeEnum.create; statId?: never } | { mode: modeEnum.update; statId: number }) & {
     onClose: () => void;
     onSuccess?: (attribute: Attribute) => void;
-    statId?: number;
-}
+};
 
 export const RedactorAttributeModal = (props: Props) => {
     const { mode, onClose, onSuccess } = props;
@@ -21,22 +18,19 @@ export const RedactorAttributeModal = (props: Props) => {
 
     const statId = mode === modeEnum.update ? props.statId : undefined;
 
-    const { result: attribute, loading } = useGetRequest<{ id: number }, Attribute>({
+    const {
+        result: attribute,
+        loading,
+        error,
+        refetch,
+    } = useGetRequest<{ id: number }, Attribute>({
         fetch: (d) => attributeService.get(d.id),
-        params: { id: statId! },
+        params: { id: statId ?? 0 },
         enabled: mode === modeEnum.update,
     });
 
     if (mode === modeEnum.update && (loading || !attribute)) {
-        return (
-            <div
-                role="status"
-                aria-live="polite"
-                className="flex items-center justify-center py-10 text-text-secondary"
-            >
-                Загрузка…
-            </div>
-        );
+        return <EditorStatus error={error} retry={refetch} onClose={onClose} />;
     }
 
     return (
@@ -52,11 +46,11 @@ export const RedactorAttributeModal = (props: Props) => {
                 defaultValues={
                     mode === modeEnum.update && attribute
                         ? {
-                            name: attribute.name,
-                            formulaName: attribute.formulaname,
-                            description: attribute.description ?? '',
-                            formula: attribute.formula ?? '',
-                        }
+                              name: attribute.name,
+                              formulaName: attribute.formulaname,
+                              description: attribute.description ?? '',
+                              formula: attribute.formula ?? '',
+                          }
                         : undefined
                 }
                 onSuccess={onSuccess}

@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { Layout } from '@/component/core';
-import { ProfileHeader, ProfileWorks } from '@/component/ui/profile';
+import { CardCatalog } from '@/component/widget/card/card-catalog';
+import { ProfileHeader } from '@/component/ui/profile';
 import { useGetRequest } from '@/lib/hook';
 import type { User } from '@/model';
 import { userService } from '@/service';
@@ -24,7 +25,7 @@ export const Profile = () => {
             {error && <p className="text-sm text-dragon">Не удалось загрузить профиль</p>}
             {user && <ProfileHeader user={user} />}
             {Number.isFinite(userId) && userId > 0 && (
-                <ProfileWorks authorId={userId} className="mt-6 sm:mt-8" />
+                <CardCatalog authorId={userId} className="mt-6 sm:mt-8" />
             )}
         </Layout>
     );

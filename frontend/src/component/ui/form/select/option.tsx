@@ -27,11 +27,9 @@ export const Option = React.memo(
             <button
                 id={id}
                 type="button"
-                role="option"
-                aria-selected={isActive}
+                aria-pressed={isActive}
                 aria-disabled={disabled || undefined}
                 disabled={disabled}
-                tabIndex={-1}
                 onClick={handleClick}
                 title={!multiple ? label : undefined}
                 className={cn(
@@ -39,10 +37,7 @@ export const Option = React.memo(
                     multiple && 'bg-darkness',
                     !multiple && 'hover:bg-darkness',
                     isActive && 'text-dragon',
-                    isActive &&
-                    (multiple
-                        ? 'outline-1 outline-dragon text-dragon'
-                        : 'bg-dragon-magic/20'),
+                    isActive && (multiple ? 'outline-1 outline-dragon text-dragon' : 'bg-dragon-magic/20'),
                     disabled && 'cursor-not-allowed opacity-50',
                 )}
             >

@@ -2,29 +2,28 @@ export const nameProject = 'DragonField';
 export const slogan = 'Поле дракона';
 
 type KitType = {
-    defaultValues?: any;
     aspect: number;
 };
 
 export enum modeEnum {
-    update = "update",
-    create = "create"
+    update = 'update',
+    create = 'create',
 }
 
 export const createCardKit: Record<string, KitType> = {
-    "Персонаж": {
+    Персонаж: {
         aspect: 4 / 5,
     },
-    "Вид": {
+    Вид: {
         aspect: 1,
     },
-    "Предмет": {
+    Предмет: {
         aspect: 1,
     },
-    "Механика": {
+    Механика: {
         aspect: 4 / 3,
     },
-    "Карта": {
+    Карта: {
         aspect: 4 / 3,
     },
 };
@@ -41,8 +40,3 @@ export const tip = [
     'Получайте удовольствие — игра создается для развлечения.',
     'Будьте терпеливы и уважайте других — командная игра важнее победы.',
 ] as const;
-
-export enum message {
-    REJECT = "Ошибка",
-    SUCCESS = "Успех",
-}
