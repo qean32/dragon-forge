@@ -1,6 +1,0 @@
-export * from './left-side'
-export * from './credits'
-export * from './description'
-export * from './header'
-export * from './stats'
-export * from './card-attributes'

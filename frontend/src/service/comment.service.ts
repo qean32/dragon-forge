@@ -1,8 +1,8 @@
 import { Create, Delete } from '../../bindings/dragonforge/pkg/service/commentservice';
 import type { FileUploadInput } from '../../bindings/dragonforge/pkg/service/index';
 import type { Comment, CommentFormSchema } from '@/model';
-import { toUploadInput } from '@/lib/func';
 import { validateId } from './base.service';
+import { toUploadInput } from '@/lib/func/utils';
 
 export class CommentService {
     async create(data: CommentFormSchema & { cardId: number }): Promise<Comment> {

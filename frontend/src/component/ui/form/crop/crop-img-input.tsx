@@ -1,11 +1,12 @@
-import { Media } from '../../illustration';
 import React from 'react';
 import { useFormContext } from 'react-hook-form';
 import { useModal } from '@/store';
 import { CropModal } from './crop-modal';
 import { UploadIcon } from '@/assets/icon';
-import { fileToDataUrl, cn, fileValueToPreview, getStaticUrl } from '@/lib/func';
+import { fileToDataUrl, cn, getStaticUrl } from '@/lib/func';
 import type { FileValue } from '@/model';
+import { fileValueToPreview } from '@/lib/func/utils';
+import { Media } from '../../media';
 
 interface Props {
     className?: string;

@@ -1,6 +1,6 @@
 import { listAll } from '@/service/base.service';
 import { create } from 'zustand';
-import type { Attribute, AttributePattern, CompiledPattern } from '@/model';
+import type { Attribute, AttributePattern, ComplitedAttributePattern } from '@/model';
 import { handleRequest } from '@/lib/func';
 import { attributePatternService } from '@/service/attribute-pattern.service';
 import { attributeService } from '@/service/attribute.service';
@@ -9,7 +9,7 @@ import { compiledPatternService } from '@/service';
 interface AttributeState {
     attributes: Attribute[] | null;
     attributePatterns: AttributePattern[] | null;
-    compiledPatterns: CompiledPattern[] | null;
+    compiledPatterns: ComplitedAttributePattern[] | null;
     loading: boolean;
     refetch: () => Promise<void>;
 }

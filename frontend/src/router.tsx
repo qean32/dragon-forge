@@ -4,9 +4,9 @@ import * as page from '@/pages';
 import { ProtectedRouteAuth } from '@/pages/protected-route';
 import { Sidebar } from './component/widget/sidebar';
 
-const Scenarios = lazy(() => import('@/pages/list/scenarios'));
-const Scenario = lazy(() => import('@/pages/scenario'));
-const Dialogues = lazy(() => import('@/pages/list/dialogues'));
+const Scenarios = lazy(() => import('@/pages/panel/scenarios'));
+const Scenario = lazy(() => import('@/pages/redactor/scenario'));
+const Dialogues = lazy(() => import('@/pages/panel/dialogues'));
 const Dialogue = lazy(() => import('@/pages/dialogue'));
 const CardGraph = lazy(() => import('@/pages/card-graph'));
 

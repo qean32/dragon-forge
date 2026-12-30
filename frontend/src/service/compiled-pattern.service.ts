@@ -1,7 +1,7 @@
 import { Create, Update, Delete, Get, GetList } from '../../bindings/dragonforge/pkg/service/complitedservice';
-import type { CompiledPattern } from '@/model';
 import { DEFAULT_TAKE, validateId } from './base.service';
 import { ListResult } from '../../bindings/dragonforge/pkg/service';
+import { ComplitedAttributePattern } from '@/model';
 
 export interface CompiledPatternFilters {
     skip?: number;
@@ -22,7 +22,7 @@ export interface UpdateCompiledPatternInput {
 }
 
 export class CompiledPatternService {
-    create(data: CreateCompiledPatternInput): Promise<CompiledPattern> {
+    create(data: CreateCompiledPatternInput): Promise<ComplitedAttributePattern> {
         validateId(data.AttributePatternId);
         return Create({
             AttributePatternId: data.AttributePatternId,
@@ -30,7 +30,7 @@ export class CompiledPatternService {
         });
     }
 
-    update(req: UpdateCompiledPatternInput): Promise<CompiledPattern> {
+    update(req: UpdateCompiledPatternInput): Promise<ComplitedAttributePattern> {
         validateId(req.id);
         return Update({
             id: req.id,
@@ -44,12 +44,12 @@ export class CompiledPatternService {
         await Delete(id);
     }
 
-    get(id: number): Promise<CompiledPattern> {
+    get(id: number): Promise<ComplitedAttributePattern> {
         validateId(id);
         return Get(id);
     }
 
-    list(filters: CompiledPatternFilters = {}): Promise<ListResult<CompiledPattern>> {
+    list(filters: CompiledPatternFilters = {}): Promise<ListResult<ComplitedAttributePattern>> {
         return GetList(
             filters.skip ?? 0,
             filters.take ?? DEFAULT_TAKE,

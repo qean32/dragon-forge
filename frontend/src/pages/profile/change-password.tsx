@@ -1,4 +1,5 @@
-import { Background, ChangePasswordForm } from '@/component/widget';
+import { Background } from "@/component/ui";
+import { ChangePasswordForm } from "@/component/widget/form";
 
 export const ChangePassword = () => (
     <main className="workspace relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-dark px-4 py-8 sm:py-12">

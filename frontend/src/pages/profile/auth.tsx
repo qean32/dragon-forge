@@ -1,7 +1,8 @@
 import * as React from 'react';
-import { AuthForm, RegistrationForm, Background } from '@/component/widget';
 import { Title } from '@/component/ui/title';
 import { cn } from '@/lib/func';
+import { Background } from '@/component/ui';
+import { AuthForm, RegistrationForm } from '@/component/widget/form';
 
 type Mode = 'login' | 'register';
 
@@ -15,7 +16,7 @@ export const Auth = () => {
     return (
         <main className="workspace relative flex min-h-dvh flex-col items-center justify-center px-4 py-2">
             <Background />
-            <div className="relative w-[26rem] max-w-full rounded-panel border border-edge bg-dark-primary/95 p-8 shadow-2xl">
+            <div className="relative w-104 max-w-full rounded-panel border border-edge bg-dark-primary/95 p-8 shadow-2xl">
                 <div className="relative grid">
                     <section
                         aria-hidden={!isLogin}

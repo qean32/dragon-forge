@@ -1,8 +1,8 @@
-import { Media } from '../illustration';
 import * as React from 'react';
 import { useController } from 'react-hook-form';
 import { cn } from '@/lib/func';
 import { PlusIcon, FileIcon, CloseIcon } from '@/assets/icon';
+import { Media } from '../media';
 
 interface Props {
     name: string;

@@ -1,6 +1,6 @@
-import { Media } from './illustration';
 import { cn, getStaticUrl } from '@/lib/func';
 import { FileIcon } from '@/assets/icon';
+import { Media } from './media';
 
 interface Props {
     url: string;

@@ -1,5 +1,3 @@
 export * from './confirm'
-export * from './root'
 export * from './image'
-export * from './redactor'
-export * from './create'
+export * from './editor-status'

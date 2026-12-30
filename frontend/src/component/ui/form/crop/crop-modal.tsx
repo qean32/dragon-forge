@@ -1,7 +1,8 @@
+import { toast_ } from '@/lib/func';
+import { getCroppedImg } from '@/lib/func/utils';
 import { useCallback, useState } from 'react';
 import Cropper, { type Area } from 'react-easy-crop';
-import { Button } from '@/component/ui';
-import { getCroppedImg, toast_ } from '@/lib/func';
+import { Button } from '../button';
 
 interface Props {
     src: string;

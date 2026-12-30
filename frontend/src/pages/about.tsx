@@ -1,14 +1,6 @@
-import {
-    Carousel,
-    MainBanner,
-    ForAuthors,
-    ForMasters,
-    HowItWorks,
-    Categories,
-    LargeLogo,
-    FeaturedAuthors,
-    WhyItMatters,
-} from '@/component/widget/main';
+import { MainBanner, Carousel, WhyItMatters, ForAuthors, ForMasters, HowItWorks, LargeLogo, FeaturedAuthors } from "@/component/widget/page/main";
+import { Categories } from "./panel";
+
 
 export const About = () => (
     <main className="workspace">

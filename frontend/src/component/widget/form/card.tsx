@@ -1,22 +1,13 @@
 import { FormProvider } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import {
-    AttributesInput,
-    Button,
-    CropImgInput,
-    FormSectionTitle,
-    GalleryInput,
-    SelectTags,
-    TextArea,
-    TextInput,
-} from '@/component/ui';
 import { useMyForm } from '@/lib/hook';
 import { cardService } from '@/service';
 import { handleRequest, toast_, cn } from '@/lib/func';
 import { modeEnum } from '@/config';
-import { AttributePattern, CardFormSchema, CardSchema, CompiledPattern, Card as CardModel } from '@/model';
-import { SelectRelatedCards, SelectSubCategory } from '@/component/ui/form/widget';
-import { SelectCompiledPatterns } from '@/component/ui/form/widget/select-compiled-patterns';
+import { FormSectionTitle, TextInput, TextArea, CropImgInput, GalleryInput } from '@/component/ui';
+import { Button } from '@/component/ui';
+import { CardFormSchema, AttributePattern, CardSchema, ComplitedAttributePattern, Card } from '@/model';
+import { SelectTags, SelectSubCategory, SelectCompiledPatterns, SelectRelatedCards } from '@/component/ui/form/select/widget';
 
 interface Props {
     defaultValues?: Partial<CardFormSchema>;
@@ -25,8 +16,8 @@ interface Props {
     mode?: modeEnum;
     cardId?: number;
     attributePattern?: AttributePattern | null;
-    compiledPatterns?: CompiledPattern[];
-    initialRelated?: CardModel[];
+    compiledPatterns?: ComplitedAttributePattern[];
+    initialRelated?: Card[];
 }
 
 export const CardForm = ({

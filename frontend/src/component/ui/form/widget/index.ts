@@ -1,7 +1,0 @@
-export * from './attribute/attributes-input'
-export * from './google-button'
-export * from './select-attribute-pattern'
-export * from './select-attributes'
-export * from './select-tags'
-export * from './select-subcategory'
-export * from './relative'

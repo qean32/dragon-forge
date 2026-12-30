@@ -1,13 +1,14 @@
 import * as React from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
-import { Layout } from '@/component/core';
-import { CardForm, NoFoundNotification } from '@/component/widget';
 import { createCardKit, modeEnum } from '@/config';
 import { useGetRequest } from '@/lib/hook';
 import { cardService } from '@/service';
-import { isFileUploadInput } from '@/lib/func';
 import { useCategoriesStore, useAttributeStore } from '@/store';
 import type { Card, FileValue } from '@/model';
+import { Layout } from '@/component/main';
+import { CardForm } from '@/component/widget/form';
+import { NoFoundNotification } from '@/component/widget/notification';
+import { isFileUploadInput } from '@/lib/func/utils';
 
 const toDefaultUpload = (s: unknown): FileValue | null => {
     if (!s) return null;

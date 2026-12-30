@@ -1,7 +1,7 @@
 import { Icon } from '@/assets/icon';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/func';
-import { Button } from '@/component/ui';
+import { Button } from './button';
 
 interface FormActionsProps {
     onCancel?: () => void;

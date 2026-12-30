@@ -4,7 +4,7 @@ import { Card as CardItem, DownloadJsonButton, GalleryCard, Slider } from '@/com
 import { GraphIcon } from '@/component/widget/card-graph/graph-icon';
 import { Layout } from '@/component/core';
 import { Credits, Description, Header, Stats, CardAttributes, LeftSide } from '@/component/widget/card';
-import { Comments } from '@/component/widget/comment';
+import { Comments } from '@/component/widget/page/card/comment';
 import { ConfirmModal, NoFoundNotification } from '@/component/widget';
 import type { Card as CardModel } from '@/model';
 import { cardService } from '@/service';

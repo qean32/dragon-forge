@@ -1,11 +1,12 @@
 import { FormProvider } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import { Button, GoogleButton, TextButton, TextInput } from '@/component/ui';
 import { useMyForm } from '@/lib/hook';
 import { AuthSchema } from '@/model';
 import { authService, type AuthResult } from '@/service';
 import { handleRequest, toast_ } from '@/lib/func';
 import { useUserStore } from '@/store/user';
+import { TextInput } from '@/component/ui';
+import { Button, GoogleButton, TextButton } from '@/component/ui';
 
 interface Props {
     onSwitch: () => void;

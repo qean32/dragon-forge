@@ -2,11 +2,12 @@ import * as React from 'react';
 import { FormProvider, useWatch } from 'react-hook-form';
 import { cn } from '@/lib/func';
 import { Icon } from '@/assets/icon';
-import { TextButton, Search, Select, SelectTags, Title } from '@/component/ui';
-import { SelectSubCategory } from '@/component/ui/form/widget/select-subcategory';
 import { useMyForm, useDebouncedCallback } from '@/lib/hook';
 import { FilterFormSchema, FilterSchema } from '@/model';
 import { useCategoriesStore } from '@/store';
+import { Search, Select, Title } from '@/component/ui';
+import { TextButton } from '@/component/ui';
+import { SelectTags, SelectSubCategory } from '@/component/ui/form/select/widget';
 
 interface Props {
     className?: string;
@@ -16,14 +17,14 @@ interface Props {
 export const FilterCatalog = ({ className, onChange }: Props) => {
     const { form, clear } = useMyForm({
         schema: FilterSchema,
-        submitCallBack: async () => {},
+        submitCallBack: async () => { },
     });
 
     const categories = useCategoriesStore((state) => state.categories);
 
     const values = useWatch({ control: form.control }) as FilterFormSchema;
 
-    const debouncedOnChange = useDebouncedCallback(onChange ?? (() => {}), 400);
+    const debouncedOnChange = useDebouncedCallback(onChange ?? (() => { }), 400);
 
     React.useEffect(() => {
         debouncedOnChange?.(values);

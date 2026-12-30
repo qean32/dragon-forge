@@ -1,9 +1,10 @@
 import { AddRelation, Create, Get, GetList, Update, Delete } from '../../bindings/dragonforge/pkg/service/cardservice';
 import type { FileUploadInput, ListResult, UpdateInput } from '../../bindings/dragonforge/pkg/service/index';
 import type { Card } from '../../bindings/dragonforge/pkg/model/models';
-import { parseWailsError, toUploadInput } from '@/lib/func';
+import { parseWailsError } from '@/lib/func';
 import { DEFAULT_TAKE, validateId } from './base.service';
 import { CardFormSchema } from '@/model';
+import { toUploadInput } from '@/lib/func/utils';
 
 export interface CardFilters {
     skip?: number;

@@ -4,5 +4,5 @@ export * from './hub'
 
 export * from './notification'
 export * from './profile'
-export * from './list'
+export * from './panel'
 export * from './redactor'

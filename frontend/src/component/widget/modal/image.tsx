@@ -1,4 +1,5 @@
-import { Media } from '@/component/ui/illustration';
+import { Media } from "@/component/ui";
+
 interface Props {
     src: string;
     alt: string;

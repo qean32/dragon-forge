@@ -1,10 +1,11 @@
 import * as React from 'react';
 import { FormProvider } from 'react-hook-form';
-import { Button, FormSectionTitle, TextInput } from '@/component/ui';
 import { cn, handleRequest, toast_ } from '@/lib/func';
 import { useMyForm } from '@/lib/hook';
 import { ChangePasswordSchema } from '@/model';
 import { authService } from '@/service';
+import { FormSectionTitle, TextInput } from '@/component/ui';
+import { Button } from '@/component/ui';
 
 interface Props {
     className?: string;

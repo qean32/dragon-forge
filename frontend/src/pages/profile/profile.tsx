@@ -1,10 +1,10 @@
 import { useParams } from 'react-router-dom';
-import { Layout } from '@/component/core';
-import { CardCatalog } from '@/component/widget/card/card-catalog';
-import { ProfileHeader } from '@/component/ui/profile';
 import { useGetRequest } from '@/lib/hook';
 import type { User } from '@/model';
 import { userService } from '@/service';
+import { Layout } from '@/component/main';
+import { CardCatalog } from '@/component/widget/page/catalog';
+import { ProfileHeader } from '@/component/widget/profile-header';
 
 export const Profile = () => {
     const { id } = useParams();

@@ -1,8 +1,8 @@
 import * as rpc from '../../bindings/dragonforge/pkg/service/dialogueservice';
 import type { DialogueDetails, DialogueVersion } from '@/model';
 import type { DialogueAction, DialogueGraph } from '@/model/dialogue';
-import { toGraph } from '@/lib/func/dialogue';
 import { parseWailsError } from '@/lib/func/handler-request';
+import { toGraph } from '@/lib/func/utils';
 
 const messages: Record<string, string> = {
     Aborted: 'Диалог уже изменён. Обновите граф перед новой правкой.',
