@@ -27,20 +27,16 @@ export const WhyItMatters: React.FC = () => {
         >
             <div className="w-full max-w-7xl px-4 sm:w-10/12 lg:w-8/12 lg:px-0">
                 <div className="max-w-2xl">
-                    <p className="text-sm font-medium uppercase tracking-wider text-dragon-hover">
-                        Зачем это нужно
-                    </p>
+                    <p className="text-sm font-medium uppercase tracking-wider text-dragon">Зачем это нужно</p>
                     <h2
                         id="why-it-matters-heading"
                         className="mt-2 text-4xl tracking-tight text-platinum sm:text-5xl"
                     >
-                        Почему платформа{' '}
-                        <span className="font-bold text-dragon">важна</span> для команды
+                        Почему платформа <span className="font-bold text-dragon">важна</span> для команды
                     </h2>
                     <p className="mt-3 text-lg text-text-secondary">
-                        Мы делаем одну игру вместе, и без общего пространства
-                        наработки расползаются по десяткам каналов. Платформа
-                        превращает разрозненные идеи в управляемый актив команды.
+                        Мы делаем одну игру вместе, и без общего пространства наработки расползаются по
+                        десяткам каналов. Платформа превращает разрозненные идеи в управляемый актив команды.
                     </p>
                 </div>
 
@@ -51,19 +47,17 @@ export const WhyItMatters: React.FC = () => {
                             className="group relative flex gap-5 rounded-2xl border border-border bg-dark-primary p-6 transition-colors hover:border-dragon-magic"
                         >
                             <span
-                                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-darkness text-lg font-bold text-dragon transition-colors group-hover:border-dragon-magic group-hover:text-dragon-hover"
+                                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-darkness text-lg font-bold text-dragon transition-colors group-hover:border-dragon-magic group-hover:text-dragon"
                                 aria-hidden="true"
                             >
                                 {String(i + 1).padStart(2, '0')}
                             </span>
 
                             <div className="min-w-0">
-                                <h3 className="text-lg font-semibold text-text-primary transition-colors group-hover:text-dragon-hover">
+                                <h3 className="text-lg font-semibold text-text-primary transition-colors group-hover:text-dragon">
                                     {r.title}
                                 </h3>
-                                <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                                    {r.text}
-                                </p>
+                                <p className="mt-2 text-sm leading-relaxed text-text-secondary">{r.text}</p>
                             </div>
 
                             <span

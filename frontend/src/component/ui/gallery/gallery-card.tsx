@@ -1,3 +1,4 @@
+import { Media } from '../illustration';
 import { getStaticUrl } from '@/lib/func';
 import { useModal } from '@/store';
 import { ImageModal } from '@/component/widget/modal';
@@ -25,16 +26,7 @@ export const GalleryCard = ({ image, alt, className }: Props) => {
             )}
         >
             <div className="relative aspect-4/3 w-full overflow-hidden rounded-xl bg-dark-card">
-                <img
-                    src={src}
-                    alt={alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover opacity-100 transition-opacity duration-300 group-hover:opacity-70"
-                    onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                    }}
-                />
+                <Media src={src} alt={alt} className="transition-opacity group-hover:opacity-70" />
             </div>
         </button>
     );

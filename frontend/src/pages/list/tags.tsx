@@ -1,3 +1,4 @@
+import { Icon } from '@/assets/icon';
 import { ManagementList } from './management-list';
 import * as React from 'react';
 import { Layout } from '@/component/core';
@@ -79,11 +80,14 @@ export const Tags = () => {
             ]}
         >
             <PageHeader
+                icon="tag"
                 title="Теги"
                 description="Управление тегами: создание и удаление. Обновление не поддерживается."
                 actions={
                     <>
-                        <Button onClick={handleCreate}>Добавить тег</Button>
+                        <Button icon={<Icon name="plus" />} onClick={handleCreate}>
+                            Добавить тег
+                        </Button>
                         <StatBadge label="Тегов" value={filtered.length} />
                     </>
                 }

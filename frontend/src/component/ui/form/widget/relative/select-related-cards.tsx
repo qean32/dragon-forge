@@ -1,9 +1,9 @@
+import { Cover } from '@/component/ui/illustration';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useController } from 'react-hook-form';
 import { Button, FormSectionTitle } from '@/component/ui';
 import { useModal } from '@/store';
 import type { Card as CardModel } from '@/model';
-import { getStaticUrl } from '@/lib/func';
 import { cardService } from '@/service';
 import { SelectRelatedCardsModal } from './select-related-cards-modal';
 
@@ -105,22 +105,13 @@ export const SelectRelatedCards = ({
             ) : (
                 <ul className="flex flex-col gap-1.5">
                     {visibleCards.map((card) => {
-                        const rawImage = card.label || card.gallery?.find(Boolean) || null;
-                        const image = rawImage ? getStaticUrl(rawImage) : null;
-
                         return (
                             <li
                                 key={card.id}
                                 className="flex items-center gap-3 rounded-lg bg-dark-primary px-2 py-1.5"
                             >
                                 <div className="h-10 w-8 shrink-0 overflow-hidden rounded bg-dark-card">
-                                    {image ? (
-                                        <img
-                                            src={image}
-                                            alt=""
-                                            className="h-full w-full object-cover object-top"
-                                        />
-                                    ) : null}
+                                    <Cover card={card} />
                                 </div>
                                 <div className="min-w-0 flex-1">
                                     <p className="truncate text-sm text-smoke">{card.name}</p>
@@ -132,7 +123,7 @@ export const SelectRelatedCards = ({
                                     size="sm"
                                     onClick={() => handleRemove(card.id)}
                                     aria-label={`Убрать ${card.name}`}
-                                    className="text-xs text-smoke-muted hover:text-red-400"
+                                    className="text-xs text-smoke-muted hover:text-negative"
                                 >
                                     Убрать
                                 </Button>

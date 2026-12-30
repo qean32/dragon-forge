@@ -16,10 +16,7 @@ export const LargeLogo: React.FC = () => {
             aria-labelledby="large-logo-heading"
         >
             <Logo size="icon-3xl" />
-            <h2
-                id="large-logo-heading"
-                className="mt-6 text-center text-3xl text-platinum"
-            >
+            <h2 id="large-logo-heading" className="mt-6 text-center text-3xl text-platinum">
                 {nameProject}
             </h2>
             <p className="mt-2 max-w-md text-center text-sm text-text-secondary">
@@ -37,7 +34,7 @@ export const LargeLogo: React.FC = () => {
                     href="#"
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded-xl border border-border-hover px-6 py-3 text-sm font-semibold text-text-primary transition-colors hover:border-dragon-magic hover:text-dragon-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dragon focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    className="rounded-xl border border-border-hover px-6 py-3 text-sm font-semibold text-text-primary transition-colors hover:border-dragon-magic hover:text-dragon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dragon focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                     Сообщество
                 </a>

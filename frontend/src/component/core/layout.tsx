@@ -17,7 +17,7 @@ type LayoutProps = {
 export const Layout = ({ children, breadcrumbs, maxWidth = 'max-w-[1600px]', className }: LayoutProps) => (
     <main
         className={cn(
-            'min-h-dvh bg-dark p-4 font-sans text-smoke sm:px-6 lg:px-8 2xl:px-10 sm:pl-20',
+            'workspace min-h-dvh px-4 py-6 font-sans text-smoke sm:px-6 lg:px-8 2xl:px-10',
             className,
         )}
     >

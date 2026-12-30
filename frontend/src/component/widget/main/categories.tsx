@@ -1,20 +1,22 @@
 import React from 'react';
+import { Icon, type IconName } from '@/assets/icon';
 import { useNavigate } from 'react-router-dom';
 
 type CategoryKind = 'character' | 'entity' | 'map' | 'mechanics' | 'item';
 
 interface Category {
     kind: CategoryKind;
+    icon: IconName;
     label: string;
     count: number;
 }
 
 const CATEGORIES: readonly Category[] = [
-    { kind: 'character', label: 'Персонажи', count: 2418 },
-    { kind: 'entity', label: 'Существа', count: 1204 },
-    { kind: 'map', label: 'Карты', count: 876 },
-    { kind: 'mechanics', label: 'Механики', count: 1532 },
-    { kind: 'item', label: 'Предметы', count: 3609 },
+    { kind: 'character', icon: 'person', label: 'Персонажи', count: 2418 },
+    { kind: 'entity', icon: 'beast', label: 'Существа', count: 1204 },
+    { kind: 'map', icon: 'map', label: 'Карты', count: 876 },
+    { kind: 'mechanics', icon: 'book', label: 'Механики', count: 1532 },
+    { kind: 'item', icon: 'sword', label: 'Предметы', count: 3609 },
 ] as const;
 
 const countFormatter = new Intl.NumberFormat('ru-RU');
@@ -30,15 +32,9 @@ export const Categories: React.FC = () => {
     );
 
     return (
-        <section
-            className="flex w-full justify-center pt-16"
-            aria-labelledby="categories-heading"
-        >
+        <section className="flex w-full justify-center pt-16" aria-labelledby="categories-heading">
             <div className="w-full max-w-7xl px-4 sm:w-10/12 lg:w-8/12 lg:px-0">
-                <h2
-                    id="categories-heading"
-                    className="text-4xl tracking-tight text-platinum sm:text-5xl"
-                >
+                <h2 id="categories-heading" className="text-4xl tracking-tight text-platinum sm:text-5xl">
                     Пять <span className="font-bold text-dragon">стихий</span> контента
                 </h2>
 
@@ -50,7 +46,8 @@ export const Categories: React.FC = () => {
                                 onClick={() => handleNavigate(c.kind)}
                                 className="group flex h-full w-full flex-col items-start gap-2 rounded-2xl border border-border bg-dark-primary p-5 text-left transition-colors hover:border-dragon-magic hover:bg-darkness focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dragon focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                             >
-                                <span className="text-sm font-semibold text-text-primary group-hover:text-dragon-hover">
+                                <Icon name={c.icon} size={20} />
+                                <span className="text-sm font-semibold text-text-primary group-hover:text-dragon">
                                     {c.label}
                                 </span>
                                 <span className="text-xs text-text-muted">

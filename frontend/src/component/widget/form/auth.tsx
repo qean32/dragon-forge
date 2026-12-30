@@ -45,7 +45,7 @@ export const AuthForm = ({ onSwitch }: Props) => {
                 <TextInput name="password" type="password" label="Пароль" autoComplete="current-password" />
 
                 <div className="mt-auto flex flex-col gap-2">
-                    <Button type="submit" variant="secondary" size="md" fullWidth loading={isSubmitting}>
+                    <Button type="submit" variant="primary" size="md" fullWidth loading={isSubmitting}>
                         Войти
                     </Button>
                     <GoogleButton />

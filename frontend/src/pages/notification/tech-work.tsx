@@ -16,12 +16,7 @@ export const TechWork = ({ className }: Props) => {
     }, []);
 
     return (
-        <main
-            className={cn(
-                'fixed inset-0 flex items-center justify-center',
-                className,
-            )}
-        >
+        <main className={cn('fixed inset-0 flex items-center justify-center', className)}>
             <div className="flex flex-col items-center text-center">
                 <h1 className="text-3xl uppercase">Технический перерыв!</h1>
                 <LogoIcon aria-hidden="true" className="my-2" />

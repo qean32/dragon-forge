@@ -71,7 +71,7 @@ export const ResetPasswordForm = ({ className }: Props) => {
                     />
                 </section>
 
-                <Button type="submit" variant="secondary" loading={isSubmitting}>
+                <Button type="submit" variant="primary" loading={isSubmitting}>
                     Отправить ссылку
                 </Button>
             </form>

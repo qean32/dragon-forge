@@ -13,18 +13,17 @@ export interface SidebarItemProps {
 
 export const SidebarItem = ({ icon, label, active = false, onClick, href }: SidebarItemProps) => {
     const className = cn(
-        'relative flex h-11 w-11 items-center justify-center rounded-xl',
+        'nav-action relative flex h-11 w-11 items-center justify-center rounded-xl',
         'transition-colors duration-200',
         'outline-none focus-visible:ring-2 focus-visible:ring-dragon-magic',
         '2xl:h-12 2xl:w-12',
-        active && 'bg-dragon/10 text-dragon-text-primary',
     );
 
     const initials = React.useMemo(() => label.trim().slice(0, 2).toUpperCase(), [label]);
 
     const content = (
         <>
-            <span className="flex h-5 w-5 items-center justify-center" aria-hidden="true">
+            <span className="flex h-5 w-5 items-center justify-center text-platinum [&_svg]:text-inherit" aria-hidden="true">
                 {icon ?? (
                     <span className="text-md font-semibold leading-none tracking-tight">{initials}</span>
                 )}
@@ -39,7 +38,7 @@ export const SidebarItem = ({ icon, label, active = false, onClick, href }: Side
     );
 
     return (
-        <Hint className="w-fit" positioning={{ placement: 'right', gutter: '0px' }}>
+        <Hint className="rail-hint w-fit" positioning={{ placement: 'right', gutter: '0px' }}>
             <HintTrigger>
                 {href ? (
                     <Link

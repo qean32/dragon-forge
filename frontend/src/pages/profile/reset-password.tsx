@@ -1,7 +1,7 @@
 import { Background, ResetPasswordForm } from '@/component/widget';
 
 export const ResetPassword = () => (
-    <main className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-dark px-4 py-8 sm:py-12">
+    <main className="workspace relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-dark px-4 py-8 sm:py-12">
         <Background />
 
         <div className="relative z-10 w-full max-w-md">

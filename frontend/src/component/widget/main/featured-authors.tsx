@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Title } from '@/component/ui/title';
-import { TextButton } from '@/component/ui';
+import { Icon } from '@/assets/icon';
 
 interface Author {
     id: number;
@@ -11,10 +11,34 @@ interface Author {
 }
 
 const AUTHORS: readonly Author[] = [
-    { id: 1, name: 'Элара Вейн', role: 'Архитектор миров', works: 42, quote: 'Мир начинается с одной карты и одного вопроса: «а что за горизонтом?»' },
-    { id: 2, name: 'Торн Кай', role: 'Мастер бестиария', works: 87, quote: 'Хороший монстр — это не атрибутблок, а история, которую страшно встретить.' },
-    { id: 3, name: 'Мира Соль', role: 'Летописец', works: 31, quote: 'Механики — это скелет. Всё остальное — плоть и кровь кампании.' },
-    { id: 4, name: 'Рейн Олл', role: 'Картограф', works: 24, quote: 'Если игроки спорят о карте — значит, карта удалась.' },
+    {
+        id: 1,
+        name: 'Элара Вейн',
+        role: 'Архитектор миров',
+        works: 42,
+        quote: 'Мир начинается с одной карты и одного вопроса: «а что за горизонтом?»',
+    },
+    {
+        id: 2,
+        name: 'Торн Кай',
+        role: 'Мастер бестиария',
+        works: 87,
+        quote: 'Хороший монстр — это не атрибутблок, а история, которую страшно встретить.',
+    },
+    {
+        id: 3,
+        name: 'Мира Соль',
+        role: 'Летописец',
+        works: 31,
+        quote: 'Механики — это скелет. Всё остальное — плоть и кровь кампании.',
+    },
+    {
+        id: 4,
+        name: 'Рейн Олл',
+        role: 'Картограф',
+        works: 24,
+        quote: 'Если игроки спорят о карте — значит, карта удалась.',
+    },
 ] as const;
 
 export const FeaturedAuthors = () => {
@@ -38,8 +62,11 @@ export const FeaturedAuthors = () => {
                             Участники команды и их вклад в общую игру
                         </p>
                     </div>
-                    <Link to="/community">
-                        <TextButton>Все участники →</TextButton>
+                    <Link
+                        to="/community"
+                        className="inline-flex items-center gap-2 text-sm text-dragon hover:underline"
+                    >
+                        Все участники <Icon name="arrow" size={16} />
                     </Link>
                 </div>
 
@@ -54,7 +81,7 @@ export const FeaturedAuthors = () => {
                                     {a.name.charAt(0)}
                                 </div>
                                 <div className="min-w-0">
-                                    <p className="text-sm font-semibold text-text-primary group-hover:text-dragon-hover">
+                                    <p className="text-sm font-semibold text-text-primary group-hover:text-dragon">
                                         {a.name}
                                     </p>
                                     <p className="text-xs text-text-muted">

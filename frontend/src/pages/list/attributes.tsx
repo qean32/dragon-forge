@@ -1,3 +1,4 @@
+import { Icon } from '@/assets/icon';
 import { listAll } from '@/service/base.service';
 import { ManagementList } from './management-list';
 import { useCallback, useMemo } from 'react';
@@ -125,11 +126,14 @@ export const AttributePatterns = () => {
             ]}
         >
             <PageHeader
+                icon="stats"
                 title="Наборы атрибутов"
                 description="Управление наборами атрибутов: создание, редактирование и удаление."
                 actions={
                     <div className="flex flex-wrap items-center gap-2">
-                        <Button onClick={handleCreate}>Добавить набор</Button>
+                        <Button icon={<Icon name="plus" />} onClick={handleCreate}>
+                            Добавить набор
+                        </Button>
                         <Button variant="ghost" onClick={handleCreateStat}>
                             Создать атрибут
                         </Button>

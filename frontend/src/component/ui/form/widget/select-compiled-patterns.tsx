@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { LogoIcon } from '@/assets/icon';
+import { Icon } from '@/assets/icon';
 import { MultipleSelect } from '../select';
 import { OptionItem } from '../select/option';
 import { useAttributes } from '@/store';
@@ -15,7 +15,7 @@ interface Props {
     disabled?: boolean;
 }
 
-const DEFAULT_ICON = <LogoIcon />;
+const DEFAULT_ICON = <Icon name="layers" />;
 
 export const SelectCompiledPatterns = ({
     name,

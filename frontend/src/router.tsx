@@ -1,7 +1,14 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes, useParams } from 'react-router-dom';
 import * as page from '@/pages';
 import { ProtectedRouteAuth } from '@/pages/protected-route';
 import { Sidebar } from './component/widget/sidebar';
+
+const Scenarios = lazy(() => import('@/pages/list/scenarios'));
+const Scenario = lazy(() => import('@/pages/scenario'));
+const Dialogues = lazy(() => import('@/pages/list/dialogues'));
+const Dialogue = lazy(() => import('@/pages/dialogue'));
+const CardGraph = lazy(() => import('@/pages/card-graph'));
 
 const CardPage = () => {
     const { id } = useParams();
@@ -17,6 +24,85 @@ export const Router = () => (
             <Route element={<page.About />} path="/about" />
             <Route element={<CardPage />} path="/card/:id" />
 
+            <Route
+                path="/card/:id/graph"
+                element={
+                    <Suspense
+                        fallback={
+                            <p role="status" className="ml-20">
+                                Загружаем карту…
+                            </p>
+                        }
+                    >
+                        <CardGraph />
+                    </Suspense>
+                }
+            />
+
+            <Route
+                path="/dialogues"
+                element={
+                    <ProtectedRouteAuth>
+                        <Suspense
+                            fallback={
+                                <p role="status" className="ml-20">
+                                    Загружаем диалоги…
+                                </p>
+                            }
+                        >
+                            <Dialogues />
+                        </Suspense>
+                    </ProtectedRouteAuth>
+                }
+            />
+            <Route
+                path="/dialogues/:id"
+                element={
+                    <ProtectedRouteAuth>
+                        <Suspense
+                            fallback={
+                                <p role="status" className="ml-20">
+                                    Загружаем диалог…
+                                </p>
+                            }
+                        >
+                            <Dialogue />
+                        </Suspense>
+                    </ProtectedRouteAuth>
+                }
+            />
+            <Route
+                path="/scenarios"
+                element={
+                    <ProtectedRouteAuth>
+                        <Suspense
+                            fallback={
+                                <p role="status" className="ml-20">
+                                    Загружаем сценарии…
+                                </p>
+                            }
+                        >
+                            <Scenarios />
+                        </Suspense>
+                    </ProtectedRouteAuth>
+                }
+            />
+            <Route
+                path="/scenarios/:id"
+                element={
+                    <ProtectedRouteAuth>
+                        <Suspense
+                            fallback={
+                                <p role="status" className="ml-20">
+                                    Загружаем сценарий…
+                                </p>
+                            }
+                        >
+                            <Scenario />
+                        </Suspense>
+                    </ProtectedRouteAuth>
+                }
+            />
             {/* list */}
             <Route element={<page.Community />} path="/community" />
             <Route element={<page.Catalog />} path="/catalog" />

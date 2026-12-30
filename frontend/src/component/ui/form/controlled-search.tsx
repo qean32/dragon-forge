@@ -1,3 +1,4 @@
+import { Icon } from '@/assets/icon';
 import React from 'react';
 import { CloseIcon } from '@/assets/icon';
 import { cn } from '@/lib/func';
@@ -94,6 +95,10 @@ export const ControlledSearch: React.FC<Props> = ({
 
     return (
         <div className={cn('relative', className)}>
+            <Icon
+                name="search"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none"
+            />
             <input
                 id={id}
                 name={name}
@@ -110,7 +115,7 @@ export const ControlledSearch: React.FC<Props> = ({
                 spellCheck={false}
                 enterKeyHint="search"
                 className={cn(
-                    'w-full rounded-lg border border-transparent bg-darkness px-3 py-2 text-sm',
+                    'w-full ui-field bg-darkness px-10 py-2 text-sm',
                     'text-dragon-text-primary placeholder:text-dragon-text-secondary',
                     'outline-none transition-colors',
                     'focus:border-border-hover focus:ring-1 focus:ring-platinum/30',

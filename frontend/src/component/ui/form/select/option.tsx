@@ -1,3 +1,4 @@
+import { Icon } from '@/assets/icon';
 import * as React from 'react';
 import { cn } from '@/lib/func';
 
@@ -42,6 +43,7 @@ export const Option = React.memo(
                 )}
             >
                 {label}
+                {isActive && <Icon name="check" size={16} />}
             </button>
         );
     },

@@ -8,6 +8,7 @@ export function Catalog() {
     return (
         <Layout breadcrumbs={[{ label: 'Главная', href: '/' }, { label: 'Каталог' }]}>
             <PageHeader
+                icon="cards"
                 title="Каталог"
                 actions={
                     total !== null && (

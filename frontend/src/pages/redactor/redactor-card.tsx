@@ -33,7 +33,7 @@ const RedactorShell = ({ mode, children, breadcrumbLabel }: ShellProps) => (
         <div className="relative">
             <header className="mb-8 flex flex-col gap-2">
                 <h1 className="text-3xl font-extrabold tracking-tight text-platinum sm:text-4xl min-[900px]:text-5xl">
-                    {mode === modeEnum.update ? 'Редактирование карточки' : 'Создание карточки'}
+                    {mode === modeEnum.update ? 'Редактирование' : 'Создание'} "{breadcrumbLabel}"
                 </h1>
                 <div className="mt-1 h-1 w-16 rounded-full bg-linear-to-r from-dragon-magic to-transparent" />
             </header>

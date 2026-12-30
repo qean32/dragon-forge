@@ -49,6 +49,8 @@ func main() {
 			application.NewService(service.NewAuthService(conn, tokens)),
 			application.NewService(service.NewUserService(conn, tokens)),
 			application.NewService(service.NewCardService(conn, tokens)),
+			application.NewService(service.NewDialogueService(conn, tokens)),
+			application.NewService(service.NewScenarioService(conn, tokens)),
 			application.NewService(service.NewCategoryService(conn, tokens)),
 			application.NewService(service.NewTagService(conn, tokens)),
 			application.NewService(service.NewCommentService(conn, tokens)),

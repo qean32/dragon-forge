@@ -13,19 +13,19 @@ export const Auth = () => {
     const toLogin = React.useCallback(() => setMode('login'), []);
 
     return (
-        <main className="flex min-h-dvh flex-col items-center justify-center px-4 py-2">
+        <main className="workspace relative flex min-h-dvh flex-col items-center justify-center px-4 py-2">
             <Background />
-            <div className="w-96 max-w-full rounded-2xl bg-dark-primary p-8 pt-4 shadow-lg">
-                <div className="grid">
+            <div className="relative w-[26rem] max-w-full rounded-panel border border-edge bg-dark-primary/95 p-8 shadow-2xl">
+                <div className="relative grid">
                     <section
                         aria-hidden={!isLogin}
-                        {...(!isLogin && { inert: '' })}
+                        {...(!isLogin && { inert: true })}
                         className={cn(
                             'col-start-1 row-start-1 flex flex-col gap-4',
                             'transition-[opacity,transform] duration-300 ease-out',
                             isLogin
                                 ? 'translate-x-0 opacity-100'
-                                : '-translate-x-4 opacity-0 pointer-events-none',
+                                : '-translate-x-4 opacity-0 pointer-events-none absolute inset-x-0 top-0 invisible',
                         )}
                     >
                         <header className="flex flex-col gap-1 text-center">
@@ -39,13 +39,13 @@ export const Auth = () => {
 
                     <section
                         aria-hidden={isLogin}
-                        {...(isLogin && { inert: '' })}
+                        {...(isLogin && { inert: true })}
                         className={cn(
                             'col-start-1 row-start-1 flex flex-col gap-4',
                             'transition-[opacity,transform] duration-300 ease-out',
                             !isLogin
                                 ? 'translate-x-0 opacity-100'
-                                : 'translate-x-4 opacity-0 pointer-events-none',
+                                : 'translate-x-4 opacity-0 pointer-events-none absolute inset-x-0 top-0 invisible',
                         )}
                     >
                         <header className="flex flex-col gap-1 text-center">

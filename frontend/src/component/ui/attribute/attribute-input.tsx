@@ -26,7 +26,7 @@ export const AttributeInput = ({
     formula,
 }: Props) => {
     return (
-        <tr className={cn(disabled && 'opacity-50')} title={description}>
+        <tr className="hover:bg-white/5" title={description}>
             <td className="w-12 border-b border-white/10 px-3 py-2 align-middle">
                 <span className="block select-none text-center text-xs text-smoke-muted">{statId}</span>
             </td>
@@ -71,7 +71,7 @@ export const AttributeInput = ({
                             'w-full rounded-md border border-white/20 bg-dark px-3 py-1.5 text-center text-sm text-white outline-none transition-colors',
                             'placeholder:text-smoke-muted',
                             'focus:border-dragon-magic',
-                            'disabled:cursor-not-allowed',
+                            'disabled:cursor-default disabled:text-platinum disabled:bg-transparent disabled:border-transparent',
                         )}
                     />
                 )}

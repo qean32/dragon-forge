@@ -24,12 +24,17 @@ export const CategoryCard = ({
     const subs = category.subCategories ?? [];
 
     return (
-        <article className="group/card relative overflow-hidden rounded-2xl border border-border-hover bg-darkness transition-all duration-300 hover:border-text-secondary/30 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)]">
+        <article className="group/card relative flex h-full flex-col overflow-hidden management-card">
             <div className="pointer-events-none absolute -top-24 -right-24 h-48 w-48 rounded-full bg-platinum/5 blur-2xl opacity-0 transition-opacity duration-300 group-hover/card:opacity-100" />
 
             <header className="relative flex items-center gap-3 border-b border-border-hover/60 px-5 py-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-hover bg-linear-to-br from-dark-primary to-darkness text-platinum">
-                    {category.name[0]}
+                <div
+                    className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border-hover bg-linear-to-br from-dark-primary to-darkness text-platinum"
+                    aria-hidden="true"
+                >
+                    <span className="text-lg font-semibold leading-none tracking-tight">
+                        {category.name[0]}
+                    </span>
                 </div>
 
                 <div className="min-w-0 flex-1">
@@ -65,7 +70,7 @@ export const CategoryCard = ({
                     onClick={() => onDeleteCategory(category)}
                     disabled={busy}
                     aria-label={`Удалить категорию ${category.name}`}
-                    className="h-9 w-9 shrink-0 p-0 text-text-secondary hover:bg-red-500/10 hover:text-red-400"
+                    className="h-9 w-9 shrink-0 p-0 text-text-secondary hover:bg-dragon-soft hover:text-negative"
                 >
                     <TrashIcon />
                 </Button>
@@ -119,7 +124,7 @@ export const CategoryCard = ({
                                         onClick={() => onDeleteSub(category, sub)}
                                         disabled={busy}
                                         aria-label={`Удалить подкатегорию ${sub.name}`}
-                                        className="flex h-7 items-center gap-1.5 px-2 text-xs leading-none text-text-secondary hover:bg-red-500/10 hover:text-red-400"
+                                        className="flex h-7 items-center gap-1.5 px-2 text-xs leading-none text-text-secondary hover:bg-dragon-soft hover:text-negative"
                                     >
                                         <span>Удалить</span>
                                     </Button>

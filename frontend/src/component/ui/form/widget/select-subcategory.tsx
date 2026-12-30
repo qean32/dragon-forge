@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { LogoIcon } from '@/assets/icon';
+import { Icon } from '@/assets/icon';
 import { Select } from '@/component/ui';
 import { useCategories } from '@/store';
 
@@ -61,7 +61,7 @@ export function SelectSubCategory({
 
     return (
         <Select
-            icon={<LogoIcon />}
+            icon={<Icon name="layers" />}
             title={title}
             options={options}
             name={name}

@@ -217,3 +217,17 @@ func filesFromUploads(files []FileUploadInput) ([]*file.FileUpload, error) {
 	}
 	return out, nil
 }
+
+func (s *CardService) AddRelation(sourceID, targetID int32) (model.Card, error) {
+	token, err := s.tokens.accessToken()
+	if err != nil {
+		return model.Card{}, err
+	}
+	ctx, cancel := rpcContext()
+	defer cancel()
+	res, err := s.client.AddRelation(ctx, token, sourceID, targetID)
+	if err != nil {
+		return model.Card{}, toErrDTO(err)
+	}
+	return cardToModel(res), nil
+}

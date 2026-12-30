@@ -1,3 +1,4 @@
+import { cardArt } from '@/component/ui/illustration';
 import * as React from 'react';
 import { Link } from 'react-router-dom';
 import { Button, ImageGallery } from '@/component/ui';
@@ -24,7 +25,7 @@ export const LeftSide = ({ card, className, onFavorite, onDelete, favoriteActive
 
     return (
         <div className={cn('flex flex-col gap-4', className)}>
-            <ImageGallery images={images} alt={card.name} />
+            <ImageGallery images={images} art={cardArt(card)} alt={card.name} />
 
             <div className="flex flex-wrap gap-3">
                 <Button
@@ -41,18 +42,11 @@ export const LeftSide = ({ card, className, onFavorite, onDelete, favoriteActive
                     <Link
                         to={editHref}
                         aria-label="Редактировать"
-                        className="inline-flex"
+                        className="ui-button inline-flex items-center bg-dark-sm border border-border-active px-2 py-1.5 hover:border-dragon"
                     >
-                        <Button variant="secondary" size="sm" tabIndex={-1} aria-hidden="true">
-                            <EditIcon />
-                        </Button>
+                        <EditIcon />
                     </Link>
-                    <Button
-                        variant="secondary"
-                        size="sm"
-                        onClick={onDelete}
-                        aria-label="Удалить"
-                    >
+                    <Button variant="secondary" size="sm" onClick={onDelete} aria-label="Удалить">
                         <TrashIcon />
                     </Button>
                 </ViewAuthor>

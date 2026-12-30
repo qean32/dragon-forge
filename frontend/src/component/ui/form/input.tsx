@@ -52,12 +52,12 @@ export const TextInput = ({
                     aria-invalid={textError ? true : undefined}
                     aria-describedby={textError && !noError ? `${id}-error` : undefined}
                     className={cn(
-                        'w-full rounded-md px-3.5 py-2.5 text-sm transition-all duration-200',
-                        'disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-dark-muted',
+                        'w-full ui-field px-3.5 py-2.5 text-sm transition-all duration-200',
+                        'disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-dark-sm',
                         'focus:outline-none focus-visible:outline-none',
                         'bg-dark-primary',
                         textError && 'border-dragon',
-                        'placeholder:text-text-muted/60',
+                        'placeholder:text-text-muted',
                     )}
                 />
             </div>
@@ -66,7 +66,7 @@ export const TextInput = ({
                 <div className="min-h-[1.2rem]">
                     <p
                         id={`${id}-error`}
-                        className="text-xs text-dragon/90 leading-none"
+                        className="text-xs text-negative leading-none"
                         role={textError ? 'alert' : undefined}
                     >
                         {textError ?? '\u00A0'}

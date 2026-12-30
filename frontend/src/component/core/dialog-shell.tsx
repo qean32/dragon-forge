@@ -33,11 +33,16 @@ export function DialogShell({
         >
             <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between gap-2">
-                    <h2 id={titleId} className="font-display text-lg sm:text-xl text-platinum">
+                    <h2 id={titleId} className="font-semibold text-lg sm:text-xl text-platinum">
                         {title}
                     </h2>
                     {showClose && onClose && (
-                        <button type="button" aria-label="Закрыть" onClick={onClose}>
+                        <button
+                            type="button"
+                            className="ui-button grid h-9 w-9 place-items-center border border-edge hover:border-dragon hover:text-dragon"
+                            aria-label="Закрыть"
+                            onClick={onClose}
+                        >
                             <CloseIcon aria-hidden="true" />
                         </button>
                     )}
@@ -47,7 +52,7 @@ export function DialogShell({
                         {description}
                     </p>
                 )}
-                <div className="h-px bg-dark-border mx-0 -mt-1 mb-3" />
+                <div className="h-px bg-edge mt-2 mb-1" />
             </div>
             {children}
         </div>

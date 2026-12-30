@@ -101,11 +101,11 @@ export const MultipleSelect = ({
 
     return (
         <div className={cn('flex w-full flex-col gap-2', className)}>
-            <div className="flex items-center gap-2 pl-2 text-dragon-magic">
+            <div className="flex items-center gap-2 text-text-secondary">
                 <span className="flex h-4 w-5 items-center justify-center" aria-hidden="true">
                     {icon}
                 </span>
-                <span className="text-[11px] font-bold sm:text-[12px] 2xl:text-[13px]">{title}</span>
+                <span className="text-[13px] font-semibold">{title}</span>
             </div>
 
             <div className="relative">
@@ -119,7 +119,7 @@ export const MultipleSelect = ({
                     aria-controls={open ? panelId : undefined}
                     className={cn(
                         'flex w-full min-w-0 items-center justify-between gap-2',
-                        'rounded-xl border border-transparent bg-dark-primary px-3 py-2.5 sm:px-4 sm:py-3',
+                        'ui-field bg-dark-primary px-3 py-2.5 sm:px-4 sm:py-3',
                         'cursor-pointer transition-colors',
                         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dragon',
                         disabled && 'cursor-not-allowed opacity-50',
@@ -145,7 +145,7 @@ export const MultipleSelect = ({
                         aria-label={title}
                         className={cn(
                             'absolute z-50 flex flex-col rounded-xl bg-dark-primary p-3',
-                            'shadow-[0_5px_6px_rgba(220,38,38,0.020)]',
+                            'border border-edge shadow-panel',
                             'transition-all duration-150 ease-out',
                             origin,
                             state === 'open'

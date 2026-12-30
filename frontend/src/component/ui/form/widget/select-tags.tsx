@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { LogoIcon } from '@/assets/icon';
+import { Icon } from '@/assets/icon';
 import { useTags, useModal } from '@/store';
 import { MultipleSelect } from '../select';
 import { OptionItem } from '../select/option';
@@ -18,7 +18,7 @@ interface Props {
     allowCreate?: boolean;
 }
 
-const DEFAULT_ICON = <LogoIcon />;
+const DEFAULT_ICON = <Icon name="tag" />;
 
 export const SelectTags = ({
     name,

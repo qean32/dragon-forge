@@ -115,8 +115,8 @@ export const Root = ({ entry, isTop, onClose }: Props) => {
                 ref={contentRef}
                 tabIndex={-1}
                 className={cn(
-                    'relative z-10 flex w-full flex-col rounded-lg bg-darkness p-4 shadow-2xl sm:p-6',
-                    'max-h-[calc(100dvh-2rem)] min-h-100 overflow-y-auto',
+                    'relative z-10 flex w-full flex-col rounded-panel border border-edge bg-darkness p-4 shadow-panel sm:p-6',
+                    'max-h-[calc(100dvh-2rem)] overflow-y-auto',
                     'transition-all duration-300 max-w-[90vh]',
                     state === stateModal.open
                         ? 'opacity-100 translate-y-0 scale-100'

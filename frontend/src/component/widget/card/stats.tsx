@@ -16,24 +16,20 @@ export const Stats = ({ tags, className }: Props) => {
 
     return (
         <div className={cn('flex flex-col gap-2', className)}>
-            <Tag className="gap-2 border-dragon bg-dragon-soft text-smoke w-fit flex">
-                <div className="flex justify-center items-center py-1 gap-1">
-                    <StarIcon />
-                    {Number(0).toFixed(1)}
-                </div>
-            </Tag>
+            <span className="inline-flex w-fit items-center gap-1.5 text-sm text-dragon">
+                <StarIcon />
+                {Number(0).toFixed(1)}
+            </span>
 
-            {
-                hasTags && (
-                    <div className="flex flex-wrap items-center gap-3">
-                        {safeTags.map((tag, idx) => {
-                            const label = typeof tag === 'string' ? tag : tag.name;
-                            const key = typeof tag === 'string' ? `${idx}-${tag}` : tag.id;
-                            return <Tag key={key}>{label}</Tag>;
-                        })}
-                    </div>
-                )
-            }
-        </div >
+            {hasTags && (
+                <div className="flex flex-wrap items-center gap-3">
+                    {safeTags.map((tag, idx) => {
+                        const label = typeof tag === 'string' ? tag : tag.name;
+                        const key = typeof tag === 'string' ? `${idx}-${tag}` : tag.id;
+                        return <Tag key={key}>{label}</Tag>;
+                    })}
+                </div>
+            )}
+        </div>
     );
 };

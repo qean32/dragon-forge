@@ -1,0 +1,401 @@
+/* Базовые состояния распространяются и на порталы. */
+:root {
+    --graph-gold: var(--color-dragon);
+    --graph-secondary: var(--color-text-secondary);
+    --graph-border: var(--control-border);
+    --control-border: 1px solid var(--color-edge);
+    --focus-ring: 2px solid var(--color-dragon);
+}
+:where(button:enabled, a[href], select:enabled) {
+    cursor: pointer;
+}
+:where(button, input, select, textarea):disabled {
+    cursor: not-allowed;
+}
+:is(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 3px;
+}
+:where(input, textarea, select) {
+    accent-color: var(--color-dragon-hover);
+}
+:where(input, textarea)::placeholder {
+    color: var(--color-text-muted);
+}
+:is(input, textarea, select)[aria-invalid='true'] {
+    border-color: var(--color-negative);
+}
+:where(button, a) > svg {
+    flex: none;
+}
+.workspace {
+    margin-left: 4rem;
+}
+.side-rail {
+    border-right: var(--control-border);
+}
+.side-rail nav > * {
+    flex-shrink: 0;
+}
+.nav-action:not([aria-current]) {
+    color: var(--color-text-secondary);
+}
+.nav-action:hover {
+    background: var(--color-dark-hover);
+    color: var(--color-platinum);
+}
+.nav-action[aria-current] {
+    background: var(--color-dragon-deep);
+    color: var(--color-dragon);
+}
+.side-rail .nav-action:focus-visible {
+    outline-offset: -2px;
+}
+.ui-button {
+    border-radius: var(--radius-control);
+}
+.ui-button:active:enabled,
+.graph-square:active:enabled,
+.graph-action:active:enabled {
+    filter: brightness(0.86);
+}
+.ui-button svg {
+    max-width: 1.25rem;
+    max-height: 1.25rem;
+}
+.ui-button > span:has(svg) {
+    display: inline-flex;
+}
+.workspace nav[aria-label='Хлебные крошки'] svg {
+    color: var(--color-text-muted);
+    width: 14px;
+}
+.workspace nav[aria-label='Хлебные крошки'] a:hover {
+    color: var(--color-dragon);
+}
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* Локальные атласы. Контейнер всегда сохраняет пропорции своего слота. */
+.engraving,
+.media-frame {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--color-dark-card);
+    isolation: isolate;
+}
+.engraving {
+    container-type: size;
+    pointer-events: none;
+}
+.engraving > span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 102cqmax;
+    aspect-ratio: 1;
+    background-image: url('../../assets/art/chronicle.jpg');
+    background-size: 400% 400%;
+}
+.media-frame > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.2s;
+}
+.media-frame[data-loading='true'] > img {
+    opacity: 0;
+}
+.media-frame[data-loading='true']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, var(--color-edge), transparent 70%)
+        var(--color-dark-sm) 100% 0 / 220% 100%;
+    animation: load-image 1.4s linear infinite;
+}
+@keyframes load-image {
+    to {
+        background-position: -100% 0;
+    }
+}
+.media-missing {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--color-text-secondary);
+}
+.media-missing svg {
+    max-width: 80%;
+}
+.creation {
+    padding: clamp(0px, 1vh, 18px) 0 3rem;
+}
+.creation header {
+    margin-bottom: clamp(22px, 3vw, 40px);
+}
+.creation h1 {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    font-weight: 720;
+    letter-spacing: -0.04em;
+}
+.creation h1::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, var(--color-dragon-hover), transparent);
+}
+.creation header p {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+}
+.creation-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(14px, 1.45vw, 22px);
+}
+.creation-tile {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    aspect-ratio: 1.58;
+    min-height: 164px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-radius: var(--radius-panel);
+    padding: clamp(14px, 1.5vw, 22px);
+    background: var(--color-dark-sm);
+    box-shadow: var(--shadow-panel);
+    transition: transform 0.2s;
+}
+.creation-tile > .engraving {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    transition:
+        transform 0.4s,
+        filter 0.35s;
+    filter: saturate(0.77);
+}
+.creation-tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--color-edge);
+    background: linear-gradient(to top, rgb(8 7 7 / 0.98) 0%, rgb(10 9 9 / 0.79) 24%, transparent 72%);
+}
+.creation-glyph {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-control);
+    border: var(--control-border);
+    background: rgb(12 10 10 / 0.82);
+}
+.creation-tile h2 {
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+    font-weight: 650;
+    letter-spacing: -0.015em;
+}
+.creation-tile > div {
+    min-width: 0;
+}
+.creation-tile :is(h2, p) {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.creation-tile p {
+    font-size: 0.8rem;
+    margin-top: 3px;
+    color: var(--color-dragon-text-secondary);
+}
+.creation-arrow {
+    margin: 0 0 4px 8px;
+}
+.creation-tile:is(:hover, :focus-visible) .engraving {
+    transform: scale(1.05);
+    filter: saturate(1);
+}
+.creation-tile:is(:hover, :focus-visible) .creation-glyph {
+    background: var(--color-dragon);
+}
+.creation-tile:is(:hover, :focus-visible)::before {
+    box-shadow: inset 0 0 0 2px var(--color-dragon);
+}
+@media (max-width: 1110px) {
+    .creation-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+@media (max-width: 830px) {
+    .creation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 500px) {
+    .creation-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .creation h1::after {
+        display: none;
+    }
+}
+.cover-link {
+    min-width: 0;
+    border-radius: var(--radius-panel);
+}
+.cover-link .media-frame {
+    transition: transform 0.3s;
+}
+.cover-link:is(:hover, :focus-visible) .media-frame {
+    transform: scale(1.045);
+}
+.cover-link:is(:hover, :focus-visible) h3 {
+    color: var(--color-dragon);
+}
+.cover-link .cover-slot {
+    position: relative;
+    box-shadow: 0 0 0 1px var(--color-edge);
+}
+.cover-link:is(:hover, :focus-visible) .cover-slot {
+    box-shadow: 0 0 0 2px var(--color-dragon-hover);
+}
+.cover-class {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    border: var(--control-border);
+    background: rgb(11 10 10 / 0.85);
+    padding: 5px;
+    border-radius: 8px;
+}
+.engraving[data-set='harbor'] > span {
+    background-image: url('../../assets/art/harbor.jpg');
+}
+.media-frame.image-zoom img {
+    object-fit: contain;
+}
+.art-seal {
+    display: block;
+    width: 104px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    border: var(--control-border);
+    box-shadow:
+        0 0 0 5px var(--color-dark-primary),
+        0 0 0 6px var(--color-edge);
+}
+.heading-glyph {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    color: var(--color-dragon);
+    background: var(--color-dragon-soft);
+    border-radius: var(--radius-control);
+    border: 1px solid var(--color-dragon);
+}
+.heading-glyph svg {
+    width: 22px;
+    height: 22px;
+}
+.workspace header:has(.heading-glyph) > div:last-child {
+    flex-wrap: wrap;
+}
+.ui-field {
+    border: 1px solid color-mix(in srgb, var(--color-platinum) 39%, transparent);
+    border-radius: var(--radius-control);
+}
+.ui-field:enabled:hover {
+    border-color: var(--color-text-muted);
+}
+.ui-field:enabled:focus,
+.ui-field[aria-expanded='true'] {
+    border-color: var(--color-dragon);
+    box-shadow: 0 0 0 3px var(--color-dragon-soft);
+}
+.ui-field[aria-expanded='true'] {
+    background-color: var(--color-dark-active);
+}
+.ui-field::placeholder {
+    color: var(--color-text-muted);
+}
+
+@media (max-width: 640px) {
+    .workspace header:has(.heading-glyph) > div:last-child {
+        gap: 8px;
+    }
+    .workspace header:has(.heading-glyph) h1 {
+        font-size: 1.5rem;
+    }
+}
+.side-rail .rail-hint {
+    display: flex;
+    align-items: center;
+}
+.side-rail [role='tooltip'] {
+    position: fixed;
+    top: auto;
+    left: 4.25rem;
+    translate: none;
+    border: var(--control-border);
+    background: var(--color-dark-elevated);
+    pointer-events: none;
+}
+.cover-link :is(h3, p) {
+    overflow-wrap: anywhere;
+}
+.ui-button[aria-pressed='true'] {
+    background: var(--color-dragon-deep);
+    color: var(--color-dragon);
+    border-color: currentColor;
+}
+.ui-button[aria-pressed='true'] svg {
+    fill: currentColor;
+}
+.media-frame + button.absolute:focus-visible {
+    outline-offset: -4px;
+}
+.cover-upload:has(+ input:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: 3px;
+}
+.management-card {
+    border-radius: var(--radius-panel);
+    border: var(--control-border);
+    background: var(--color-darkness);
+    transition:
+        box-shadow 0.2s,
+        border-color 0.2s;
+}
+.management-card:is(:hover, :focus-within) {
+    border-color: var(--color-text-muted);
+    box-shadow: var(--shadow-panel);
+}

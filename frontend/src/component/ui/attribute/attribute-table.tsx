@@ -17,10 +17,10 @@ export const AttributeTable = ({ title, stats, current, computed, onUpdate }: At
             {title && (
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-text-secondary">{title}</h3>
             )}
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto border border-edge">
                 <table className="w-full border-separate border-spacing-0 overflow-hidden rounded-md bg-dark-card text-sm">
                     <thead>
-                        <tr className="bg-dark-muted/60">
+                        <tr className="bg-dark-sm/60">
                             <th
                                 scope="col"
                                 className="w-12 border-b border-white/10 px-3 py-4 text-center text-xs font-semibold uppercase tracking-wide text-text-secondary"

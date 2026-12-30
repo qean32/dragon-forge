@@ -13,18 +13,11 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 const VARIANT_STYLES: Record<ButtonVariant, string> = {
-    primary:
-        'bg-dragon text-dragon-text-primary outline-dragon ' +
-        'hover:shadow-[0_0_16px_rgba(139,30,30,0.5)]',
+    primary: 'bg-dragon text-white enabled:hover:bg-dragon-hover border-transparent',
     secondary:
-        'text-dragon-text-primary outline-2 outline-dragon/70 ' +
-        'hover:shadow-[0_0_16px_rgba(139,30,30,0.35)]',
-    ghost:
-        'bg-transparent text-dragon-text-primary outline-transparent ' +
-        'hover:shadow-[0_0_12px_rgba(139,30,30,0.25)]',
-    danger:
-        'bg-dragon-dark text-white outline-dragon-dark ' +
-        'hover:shadow-[0_0_16px_rgba(94,21,21,0.55)]',
+        'text-platinum border-border-active bg-dark-sm enabled:hover:border-dragon enabled:hover:bg-dark-hover',
+    ghost: 'bg-transparent text-text-secondary enabled:hover:bg-dark-hover enabled:hover:text-platinum border-transparent',
+    danger: 'bg-dragon-deep text-dragon enabled:hover:bg-dragon enabled:hover:text-white border-dragon',
 };
 
 const SIZE_STYLES: Record<ButtonSize, string> = {
@@ -52,8 +45,7 @@ export const Button = ({
         className={cn(
             'relative inline-flex min-w-0 items-center justify-center gap-2',
             'font-semibold tracking-wide',
-            'rounded-md',
-            'outline',
+            'ui-button rounded-lg border',
             'cursor-pointer select-none',
             'transition-[box-shadow,opacity,background-color,color] duration-200 ease-out',
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
@@ -68,14 +60,12 @@ export const Button = ({
         {loading ? (
             <span
                 aria-hidden="true"
-                className="h-3.5 w-3.5 shrink-0 animate-dragon-spin rounded-full border-2 border-current border-t-transparent"
+                className="h-3.5 w-3.5 shrink-0 animate-spin rounded-full border-2 border-current border-t-transparent"
             />
         ) : (
             icon
         )}
-        {children != null && children !== '' && (
-            <span className="truncate">{children}</span>
-        )}
+        {children != null && children !== '' && <span className="truncate">{children}</span>}
     </button>
 );
 

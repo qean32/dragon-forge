@@ -9,13 +9,10 @@ const ITEMS = [
 
 export const ForAuthors: React.FC = () => {
     return (
-        <section
-            className="flex w-full justify-center py-16"
-            aria-labelledby="for-authors-heading"
-        >
+        <section className="flex w-full justify-center py-16" aria-labelledby="for-authors-heading">
             <div className="grid w-full max-w-7xl gap-8 px-4 sm:w-10/12 md:grid-cols-2 lg:w-8/12 lg:px-0">
                 <div>
-                    <p className="text-sm font-medium uppercase tracking-wider text-dragon-hover">
+                    <p className="text-sm font-medium uppercase tracking-wider text-dragon">
                         Дизайнерам и авторам
                     </p>
                     <h2

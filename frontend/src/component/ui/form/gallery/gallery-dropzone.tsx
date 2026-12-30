@@ -53,26 +53,26 @@ export const GalleryDropzone = ({
             onClick={onPick}
             className={cn(
                 'group/drop relative flex cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-xl',
-                'border-white/20 border-2 border-dashed p-6 text-center transition-all duration-300',
+                'disabled:cursor-not-allowed disabled:opacity-50 border-2 border-dashed p-6 text-center transition-all duration-300',
                 dragOver
-                    ? 'scale-[1.02] border-dragon-magic bg-dragon-magic/10 shadow-[0_0_24px_rgba(139,30,30,0.35)]'
-                    : 'border-smoke-border bg-dark-primary hover:border-dragon-magic/60',
-                hasError && 'border-dragon',
+                    ? 'scale-[1.02] border-dragon bg-dragon-soft shadow-panel'
+                    : 'border-edge bg-dark-primary enabled:hover:border-dragon',
+                hasError && 'border-negative',
             )}
         >
             <span
                 className={cn(
-                    'flex h-10 w-10 items-center justify-center rounded-full bg-dark-card text-dragon-magic transition-transform duration-300',
+                    'flex h-10 w-10 items-center justify-center rounded-full bg-dark-card text-dragon transition-transform duration-300',
                     dragOver ? 'scale-110 rotate-90' : 'group-hover/drop:scale-101',
                 )}
             >
                 <PlusIcon />
             </span>
 
-            <span className="text-sm font-medium text-smoke transition-colors group-hover/drop:text-dragon-magic">
+            <span className="text-sm font-medium text-smoke transition-colors group-hover/drop:text-dragon">
                 Перетащите картинки или нажмите
             </span>
-            <span className="text-smoke-muted text-lg group-hover/drop:text-dragon-magic">
+            <span className="text-smoke-muted text-lg group-hover/drop:text-dragon">
                 {count}/{max}
             </span>
         </button>

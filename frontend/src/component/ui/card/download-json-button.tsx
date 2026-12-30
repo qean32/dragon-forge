@@ -1,3 +1,4 @@
+import { Icon } from '@/assets/icon';
 import { useCallback } from 'react';
 import { Button } from '@/component/ui';
 import { downloadJson, toast_, cn } from '@/lib/func';
@@ -32,12 +33,11 @@ export const DownloadJsonButton = ({
             size="sm"
             onClick={handleDownload}
             aria-label={label}
+            icon={<Icon name="download" size={16} />}
             title={label}
             className={cn('shrink-0 gap-1.5 w-fit', className)}
         >
-            {showLabel && (
-                <span className="hidden sm:inline">{label}</span>
-            )}
+            {showLabel && <span className="hidden sm:inline">{label}</span>}
         </Button>
     );
 };

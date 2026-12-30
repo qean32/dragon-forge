@@ -1,3 +1,4 @@
+import { Icon } from '@/assets/icon';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/func';
 import { Button } from '@/component/ui';
@@ -18,7 +19,7 @@ export const FormActions = ({
     onConfirm,
     cancelLabel = 'Отмена',
     submitLabel = 'Создать',
-    submitVariant = 'secondary',
+    submitVariant = 'primary',
     isSubmitting = false,
     children,
     className,
@@ -39,6 +40,7 @@ export const FormActions = ({
                 <Button
                     type={onConfirm ? 'button' : 'submit'}
                     variant={submitVariant}
+                    icon={<Icon name={submitVariant === 'danger' ? 'trash' : 'check'} size={16} />}
                     size="sm"
                     onClick={onConfirm}
                     loading={isSubmitting}

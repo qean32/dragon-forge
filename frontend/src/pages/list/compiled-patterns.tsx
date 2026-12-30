@@ -1,3 +1,4 @@
+import { Icon } from '@/assets/icon';
 import { listAll } from '@/service/base.service';
 import { ManagementList } from './management-list';
 import { useCallback } from 'react';
@@ -70,11 +71,14 @@ export const CompiledPatterns = () => {
             ]}
         >
             <PageHeader
+                icon="layers"
                 title="Заполненные наборы"
                 description="Управление заполненными наборами атрибутов: создание, редактирование и удаление."
                 actions={
                     <div className="flex flex-wrap items-center gap-2">
-                        <Button onClick={handleCreate}>Добавить набор</Button>
+                        <Button icon={<Icon name="plus" />} onClick={handleCreate}>
+                            Добавить набор
+                        </Button>
                         <StatBadge label="Наборов" value={patterns.length} />
                     </div>
                 }

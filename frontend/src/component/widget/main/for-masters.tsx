@@ -9,10 +9,7 @@ const ITEMS = [
 
 export const ForMasters: React.FC = () => {
     return (
-        <section
-            className="flex w-full justify-center py-16"
-            aria-labelledby="for-masters-heading"
-        >
+        <section className="flex w-full justify-center py-16" aria-labelledby="for-masters-heading">
             <div className="grid w-full max-w-7xl gap-8 px-4 sm:w-10/12 md:grid-cols-2 lg:w-8/12 lg:px-0">
                 <ul className="order-2 flex flex-col gap-3 self-center md:order-1">
                     {ITEMS.map((t) => (
@@ -26,7 +23,7 @@ export const ForMasters: React.FC = () => {
                     ))}
                 </ul>
                 <div className="order-1 md:order-2 md:text-right">
-                    <p className="text-sm font-medium uppercase tracking-wider text-dragon-hover">
+                    <p className="text-sm font-medium uppercase tracking-wider text-dragon">
                         Гейм-дизайнерам и мастерам
                     </p>
                     <h2

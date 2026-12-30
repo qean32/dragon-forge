@@ -37,12 +37,26 @@ export interface Card {
     "updatedAt": string;
 }
 
+export interface CardLink {
+    "id": number;
+    "name": string;
+    "subtitle": string;
+    "label": string;
+}
+
 export interface Category {
     "id": number;
     "name": string;
     "AttributePatternId"?: number | null;
     "attributePattern"?: AttributePattern | null;
     "subCategories"?: SubCategory[] | null;
+}
+
+export interface Chapter {
+    "id": number;
+    "position": number;
+    "title": string;
+    "cards": CardLink[] | null;
 }
 
 export interface Comment {
@@ -65,6 +79,61 @@ export interface ComplitedAttributePattern {
     "cards"?: Card[] | null;
     "createdAt": string;
     "updatedAt": string;
+}
+
+export interface Dialogue {
+    "id": number;
+    "revision": number;
+    "details": DialogueDetails;
+    "startId": number;
+    "nodes": DialogueNode[] | null;
+}
+
+export interface DialogueDetails {
+    "title": string;
+    "description": string;
+    "context": string;
+}
+
+export interface DialogueEdge {
+    "id": number;
+    "sourceId": number;
+    "targetId": number;
+    "label": string;
+}
+
+export interface DialogueNode {
+    "id": number;
+    "speaker": number;
+    "kind": number;
+    "text": string;
+    "outcome": string;
+    "x": number;
+    "y": number;
+    "choices": DialogueEdge[] | null;
+}
+
+export interface DialogueVersion {
+    "id": number;
+    "revision": number;
+}
+
+export interface Scenario {
+    "id": number;
+    "revision": number;
+    "details": ScenarioDetails;
+    "chapterCount": number;
+    "chapters": Chapter[] | null;
+}
+
+export interface ScenarioDetails {
+    "title": string;
+    "description": string;
+}
+
+export interface ScenarioVersion {
+    "id": number;
+    "revision": number;
 }
 
 export interface SubCategory {

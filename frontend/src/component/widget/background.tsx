@@ -1,3 +1,4 @@
+import { Illustration } from '@/component/ui/illustration';
 import { cn } from '@/lib/func';
 
 interface Props {
@@ -6,16 +7,12 @@ interface Props {
 
 export const Background = ({ className }: Props) => (
     <div
-        className={cn(
-            'pointer-events-none absolute inset-0 z-0 overflow-hidden',
-            className,
-        )}
+        className={cn('pointer-events-none absolute inset-0 z-0 overflow-hidden', className)}
         aria-hidden="true"
     >
-        {/* Свечение */}
-        <div
-            className="absolute left-1/2 top-0 h-150 w-150 -translate-x-1/2 rounded-full bg-dragon-magic/15 blur-[120px]"
-            aria-hidden="true"
-        />
+        <div className="absolute inset-0 opacity-30">
+            <Illustration art="port" />
+        </div>
+        <div className="absolute inset-0 bg-radial from-dark/80 to-dark/30" />
     </div>
 );

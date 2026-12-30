@@ -30,19 +30,14 @@ export const ConfirmModal = ({
             className="flex flex-1 flex-col gap-6"
         >
             <div className="flex items-center gap-3">
-                <div className="shrink-0 p-2 rounded-lg bg-dragon/10">
+                <div className="shrink-0 p-2 rounded-lg bg-dragon-soft text-negative">
                     <AlertIcon />
                 </div>
                 <div>
-                    <h2
-                        id={titleId}
-                        className="font-display text-lg sm:text-xl text-platinum leading-snug"
-                    >
+                    <h2 id={titleId} className="font-semibold text-lg sm:text-xl text-platinum leading-snug">
                         {title}
                     </h2>
-                    <p className="mt-1 text-sm text-text-secondary">
-                        Это действие нельзя отменить.
-                    </p>
+                    <p className="mt-1 text-sm text-text-secondary">Это действие нельзя отменить.</p>
                 </div>
             </div>
             <FormActions
@@ -50,7 +45,7 @@ export const ConfirmModal = ({
                 onCancel={onClose}
                 submitLabel={confirmLabel}
                 cancelLabel={cancelLabel}
-                submitVariant={isDanger ? 'danger' : 'secondary'}
+                submitVariant={isDanger ? 'danger' : 'primary'}
             />
         </div>
     );

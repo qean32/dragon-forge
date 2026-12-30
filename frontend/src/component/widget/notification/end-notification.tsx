@@ -1,3 +1,4 @@
+import { Icon } from '@/assets/icon';
 import React from 'react';
 import { cn } from '@/lib/func';
 
@@ -10,8 +11,12 @@ export const EndNotification: React.FC<Props> = ({ className }) => {
         <p
             role="status"
             aria-live="polite"
-            className={cn('pt-4 text-center text-text-muted', className)}
+            className={cn(
+                'flex items-center justify-center gap-2 pt-4 text-center text-sm text-text-muted',
+                className,
+            )}
         >
+            <Icon name="check" size={16} />
             Конец
         </p>
     );

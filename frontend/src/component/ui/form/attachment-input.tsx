@@ -1,3 +1,4 @@
+import { Media } from '../illustration';
 import * as React from 'react';
 import { useController } from 'react-hook-form';
 import { cn } from '@/lib/func';
@@ -139,7 +140,7 @@ export const AttachmentInput = ({
             </div>
 
             {fieldState.error && (
-                <p role="alert" className="text-xs text-red-400">
+                <p role="alert" className="text-xs text-negative">
                     {fieldState.error.message}
                 </p>
             )}
@@ -152,24 +153,16 @@ export const AttachmentInput = ({
                             className="group relative flex items-center gap-2 rounded-lg border border-white/10 bg-dark-card px-2 py-1.5"
                         >
                             {p.isImage ? (
-                                <img
-                                    src={p.url}
-                                    alt=""
-                                    className="h-8 w-8 rounded object-cover"
-                                    onError={(e) => {
-                                        e.currentTarget.style.display = 'none';
-                                    }}
-                                />
+                                <span className="h-8 w-8 shrink-0 rounded overflow-hidden">
+                                    <Media src={p.url} alt="" />
+                                </span>
                             ) : (
                                 <div className="flex h-8 w-8 items-center justify-center rounded bg-white/5">
                                     <FileIcon className="text-smoke-muted" aria-hidden="true" />
                                 </div>
                             )}
 
-                            <span
-                                className="max-w-32 truncate text-xs text-smoke"
-                                title={p.name}
-                            >
+                            <span className="max-w-32 truncate text-xs text-smoke" title={p.name}>
                                 {p.name}
                             </span>
 
@@ -178,7 +171,7 @@ export const AttachmentInput = ({
                                 onClick={() => handleRemove(p.key)}
                                 disabled={disabled}
                                 aria-label={`Удалить файл ${p.name}`}
-                                className="ml-1 text-smoke-muted transition-colors hover:text-red-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-platinum"
+                                className="ml-1 text-smoke-muted transition-colors hover:text-negative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-platinum"
                             >
                                 <CloseIcon aria-hidden="true" />
                             </button>

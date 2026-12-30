@@ -33,16 +33,11 @@ export const HowItWorks: React.FC = () => {
     }, [navigate]);
 
     return (
-        <section
-            className="flex w-full justify-center py-20"
-            aria-labelledby="how-it-works-heading"
-        >
+        <section className="flex w-full justify-center py-20" aria-labelledby="how-it-works-heading">
             <div className="w-full max-w-7xl px-4 sm:w-10/12 lg:w-8/12 lg:px-0">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <div className="max-w-xl">
-                        <p className="text-sm font-medium uppercase tracking-wider text-dragon-hover">
-                            Процесс
-                        </p>
+                        <p className="text-sm font-medium uppercase tracking-wider text-dragon">Процесс</p>
                         <h2
                             id="how-it-works-heading"
                             className="mt-2 text-4xl tracking-tight text-platinum sm:text-5xl"
@@ -53,7 +48,7 @@ export const HowItWorks: React.FC = () => {
                     <button
                         type="button"
                         onClick={handleExamplesClick}
-                        className="text-sm font-medium text-text-secondary transition-colors hover:text-dragon-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dragon focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                        className="text-sm font-medium text-text-secondary transition-colors hover:text-dragon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dragon focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                     >
                         Посмотреть примеры наработок →
                     </button>
@@ -75,12 +70,8 @@ export const HowItWorks: React.FC = () => {
                                     {s.n}
                                 </div>
 
-                                <p className="mt-6 text-xl font-semibold text-text-primary">
-                                    {s.title}
-                                </p>
-                                <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                                    {s.text}
-                                </p>
+                                <p className="mt-6 text-xl font-semibold text-text-primary">{s.title}</p>
+                                <p className="mt-2 text-sm leading-relaxed text-text-secondary">{s.text}</p>
 
                                 {i < STEPS.length - 1 && (
                                     <span

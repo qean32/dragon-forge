@@ -1,3 +1,4 @@
+import { Media } from '../illustration';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/func';
 import { useUser } from '@/store/user';
@@ -27,12 +28,7 @@ const TEXT_SIZE: Record<AvatarSize, string> = {
     xl: 'text-4xl sm:text-5xl 2xl:text-6xl',
 };
 
-export const ProfileAvatar = ({
-    src,
-    size = 'md',
-    className,
-    to,
-}: Props) => {
+export const ProfileAvatar = ({ src, size = 'md', className, to }: Props) => {
     const { user, loading } = useUser();
 
     const initial = user?.name?.trim().charAt(0).toUpperCase() || '?';
@@ -58,25 +54,16 @@ export const ProfileAvatar = ({
             aria-label={label}
             title={user?.name}
             className={cn(
-                'relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-dark-primary',
+                'relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-dragon-deep border border-dragon-hover',
                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-platinum',
                 CONTAINER_SIZE[size],
                 className,
             )}
         >
             {src ? (
-                <img
-                    src={src}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                />
+                <Media src={src} alt="" fallback={<span className="media-missing">{initial}</span>} />
             ) : (
-                <span
-                    aria-hidden="true"
-                    className={cn('font-bold text-text-secondary', TEXT_SIZE[size])}
-                >
+                <span aria-hidden="true" className={cn('text-platinum font-bold', TEXT_SIZE[size])}>
                     {initial}
                 </span>
             )}

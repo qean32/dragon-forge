@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Card as CardItem, DownloadJsonButton, GalleryCard, Slider } from '@/component/ui';
+import { GraphIcon } from '@/component/widget/card-graph/graph-icon';
 import { Layout } from '@/component/core';
 import { Credits, Description, Header, Stats, CardAttributes, LeftSide } from '@/component/widget/card';
 import { Comments } from '@/component/widget/comment';
@@ -68,11 +69,20 @@ export const Card = () => {
 
                 <div className="flex min-w-0 flex-col gap-6">
                     <Header data={card} />
-                    <DownloadJsonButton
-                        data={card}
-                        filename={`${toSafeFilename(card.name, `card-${card.id}`)}-${card.id}`}
-                        label="Скачать JSON"
-                    />
+                    <div className="flex flex-wrap items-center gap-3">
+                        <Link
+                            to={`/card/${card.id}/graph`}
+                            className="inline-flex items-center gap-2 rounded-lg bg-dragon px-4 py-2 text-sm hover:bg-dragon-hover"
+                        >
+                            <GraphIcon name="graph" size={17} />
+                            Карта связей
+                        </Link>
+                        <DownloadJsonButton
+                            data={card}
+                            filename={`${toSafeFilename(card.name, `card-${card.id}`)}-${card.id}`}
+                            label="Скачать JSON"
+                        />
+                    </div>
 
                     <Stats tags={card.tags ?? []} />
 

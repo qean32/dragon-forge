@@ -1,3 +1,4 @@
+import { Media } from './illustration';
 import { cn, getStaticUrl } from '@/lib/func';
 import { FileIcon } from '@/assets/icon';
 
@@ -9,8 +10,7 @@ interface Props {
 
 const IMAGE_EXT_RE = /\.(png|jpe?g|gif|webp|svg|bmp|avif)(\?.*)?$/i;
 
-const isImageUrl = (url: string) =>
-    url.startsWith('data:image/') || IMAGE_EXT_RE.test(url);
+const isImageUrl = (url: string) => url.startsWith('data:image/') || IMAGE_EXT_RE.test(url);
 
 const getFileName = (url: string): string => {
     try {
@@ -34,21 +34,12 @@ export const FileLink = ({ url, className, fileName: fileNameProp }: Props) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(
-                    'block w-40 overflow-hidden rounded-lg bg-dark-card',
+                    'block aspect-4/3 w-40 overflow-hidden rounded-lg bg-dark-card',
                     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-platinum',
                     className,
                 )}
             >
-                <img
-                    src={fullUrl}
-                    alt={fileName}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-4/3 w-full object-cover"
-                    onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                    }}
-                />
+                <Media src={fullUrl} alt={fileName} />
             </a>
         );
     }

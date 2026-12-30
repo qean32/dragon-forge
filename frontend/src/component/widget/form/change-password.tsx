@@ -80,7 +80,7 @@ export const ChangePasswordForm = ({ className }: Props) => {
                     />
                 </section>
 
-                <Button type="submit" variant="secondary" loading={isSubmitting}>
+                <Button type="submit" variant="primary" loading={isSubmitting}>
                     Сохранить пароль
                 </Button>
             </form>

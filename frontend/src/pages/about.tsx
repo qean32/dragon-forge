@@ -11,7 +11,7 @@ import {
 } from '@/component/widget/main';
 
 export const About = () => (
-    <main>
+    <main className="workspace">
         <MainBanner />
         <Carousel />
         <WhyItMatters />

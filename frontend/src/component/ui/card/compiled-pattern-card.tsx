@@ -1,3 +1,4 @@
+import { Icon } from '@/assets/icon';
 import type { CompiledPattern } from '@/model';
 import { EditIcon, TrashIcon } from '@/assets/icon';
 import { Button } from '../form';
@@ -10,12 +11,11 @@ interface Props {
 }
 
 export const CompiledPatternCard = ({ pattern, onUpdate, onDelete, busy = false }: Props) => {
-    const initial = pattern.attributePattern?.name?.trim().charAt(0).toUpperCase() || '?';
     const attributesCount = pattern.attributePattern?.attributes?.length ?? 0;
 
     return (
         <article
-            className="group/card relative overflow-hidden rounded-2xl border border-border-hover bg-darkness transition-all duration-300 hover:border-text-secondary/30 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)]"
+            className="group/card relative overflow-hidden management-card"
             aria-labelledby={`compiled-${pattern.id}-title`}
         >
             <div className="pointer-events-none absolute -top-24 -right-24 h-48 w-48 rounded-full bg-platinum/5 blur-2xl opacity-0 transition-opacity duration-300 group-hover/card:opacity-100" />
@@ -23,7 +23,7 @@ export const CompiledPatternCard = ({ pattern, onUpdate, onDelete, busy = false 
             <header className="relative flex items-center gap-3 border-b border-border-hover/60 px-5 py-4">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-hover bg-linear-to-br from-dark-primary to-darkness text-platinum">
                     <span className="text-base font-bold" aria-hidden="true">
-                        {initial}
+                        <Icon name="layers" size={20} />
                     </span>
                 </div>
 
@@ -64,7 +64,7 @@ export const CompiledPatternCard = ({ pattern, onUpdate, onDelete, busy = false 
                     onClick={() => onDelete(pattern)}
                     disabled={busy}
                     aria-label={`Удалить заполненный набор #${pattern.id}`}
-                    className="h-9 w-9 shrink-0 p-0 text-text-secondary hover:bg-red-500/10 hover:text-red-400"
+                    className="h-9 w-9 shrink-0 p-0 text-text-secondary hover:bg-dragon-soft hover:text-negative"
                 >
                     <TrashIcon aria-hidden="true" />
                 </Button>

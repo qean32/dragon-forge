@@ -1,3 +1,4 @@
+import { Media } from '../../illustration';
 import React from 'react';
 import { useFormContext } from 'react-hook-form';
 import { useModal } from '@/store';
@@ -75,22 +76,14 @@ export const CropImgInput: React.FC<Props> = ({
                 htmlFor={id}
                 style={{ aspectRatio: aspect }}
                 className={cn(
-                    'group relative flex w-60 max-w-full cursor-pointer overflow-hidden rounded-xl bg-dark-card transition-all duration-200',
-                    'focus-within:ring-2 focus-within:ring-dragon-magic/60',
+                    'group relative flex w-60 max-w-full cursor-pointer overflow-hidden rounded-xl border border-dashed border-edge hover:border-dragon bg-dark-card transition-all duration-200',
+                    'cover-upload',
                     disabled && 'pointer-events-none opacity-60',
                     labelClass,
                 )}
             >
                 {preview ? (
-                    <img
-                        src={getStaticUrl(preview)}
-                        alt=""
-                        style={{ aspectRatio: aspect }}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.01]"
-                        onError={(e) => {
-                            e.currentTarget.style.display = 'none';
-                        }}
-                    />
+                    <Media src={getStaticUrl(preview)} alt="Предпросмотр обложки" />
                 ) : (
                     <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-smoke-muted">
                         <UploadIcon aria-hidden="true" />
@@ -110,6 +103,7 @@ export const CropImgInput: React.FC<Props> = ({
             <input
                 accept="image/png,image/jpeg,image/jpg,image/webp,image/svg+xml"
                 type="file"
+                aria-label={preview ? 'Изменить обложку' : 'Загрузить обложку'}
                 id={id}
                 className="sr-only"
                 onChange={changeHandler}

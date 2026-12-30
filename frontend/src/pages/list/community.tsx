@@ -41,6 +41,7 @@ export const Community = () => {
     return (
         <Layout breadcrumbs={[{ label: 'Главная', href: '/' }, { label: 'Пользователи' }]}>
             <PageHeader
+                icon="users"
                 title="Пользователи"
                 description="Список зарегистрированных пользователей. Используйте поиск для фильтрации."
             />

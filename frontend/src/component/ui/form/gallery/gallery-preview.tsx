@@ -1,3 +1,4 @@
+import { Media } from '../../illustration';
 import { cn, getStaticUrl } from '@/lib/func';
 import { CloseIcon } from '@/assets/icon';
 import { PreviewEntry } from '@/lib/hook';
@@ -27,18 +28,12 @@ export const GalleryPreview = ({ entries, removing, onRemove, disabled = false }
                         )}
                     >
                         {src ? (
-                            <img
+                            <Media
                                 src={src}
                                 alt=""
-                                loading="lazy"
-                                draggable={false}
-                                className={cn(
-                                    'h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.01]',
-                                    isRemoving && 'scale-95 opacity-0 transition-all duration-200',
-                                )}
-                                onError={(e) => {
-                                    e.currentTarget.style.display = 'none';
-                                }}
+                                className={
+                                    isRemoving ? 'opacity-0' : 'transition-transform group-hover:scale-[1.01]'
+                                }
                             />
                         ) : (
                             <div className="flex h-full w-full items-center justify-center text-xs text-text-muted">

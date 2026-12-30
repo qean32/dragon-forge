@@ -54,3 +54,7 @@ func (c *CardClient) Delete(ctx context.Context, token string, id int32) error {
 	_, err := c.cc.Delete(WithAuth(ctx, token), &card.DeleteRequest{Id: id})
 	return err
 }
+
+func (c *CardClient) AddRelation(ctx context.Context, token string, sourceID, targetID int32) (*card.Card, error) {
+	return c.cc.AddRelation(WithAuth(ctx, token), &card.AddRelationRequest{SourceId: sourceID, TargetId: targetID})
+}

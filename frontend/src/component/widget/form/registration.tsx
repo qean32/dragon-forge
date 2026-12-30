@@ -65,7 +65,7 @@ export const RegistrationForm = ({ onSwitch }: Props) => {
                 />
 
                 <div className="mt-auto flex flex-col gap-2">
-                    <Button type="submit" variant="secondary" size="md" fullWidth loading={isSubmitting}>
+                    <Button type="submit" variant="primary" size="md" fullWidth loading={isSubmitting}>
                         Зарегистрироваться
                     </Button>
                     <GoogleButton mode="register" />

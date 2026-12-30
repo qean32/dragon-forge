@@ -1,3 +1,4 @@
+import { Icon } from '@/assets/icon';
 import type { AttributePattern, Attribute } from '@/model';
 import { EditIcon, TrashIcon } from '@/assets/icon';
 import { Button } from '../form';
@@ -20,11 +21,10 @@ export const AttributePatternCard = ({
     busy = false,
 }: Props) => {
     const attributes = pattern.attributes ?? [];
-    const initial = pattern.name?.trim().charAt(0).toUpperCase() || '?';
 
     return (
         <article
-            className="group/card relative overflow-hidden rounded-2xl border border-border-hover bg-darkness transition-all duration-300 hover:border-text-secondary/30 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)]"
+            className="group/card relative flex h-full flex-col overflow-hidden management-card"
             aria-labelledby={`attribute-pattern-${pattern.id}-title`}
         >
             <div className="pointer-events-none absolute -top-24 -right-24 h-48 w-48 rounded-full bg-platinum/5 blur-2xl opacity-0 transition-opacity duration-300 group-hover/card:opacity-100" />
@@ -32,7 +32,7 @@ export const AttributePatternCard = ({
             <header className="relative flex items-center gap-3 border-b border-border-hover/60 px-5 py-4">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-hover bg-linear-to-br from-dark-primary to-darkness text-platinum">
                     <span className="text-base font-bold" aria-hidden="true">
-                        {initial}
+                        <Icon name="stats" size={20} />
                     </span>
                 </div>
 
@@ -47,7 +47,9 @@ export const AttributePatternCard = ({
                         <span className="rounded-md bg-dark-primary/70 px-1.5 py-0.5 font-mono text-[10px]">
                             #{pattern.id}
                         </span>
-                        <span className="text-text-secondary/60" aria-hidden="true">·</span>
+                        <span className="text-text-secondary/60" aria-hidden="true">
+                            ·
+                        </span>
                         <span>
                             {attributes.length}{' '}
                             {pluralize(attributes.length, 'атрибут', 'атрибута', 'атрибутов')}
@@ -72,7 +74,7 @@ export const AttributePatternCard = ({
                     onClick={() => onDelete(pattern)}
                     disabled={busy}
                     aria-label={`Удалить набор ${pattern.name}`}
-                    className="h-9 w-9 shrink-0 p-0 text-text-secondary hover:bg-red-500/10 hover:text-red-400"
+                    className="h-9 w-9 shrink-0 p-0 text-text-secondary hover:bg-dragon-soft hover:text-negative"
                 >
                     <TrashIcon aria-hidden="true" />
                 </Button>
@@ -80,9 +82,7 @@ export const AttributePatternCard = ({
 
             <div className="relative p-2">
                 {attributes.length === 0 ? (
-                    <p className="px-3 py-4 text-center text-xs italic text-text-secondary">
-                        Нет атрибутов
-                    </p>
+                    <p className="px-3 py-4 text-center text-xs italic text-text-secondary">Нет атрибутов</p>
                 ) : (
                     <ul className="space-y-0.5">
                         {attributes.map((attribute) => (
@@ -118,7 +118,7 @@ export const AttributePatternCard = ({
                                         onClick={() => onDeleteStat(pattern, attribute)}
                                         disabled={busy}
                                         aria-label={`Удалить атрибут ${attribute.name}`}
-                                        className="h-7 gap-1.5 px-2 text-xs text-text-secondary hover:bg-red-500/10 hover:text-red-400"
+                                        className="h-7 gap-1.5 px-2 text-xs text-text-secondary hover:bg-dragon-soft hover:text-negative"
                                     >
                                         <TrashIcon aria-hidden="true" />
                                     </Button>

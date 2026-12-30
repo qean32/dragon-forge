@@ -13,6 +13,10 @@ import * as model$0 from "../model/models.js";
 // @ts-ignore: Unused imports
 import * as $models from "./models.js";
 
+export function AddRelation(sourceID: number, targetID: number): $CancellablePromise<model$0.Card> {
+    return $Call.ByID(2041551958, sourceID, targetID);
+}
+
 export function Create($in: $models.CreateInput): $CancellablePromise<model$0.Card> {
     return $Call.ByID(3484289019, $in);
 }

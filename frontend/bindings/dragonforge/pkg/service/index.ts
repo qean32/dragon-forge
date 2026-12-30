@@ -8,6 +8,8 @@ import * as CardService from "./cardservice.js";
 import * as CategoryService from "./categoryservice.js";
 import * as CommentService from "./commentservice.js";
 import * as ComplitedService from "./complitedservice.js";
+import * as DialogueService from "./dialogueservice.js";
+import * as ScenarioService from "./scenarioservice.js";
 import * as TagService from "./tagservice.js";
 import * as TokenService from "./tokenservice.js";
 import * as UserService from "./userservice.js";
@@ -19,6 +21,8 @@ export {
     CategoryService,
     CommentService,
     ComplitedService,
+    DialogueService,
+    ScenarioService,
     TagService,
     TokenService,
     UserService

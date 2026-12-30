@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Select } from '@/component/ui';
 import { OptionItem } from '../select/option';
-import { GridIcon } from '@/assets/icon';
+import { Icon } from '@/assets/icon';
 import { useAttributeStore } from '@/store';
 
 interface Props {
@@ -36,7 +36,7 @@ export const SelectAttributePattern = ({
 
     return (
         <Select
-            icon={<GridIcon aria-hidden="true" />}
+            icon={<Icon name="stats" aria-hidden="true" />}
             name={name}
             title={title}
             options={options}

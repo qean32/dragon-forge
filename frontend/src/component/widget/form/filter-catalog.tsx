@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { FormProvider, useWatch } from 'react-hook-form';
 import { cn } from '@/lib/func';
-import { LogoIcon } from '@/assets/icon';
+import { Icon } from '@/assets/icon';
 import { TextButton, Search, Select, SelectTags, Title } from '@/component/ui';
 import { SelectSubCategory } from '@/component/ui/form/widget/select-subcategory';
 import { useMyForm, useDebouncedCallback } from '@/lib/hook';
@@ -44,13 +44,14 @@ export const FilterCatalog = ({ className, onChange }: Props) => {
                 <aside
                     aria-label="Фильтры"
                     className={cn(
-                        'flex w-full flex-col gap-5 rounded-2xl bg-darkness px-5 pt-5 pb-8',
-                        'sm:w-72 2xl:w-80',
+                        'flex w-full flex-col gap-5 rounded-2xl bg-darkness border border-edge px-5 pt-5 pb-8',
+                        'min-[900px]:w-72 2xl:w-80 sm:max-[900px]:grid sm:max-[900px]:grid-cols-2',
                         className,
                     )}
                 >
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="col-span-full flex items-center justify-between gap-2">
                         <div className="flex min-w-0 items-center gap-2">
+                            <Icon name="filter" />
                             <Title as="h2" size="sm" className="mt-0 truncate">
                                 Фильтры
                             </Title>
@@ -60,9 +61,19 @@ export const FilterCatalog = ({ className, onChange }: Props) => {
                         </TextButton>
                     </div>
 
-                    <Search name="search" placeholder="Поиск..." />
+                    <div className="self-start">
+                        <span className="mb-2 hidden text-sm text-text-secondary sm:max-[900px]:block">
+                            Название
+                        </span>
+                        <Search name="search" placeholder="Поиск..." />
+                    </div>
                     <SelectTags name="tags" />
-                    <Select icon={<LogoIcon />} title="Категория" options={options} name="categoryId" />
+                    <Select
+                        icon={<Icon name="grid" />}
+                        title="Категория"
+                        options={options}
+                        name="categoryId"
+                    />
                     <SelectSubCategory />
                 </aside>
             </form>

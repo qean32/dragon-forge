@@ -26,27 +26,17 @@ export const Checkbox = ({
                 className,
             )}
         >
-            <input
-                id={id}
-                type="checkbox"
-                className="peer sr-only"
-                disabled={disabled}
-                {...rest}
-            />
+            <input id={id} type="checkbox" className="checkbox-pop sr-only" disabled={disabled} {...rest} />
             <label
                 htmlFor={id}
                 className={cn(
-                    'flex select-none items-start gap-2 text-[11px] text-justify sm:text-xs 2xl:text-sm',
+                    'checkbox-pop-label flex select-none items-start gap-2 text-xs 2xl:text-sm',
                     disabled ? 'cursor-not-allowed' : 'cursor-pointer',
                 )}
             >
                 <span
                     aria-hidden="true"
-                    className={cn(
-                        'checkbox-pop-label-span mt-0.5 shrink-0',
-                        'peer-peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-platinum',
-                        boxClassName,
-                    )}
+                    className={cn('checkbox-pop-label-span mt-0.5 shrink-0', boxClassName)}
                 />
                 <span className="min-w-0 flex-1">{title}</span>
             </label>

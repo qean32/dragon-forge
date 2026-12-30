@@ -1,3 +1,4 @@
+import { Illustration } from '@/component/ui/illustration';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/func';
 
@@ -24,16 +25,14 @@ export const Inwork = ({ className }: Props) => (
 
             <Link
                 to="/"
-                className="text-sm text-magic-light underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-platinum"
+                className="text-sm text-dragon underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-platinum"
             >
                 На главную
             </Link>
         </div>
 
-        <img
-            src="/icon/no-find-data-1.svg"
-            alt=""
-            className="h-32 w-auto opacity-80 sm:h-40"
-        />
+        <span className="art-seal">
+            <Illustration art="hammer" />
+        </span>
     </main>
 );

@@ -7,10 +7,7 @@ interface RootProps {
     children: React.ReactNode;
 }
 
-class AppErrorBoundary extends React.Component<
-    { children: React.ReactNode },
-    { error: Error | null }
-> {
+class AppErrorBoundary extends React.Component<{ children: React.ReactNode }, { error: Error | null }> {
     state = { error: null as Error | null };
 
     static getDerivedStateFromError(error: Error) {
@@ -24,13 +21,17 @@ class AppErrorBoundary extends React.Component<
     render() {
         if (this.state.error) {
             return (
-                <div className="flex items-center justify-center w-[100vh] h-screen">
-                    <div role="alert" style={{ padding: 24 }}>
-                        <h1>Что-то пошло не так</h1>
-                        <pre style={{ whiteSpace: 'pre-wrap' }}>
-                            {this.state.error.message}
-                        </pre>
-                        <button onClick={() => location.reload()}>Перезагрузить</button>
+                <div className="flex items-center justify-center w-full min-h-dvh bg-dark">
+                    <div role="alert" className="max-w-2xl rounded-panel p-6 bg-dark-card border border-edge">
+                        <h1 className="mb-2 text-xl font-semibold text-negative">Что-то пошло не так</h1>
+                        <pre style={{ whiteSpace: 'pre-wrap' }}>{this.state.error.message}</pre>
+                        <button
+                            className="mt-4 rounded-control px-4 py-2 bg-dragon hover:bg-dragon-hover"
+                            type="button"
+                            onClick={() => location.reload()}
+                        >
+                            Перезагрузить
+                        </button>
                     </div>
                 </div>
             );
@@ -56,11 +57,7 @@ export const Root: React.FC<RootProps> = ({ children }) => {
 
     return (
         <AppErrorBoundary>
-            {import.meta.env.DEV ? (
-                <React.StrictMode>{content}</React.StrictMode>
-            ) : (
-                content
-            )}
+            {import.meta.env.DEV ? <React.StrictMode>{content}</React.StrictMode> : content}
         </AppErrorBoundary>
     );
 };

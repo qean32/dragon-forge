@@ -12,12 +12,7 @@ interface Props {
     collapsedHeight?: number;
 }
 
-export const Description = ({
-    title = 'Описание',
-    description,
-    className,
-    collapsedHeight = 140,
-}: Props) => {
+export const Description = ({ title = 'Описание', description, className, collapsedHeight = 140 }: Props) => {
     const [expanded, setExpanded] = React.useState(false);
     const [needsToggle, setNeedsToggle] = React.useState(false);
     const [fullHeight, setFullHeight] = React.useState(0);
@@ -65,7 +60,7 @@ export const Description = ({
                     className={cn(
                         'prose prose-invert max-w-none rounded-lg bg-dark-primary px-4 py-2 text-[15px] leading-relaxed text-smoke-dark',
                         'border-2 border-dark outline-1 outline-dark-primary',
-                        '[&_a]:text-magic-light [&_a]:underline',
+                        '[&_a]:text-dragon [&_a]:underline',
                         '[&_code]:rounded [&_code]:bg-dark-card [&_code]:px-1',
                         '[&_h1]:text-xl [&_h2]:text-lg [&_h3]:text-base',
                         '[&_li]:my-0.5 [&_p]:my-2',
@@ -76,9 +71,7 @@ export const Description = ({
                     )}
                     style={{ maxHeight: `${maxHeight}px` }}
                 >
-                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                        {description}
-                    </ReactMarkdown>
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{description}</ReactMarkdown>
                 </div>
 
                 {needsToggle && !expanded && (

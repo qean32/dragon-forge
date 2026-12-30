@@ -1,3 +1,4 @@
+import { Icon } from '@/assets/icon';
 import { ManagementList } from './management-list';
 import { useCallback, useMemo } from 'react';
 import { Layout } from '@/component/core';
@@ -142,11 +143,14 @@ export const Categories = () => {
             ]}
         >
             <PageHeader
+                icon="grid"
                 title="Категории"
                 description="Управление структурой каталога: категории и вложенные подкатегории."
                 actions={
                     <div className="flex items-center gap-2">
-                        <Button onClick={handleCreateCategory}>Добавить категорию</Button>
+                        <Button icon={<Icon name="plus" />} onClick={handleCreateCategory}>
+                            Добавить категорию
+                        </Button>
                         <StatBadge label="Категорий" value={categories.length} />
                         <StatBadge label="Подкатегорий" value={totalSubs} />
                     </div>

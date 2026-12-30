@@ -2,10 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Title } from '@/component/ui/title';
 import { nameProject, slogan } from '@/config';
-import { Button } from '@/component/ui';
 
-const BANNER_BG =
-    'https://raw.githubusercontent.com/qean32/RebornPhoenix/refs/heads/main/public/img/carousel-item-4.jpg';
+import { Illustration } from '@/component/ui/illustration';
 
 const STATS = [
     { value: '9 639', label: 'наработок' },
@@ -19,11 +17,9 @@ export const MainBanner: React.FC = () => {
             className="relative isolate overflow-hidden bg-darkness"
             aria-labelledby="main-banner-heading"
         >
-            <div
-                className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: `url(${BANNER_BG})` }}
-                aria-hidden="true"
-            />
+            <div className="absolute inset-0">
+                <Illustration art="map" />
+            </div>
             <div className="absolute inset-0 z-0 bg-dark/70" aria-hidden="true" />
             <div
                 className="absolute inset-0 z-0 bg-linear-to-r from-dark via-dark/60 to-transparent"
@@ -31,9 +27,7 @@ export const MainBanner: React.FC = () => {
             />
 
             <div className="relative z-10 mx-auto flex min-h-[70vh] w-full max-w-7xl flex-col justify-center px-4 py-20 sm:w-10/12 lg:w-8/12 lg:px-0">
-                <p className="text-sm font-medium uppercase tracking-[0.2em] text-dragon-hover">
-                    {nameProject}
-                </p>
+                <p className="text-sm font-medium uppercase tracking-[0.2em] text-dragon">{nameProject}</p>
                 <Title
                     as="h1"
                     size="xl"
@@ -43,16 +37,21 @@ export const MainBanner: React.FC = () => {
                     {slogan}
                 </Title>
                 <p className="mt-5 max-w-xl text-lg text-text-secondary">
-                    Внутренняя платформа команды: собираем, обсуждаем и храним
-                    наработки по нашей игре — от персонажей и механик до карт и
-                    предметов. Всё в одном месте, чтобы ничего не терялось.
+                    Внутренняя платформа команды: собираем, обсуждаем и храним наработки по нашей игре — от
+                    персонажей и механик до карт и предметов. Всё в одном месте, чтобы ничего не терялось.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                    <Link to="/catalog">
-                        <Button>Открыть каталог наработок</Button>
+                    <Link
+                        to="/catalog"
+                        className="ui-button bg-dragon hover:bg-dragon-hover px-5 py-3 text-white"
+                    >
+                        Открыть каталог наработок
                     </Link>
-                    <Link to="/auth">
-                        <Button variant="secondary">Присоединиться к команде</Button>
+                    <Link
+                        to="/auth"
+                        className="ui-button bg-dark-sm border border-edge hover:border-dragon px-5 py-3"
+                    >
+                        Присоединиться к команде
                     </Link>
                 </div>
                 <dl className="mt-10 flex flex-wrap gap-x-8 gap-y-2 text-sm text-text-secondary">

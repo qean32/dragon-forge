@@ -54,15 +54,9 @@ export const Slider = ({ title, children, className }: Props) => {
     const showArrows = canLeft || canRight;
 
     return (
-        <section
-            aria-labelledby={titleId}
-            className={cn('mt-4 w-full min-w-0', className)}
-        >
+        <section aria-labelledby={titleId} className={cn('mt-4 w-full min-w-0', className)}>
             <div className="mb-4 flex items-center justify-between gap-4">
-                <h2
-                    id={titleId}
-                    className="text-lg font-bold text-platinum sm:text-xl"
-                >
+                <h2 id={titleId} className="text-lg font-bold text-platinum sm:text-xl">
                     {title}
                 </h2>
 
@@ -74,7 +68,7 @@ export const Slider = ({ title, children, className }: Props) => {
                             aria-label="Прокрутить назад"
                             disabled={!canLeft}
                             className={cn(
-                                'flex h-9 w-9 items-center justify-center rounded-full border border-smoke-border bg-dark-card text-smoke transition-colors hover:bg-dark-hover',
+                                'flex h-9 w-9 items-center justify-center rounded-full border border-edge bg-dark-card text-smoke transition-colors hover:bg-dark-hover',
                                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-platinum',
                                 'disabled:pointer-events-none disabled:opacity-40',
                             )}
@@ -87,7 +81,7 @@ export const Slider = ({ title, children, className }: Props) => {
                             aria-label="Прокрутить вперёд"
                             disabled={!canRight}
                             className={cn(
-                                'flex h-9 w-9 items-center justify-center rounded-full border border-smoke-border bg-dark-card text-smoke transition-colors hover:bg-dark-hover',
+                                'flex h-9 w-9 items-center justify-center rounded-full border border-edge bg-dark-card text-smoke transition-colors hover:bg-dark-hover',
                                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-platinum',
                                 'disabled:pointer-events-none disabled:opacity-40',
                             )}

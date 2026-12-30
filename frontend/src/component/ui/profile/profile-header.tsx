@@ -22,14 +22,14 @@ export const ProfileHeader = ({ user, className, onEdit }: Props) => {
         <section
             aria-labelledby={titleId}
             className={cn(
-                'flex flex-col gap-5 rounded-2xl bg-darkness p-5 sm:flex-row sm:items-start sm:gap-6 sm:p-6 2xl:gap-8 2xl:p-8',
+                'flex flex-col gap-5 rounded-2xl border border-edge bg-darkness p-5 sm:flex-row sm:items-start sm:gap-6 sm:p-6 2xl:gap-8 2xl:p-8',
                 className,
             )}
         >
-            <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-dark-primary sm:h-24 sm:w-24 2xl:h-28 2xl:w-28">
+            <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-dragon-deep border border-dragon sm:h-24 sm:w-24 2xl:h-28 2xl:w-28">
                 <span
                     aria-hidden="true"
-                    className="text-2xl font-semibold text-text-secondary sm:text-3xl 2xl:text-4xl"
+                    className="text-2xl font-semibold text-dragon sm:text-3xl 2xl:text-4xl"
                 >
                     {initial}
                 </span>
