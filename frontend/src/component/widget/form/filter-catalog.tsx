@@ -65,13 +65,10 @@ export const FilterCatalog = ({ className, defaultValues, onChange }: Props) => 
                         </TextButton>
                     </div>
 
-                    <div className="self-start">
-                        <span className="mb-2 hidden text-sm text-text-secondary sm:max-[900px]:block">
-                            Название
-                        </span>
-                        <Search name="search" placeholder="Поиск..." />
-                    </div>
+                    <Search name="search" placeholder="Поиск..." />
+
                     <SelectTags name="tags" />
+
                     <Select
                         icon={<Icon name="grid" />}
                         title="Категория"

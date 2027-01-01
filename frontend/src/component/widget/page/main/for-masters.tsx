@@ -10,7 +10,7 @@ const ITEMS = [
 export const ForMasters: React.FC = () => {
     return (
         <section className="flex w-full justify-center py-16" aria-labelledby="for-masters-heading">
-            <div className="grid w-full max-w-7xl gap-8 px-4 sm:w-10/12 md:grid-cols-2 lg:w-8/12 lg:px-0">
+            <div className="grid w-full gap-8 px-4 sm:w-11/12 md:grid-cols-2 lg:w-10/12 lg:px-0">
                 <ul className="order-2 flex flex-col gap-3 self-center md:order-1">
                     {ITEMS.map((t) => (
                         <li key={t} className="flex items-start gap-3 text-text-secondary">

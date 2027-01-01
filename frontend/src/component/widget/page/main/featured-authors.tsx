@@ -47,7 +47,7 @@ export const FeaturedAuthors = () => {
             className="flex w-full justify-center bg-darkness py-20"
             aria-labelledby="featured-authors-heading"
         >
-            <div className="w-full max-w-7xl px-4 sm:w-10/12 lg:w-8/12 lg:px-0">
+            <div className="w-full px-4 sm:w-11/12 lg:w-10/12 lg:px-0">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
                         <Title

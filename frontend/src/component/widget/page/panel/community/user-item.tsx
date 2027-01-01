@@ -23,8 +23,8 @@ export const UserItem = ({ user, index = 0, maxDelay = 600 }: Props) => {
                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-platinum',
             )}
         >
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-dragon bg-dragon-deep">
-                <span className="text-lg font-semibold text-dragon" aria-hidden="true">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-dark">
+                <span className="text-lg font-semibold" aria-hidden="true">
                     {initial}
                 </span>
             </div>

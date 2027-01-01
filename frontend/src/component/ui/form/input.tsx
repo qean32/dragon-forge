@@ -37,7 +37,7 @@ export const TextInput = ({
             {label && (
                 <label
                     htmlFor={id}
-                    className="mb-0.5 text-sm font-semibold tracking-wide text-text-secondary sm:text-[14px] select-none"
+                    className="mb-0.5 text-sm font-semibold tracking-wide text-text-secondary sm:text-[14px] select-none pl-1.5"
                 >
                     {label}
                 </label>
@@ -52,7 +52,7 @@ export const TextInput = ({
                     aria-invalid={textError ? true : undefined}
                     aria-describedby={textError && !noError ? `${id}-error` : undefined}
                     className={cn(
-                        'w-full ui-field px-3.5 py-2.5 text-sm transition-all duration-200',
+                        'w-full ui-field px-3.5 py-2.5 text-sm',
                         'bg-dark-primary',
                         textError && 'border-dragon',
                         'placeholder:text-text-muted',

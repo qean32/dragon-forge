@@ -66,7 +66,7 @@ export const SelectTags = ({
             {allowCreate && !disabled && (
                 <TextButton
                     children={'Создать тег'}
-                    className="w-fit pl-2 text-sm"
+                    className="w-fit p-1 text-sm"
                     onClick={handleCreateTag}
                 />
             )}

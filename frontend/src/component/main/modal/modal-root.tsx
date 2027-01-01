@@ -117,7 +117,7 @@ export const MRoot = ({ entry, isTop, onClose }: Props) => {
                 className={cn(
                     'relative z-10 flex w-full flex-col rounded-panel border border-edge bg-darkness p-4 shadow-panel sm:p-6',
                     'max-h-[calc(100dvh-2rem)] overflow-y-auto',
-                    'transition-all duration-300 max-w-[90vh]',
+                    'transition-all duration-300 max-w-[90vh] min-h-110',
                     state === stateModal.open
                         ? 'opacity-100 translate-y-0 scale-100'
                         : 'opacity-0 translate-y-3 scale-95',

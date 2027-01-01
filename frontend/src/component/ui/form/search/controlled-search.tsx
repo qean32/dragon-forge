@@ -1,6 +1,5 @@
-import { Icon, CloseIcon } from '@/assets/icon';
 import React from 'react';
-import { cn } from '@/lib/func';
+import { SearchField } from './search-field';
 
 interface Props {
     value: string;
@@ -9,7 +8,6 @@ interface Props {
     className?: string;
     debounceMs?: number;
     disabled?: boolean;
-    type?: 'text' | 'search';
     id?: string;
     name?: string;
     'aria-label'?: string;
@@ -26,7 +24,6 @@ export const ControlledSearch: React.FC<Props> = ({
     className,
     debounceMs = 0,
     disabled = false,
-    type = 'search',
     id,
     name,
     'aria-label': ariaLabel,
@@ -92,50 +89,28 @@ export const ControlledSearch: React.FC<Props> = ({
         [local, onEnter, onClear],
     );
 
+    const handleClear = React.useCallback(() => {
+        setLocal('');
+        lastEmittedRef.current = '';
+        setValueRef.current('');
+        onClear?.();
+    }, [onClear]);
+
     return (
-        <div className={cn('relative', className)}>
-            <Icon
-                name="search"
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none"
-            />
-            <input
-                id={id}
-                name={name}
-                type={type}
-                value={local}
-                onChange={handleChange}
-                onKeyDown={handleKeyDown}
-                onBlur={onBlur}
-                onFocus={onFocus}
-                placeholder={placeholder}
-                disabled={disabled}
-                aria-label={ariaLabel ?? placeholder}
-                autoComplete="off"
-                spellCheck={false}
-                enterKeyHint="search"
-                className={cn(
-                    'w-full ui-field bg-darkness px-10 py-2 text-sm',
-                    'text-dragon-text-primary placeholder:text-dragon-text-secondary',
-                    'outline-none transition-colors',
-                    'focus:border-border-hover focus:ring-1 focus:ring-platinum/30',
-                    'disabled:cursor-not-allowed disabled:opacity-50',
-                )}
-            />
-            {type === 'search' && local && !disabled && (
-                <button
-                    type="button"
-                    onClick={() => {
-                        setLocal('');
-                        lastEmittedRef.current = '';
-                        setValueRef.current('');
-                        onClear?.();
-                    }}
-                    aria-label="Очистить поиск"
-                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-dragon-text-secondary hover:text-dragon-text-primary"
-                >
-                    <CloseIcon />
-                </button>
-            )}
-        </div>
+        <SearchField
+            id={id}
+            name={name}
+            value={local}
+            onChange={handleChange}
+            onKeyDown={handleKeyDown}
+            onBlur={onBlur}
+            onFocus={onFocus}
+            placeholder={placeholder}
+            disabled={disabled}
+            aria-label={ariaLabel ?? placeholder}
+            className={className}
+            showClear={Boolean(local) && !disabled}
+            onClear={handleClear}
+        />
     );
 };

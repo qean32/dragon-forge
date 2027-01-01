@@ -34,7 +34,7 @@ export const HowItWorks: React.FC = () => {
 
     return (
         <section className="flex w-full justify-center py-20" aria-labelledby="how-it-works-heading">
-            <div className="w-full max-w-7xl px-4 sm:w-10/12 lg:w-8/12 lg:px-0">
+            <div className="w-full px-4 sm:w-11/12 lg:w-10/12 lg:px-0">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <div className="max-w-xl">
                         <p className="text-sm font-medium uppercase tracking-wider text-dragon">Процесс</p>

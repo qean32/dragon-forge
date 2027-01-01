@@ -19,7 +19,7 @@ export function CardCatalog({ authorId, initialFilters, className, onTotal }: Pr
     const [filters, setFilters] = useState<FilterFormSchema>(initialFilters ?? {});
     const title = authorId === undefined ? 'Каталог' : 'Работы автора';
     const param: CardFilters = {
-        take: 10,
+        take: 20,
         authorId,
         search: filters.search ?? '',
         categoryId: filters.categoryId ?? null,
@@ -35,7 +35,7 @@ export function CardCatalog({ authorId, initialFilters, className, onTotal }: Pr
                 className,
             )}
         >
-            <div className="w-full shrink-0 min-[900px]:w-fit">
+            <div className="w-full shrink-0 min-[900px]:w-fit z-50">
                 <FilterCatalog
                     className="min-[900px]:sticky min-[900px]:top-6"
                     defaultValues={initialFilters}

@@ -1,8 +1,5 @@
 import { Link } from 'react-router-dom';
 import { Layout } from '@/component/main';
-import { Icon } from '@/assets/icon';
-// В проекте отсутствует модуль иллюстраций категорий.
-// import { categoryArt, Illustration } from '@/component/ui/illustration';
 import { useMutationRequest } from '@/lib/hook';
 import { categoryService } from '@/service';
 import { NoFoundNotification } from '@/component/widget';
@@ -25,23 +22,16 @@ export const Hub = () => {
                             <span key={i} aria-hidden="true" className="creation-tile animate-pulse" />
                         ))
                         : categories.map((c) => {
-                            // const art = categoryArt(c.name); // Нет функции выбора иллюстрации.
                             return (
                                 <Link
                                     key={c.id}
                                     to={`/redactor-card/${encodeURIComponent(c.name)}/`}
                                     className="creation-tile"
                                 >
-                                    {/* <Illustration art={art} /> — отсутствует модуль иллюстраций. */}
-                                    <span className="creation-glyph">
-                                        {/* <Icon name={art} size={19} /> — требуется categoryArt. */}
-                                        <Icon name="cards" size={19} />
-                                    </span>
                                     <div>
                                         <h2>{c.name}</h2>
                                         <p>{c.attributePattern?.name ?? 'Категория'}</p>
                                     </div>
-                                    <Icon className="creation-arrow" name="arrow" size={17} />
                                 </Link>
                             );
                         })}

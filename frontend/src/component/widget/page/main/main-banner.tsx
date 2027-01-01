@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Title } from '@/component/ui';
+import { Media, Title } from '@/component/ui';
 import { nameProject, slogan } from '@/config';
+import darkAngel from '@/assets/picture/dark-angel.jpg';
 
 const STATS = [
     { value: '9 639', label: 'наработок' },
@@ -16,6 +17,7 @@ export const MainBanner: React.FC = () => {
             aria-labelledby="main-banner-heading"
         >
             <div className="absolute inset-0">
+                <Media src={darkAngel} alt="" priority />
             </div>
             <div className="absolute inset-0 z-0 bg-dark/70" aria-hidden="true" />
             <div
@@ -23,7 +25,7 @@ export const MainBanner: React.FC = () => {
                 aria-hidden="true"
             />
 
-            <div className="relative z-10 mx-auto flex min-h-[70vh] w-full max-w-7xl flex-col justify-center px-4 py-20 sm:w-10/12 lg:w-8/12 lg:px-0">
+            <div className="relative z-10 mx-auto flex min-h-[80vh] w-full max-w-7xl flex-col justify-center px-4 py-20 sm:w-10/12 lg:w-8/12 lg:px-0">
                 <p className="text-sm font-medium uppercase tracking-[0.2em] text-dragon">{nameProject}</p>
                 <Title
                     as="h1"

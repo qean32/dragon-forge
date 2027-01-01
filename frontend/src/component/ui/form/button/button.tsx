@@ -17,7 +17,7 @@ const VARIANT_STYLES: Record<ButtonVariant, string> = {
     secondary:
         'text-platinum border-border-active bg-dark-sm enabled:hover:border-dragon enabled:hover:bg-dark-hover',
     ghost: 'bg-transparent text-text-secondary enabled:hover:bg-dark-hover enabled:hover:text-platinum border-transparent',
-    danger: 'bg-dragon-deep text-dragon enabled:hover:bg-dragon enabled:hover:text-white border-dragon',
+    danger: 'bg-dragon-deep text-white enabled:hover:bg-dragon enabled:hover:text-white border-dragon',
 };
 
 const SIZE_STYLES: Record<ButtonSize, string> = {

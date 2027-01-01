@@ -31,7 +31,7 @@ export const ConfirmModal = ({
         >
             <div className="flex items-center gap-3">
                 <div className="shrink-0 p-2 rounded-lg bg-dragon-soft text-negative">
-                    <AlertIcon />
+                    <AlertIcon className='w-7 h-7' />
                 </div>
                 <div>
                     <h2 id={titleId} className="font-semibold text-lg sm:text-xl text-platinum leading-snug">

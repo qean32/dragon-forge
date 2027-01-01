@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { Icon } from '@/assets/icon';
 import { cn } from '@/lib/func';
 import type { Card as CardModel } from '@/model';
 import { Cover } from '@/component/ui';
@@ -13,7 +12,7 @@ interface Props {
 
 export const Card = ({ data, variant = 'grid', className, priority = false }: Props) => {
     const title = data.name;
-    const subtitle = data.subtitle || data.subCategory?.name || data.category?.name;
+
     return (
         <Link
             to={`/card/${data.id}`}
@@ -25,20 +24,14 @@ export const Card = ({ data, variant = 'grid', className, priority = false }: Pr
             )}
             aria-label={title || undefined}
         >
-            <div className="cover-slot mb-3 aspect-2/3 w-full shrink-0 overflow-hidden rounded-xl bg-dark-card">
+            <div className="cover-slot mb-3 aspect-2/3 w-full shrink-0 overflow-hidden rounded-xl bg-dark-card z-0">
                 <Cover card={data} priority={priority} />
-                {data.category && (
-                    <span className="cover-class" title={data.category.name}>
-                        <Icon name="cards" size={16} />
-                    </span>
-                )}
             </div>
 
             <div className="flex min-h-14 flex-col items-start">
                 <h3 className="line-clamp-2 text-[15px] font-semibold leading-tight text-smoke transition-colors">
                     {title}
                 </h3>
-                {subtitle && <p className="mt-1 line-clamp-1 text-xs text-smoke-muted">{subtitle}</p>}
             </div>
         </Link>
     );

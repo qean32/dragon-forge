@@ -5,20 +5,19 @@ import {
     ForAuthors,
     ForMasters,
     HowItWorks,
-    Categories,
     LargeLogo,
     FeaturedAuthors,
 } from '@/component/widget/page/main';
+import darkAngel from '@/assets/picture/dark-angel.jpg';
 
 export const About = () => (
     <main className="workspace">
         <MainBanner />
-        <Carousel />
+        <Carousel images={Array(17).fill(darkAngel)} />
         <WhyItMatters />
         <ForAuthors />
         <ForMasters />
         <HowItWorks />
-        <Categories />
         <LargeLogo />
         <FeaturedAuthors />
     </main>

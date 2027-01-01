@@ -13,9 +13,6 @@ export const TrashIcon = glyph('trash');
 export const MapIcon = glyph('map');
 export const EditIcon = glyph('edit');
 export const FawIcon = glyph('star');
-// В assets/icon пока нет файлов settings.svg и arrow.svg.
-// export { default as SettingsIcon } from '@/assets/icon/settings.svg?react';
-// export { default as ArrowIcon } from '@/assets/icon/arrow.svg?react';
 export const AlertIcon = glyph('alert');
 export const CrossIcon = glyph('close');
 export const StarIcon = glyph('star');

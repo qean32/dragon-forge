@@ -1,6 +1,7 @@
 import { Icon, EditIcon, TrashIcon } from '@/assets/icon';
-import { Button } from '@/component/ui';
 import { ComplitedAttributePattern } from '@/model';
+import { pluralize } from '@/lib/func/pluralize';
+import { CardGlow, CardAvatar, CardMeta, CardActionButton } from '../ui';
 
 interface Props {
     pattern: ComplitedAttributePattern;
@@ -17,14 +18,12 @@ export const CompiledPatternItem = ({ pattern, onUpdate, onDelete, busy = false 
             className="group/card relative overflow-hidden management-card"
             aria-labelledby={`compiled-${pattern.id}-title`}
         >
-            <div className="pointer-events-none absolute -top-24 -right-24 h-48 w-48 rounded-full bg-platinum/5 blur-2xl opacity-0 transition-opacity duration-300 group-hover/card:opacity-100" />
+            <CardGlow />
 
             <header className="relative flex items-center gap-3 border-b border-border-hover/60 px-5 py-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-hover bg-linear-to-br from-dark-primary to-darkness text-platinum">
-                    <span className="text-base font-bold" aria-hidden="true">
-                        <Icon name="layers" size={20} />
-                    </span>
-                </div>
+                <CardAvatar>
+                    <Icon name="layers" size={20} />
+                </CardAvatar>
 
                 <div className="min-w-0 flex-1">
                     <h3
@@ -33,40 +32,29 @@ export const CompiledPatternItem = ({ pattern, onUpdate, onDelete, busy = false 
                     >
                         {pattern.attributePattern?.name ?? `Набор #${pattern.id}`}
                     </h3>
-                    <p className="mt-0.5 flex items-center gap-1.5 text-xs text-text-secondary">
-                        <span className="rounded-md bg-dark-primary/70 px-1.5 py-0.5 font-mono text-[10px]">
-                            #{pattern.id}
-                        </span>
-                        <span className="text-text-secondary/60" aria-hidden="true">
-                            ·
-                        </span>
-                        <span>
-                            {attributesCount} {pluralize(attributesCount, 'атрибут', 'атрибута', 'атрибутов')}
-                        </span>
-                    </p>
+                    <CardMeta id={pattern.id}>
+                        {attributesCount}{' '}
+                        {pluralize(attributesCount, 'атрибут', 'атрибута', 'атрибутов')}
+                    </CardMeta>
                 </div>
 
-                <Button
-                    variant="ghost"
-                    size="sm"
+                <CardActionButton
                     onClick={() => onUpdate(pattern)}
                     disabled={busy}
-                    aria-label={`Редактировать заполненный набор #${pattern.id}`}
-                    className="h-9 w-9 shrink-0 p-0 text-text-secondary hover:text-platinum"
+                    ariaLabel={`Редактировать заполненный набор #${pattern.id}`}
+                    variant="edit"
                 >
                     <EditIcon aria-hidden="true" />
-                </Button>
+                </CardActionButton>
 
-                <Button
-                    variant="ghost"
-                    size="sm"
+                <CardActionButton
                     onClick={() => onDelete(pattern)}
                     disabled={busy}
-                    aria-label={`Удалить заполненный набор #${pattern.id}`}
-                    className="h-9 w-9 shrink-0 p-0 text-text-secondary hover:bg-dragon-soft hover:text-negative"
+                    ariaLabel={`Удалить заполненный набор #${pattern.id}`}
+                    variant="delete"
                 >
                     <TrashIcon aria-hidden="true" />
-                </Button>
+                </CardActionButton>
             </header>
 
             <div className="relative p-4">
@@ -77,11 +65,3 @@ export const CompiledPatternItem = ({ pattern, onUpdate, onDelete, busy = false 
         </article>
     );
 };
-
-function pluralize(n: number, one: string, few: string, many: string): string {
-    const mod10 = n % 10;
-    const mod100 = n % 100;
-    if (mod10 === 1 && mod100 !== 11) return one;
-    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return few;
-    return many;
-}

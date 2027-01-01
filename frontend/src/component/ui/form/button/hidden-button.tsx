@@ -12,7 +12,7 @@ export const TextButton = ({ children, className, ...rest }: Props) => (
         type="button"
         className={cn(
             'cursor-pointer text-sm text-dragon transition-colors',
-            'enabled:hover:text-platinum enabled:hover:underline',
+            'hover:text-dragon-elevated',
             'focus-visible:underline focus-visible:outline-none',
             'disabled:cursor-not-allowed disabled:opacity-50',
             className,

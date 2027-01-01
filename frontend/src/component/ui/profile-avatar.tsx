@@ -54,7 +54,7 @@ export const ProfileAvatar = ({ src, size = 'md', className, to }: Props) => {
             aria-label={label}
             title={user?.name}
             className={cn(
-                'relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-dragon-deep border border-dragon-hover',
+                'relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-dark',
                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-platinum',
                 CONTAINER_SIZE[size],
                 className,

@@ -22,10 +22,10 @@ const REASONS = [
 export const WhyItMatters: React.FC = () => {
     return (
         <section
-            className="flex w-full justify-center bg-darkness py-20"
+            className="flex w-full justify-center bg-darkness py-15"
             aria-labelledby="why-it-matters-heading"
         >
-            <div className="w-full max-w-7xl px-4 sm:w-10/12 lg:w-8/12 lg:px-0">
+            <div className="w-full px-4 sm:w-11/12 lg:w-10/12 lg:px-0">
                 <div className="max-w-2xl">
                     <p className="text-sm font-medium uppercase tracking-wider text-dragon">Зачем это нужно</p>
                     <h2
