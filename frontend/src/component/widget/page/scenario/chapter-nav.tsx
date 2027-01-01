@@ -1,9 +1,7 @@
-import type { Chapter } from '@/model';
-import type { ApplyScenario, ScenarioModal } from '@/model/scenario';
-import { chapterOrder } from '@/lib/func/scenario';
-import { getDraft } from '@/lib/func/scenario-drafts';
+import type { Chapter, ApplyScenario, ScenarioModal } from '@/model';
+import { chapterOrder, getDraft } from '@/lib/func';
 import { ScenarioIcon } from './scenario-icon';
-import { GraphIcon } from '../card-graph/graph-icon';
+import { GraphIcon } from '@/component/widget/other/graph';
 
 interface Props {
     chapters: Chapter[];

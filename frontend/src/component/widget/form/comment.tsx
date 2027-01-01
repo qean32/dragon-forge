@@ -3,9 +3,7 @@ import { useMyForm } from '@/lib/hook';
 import { commentService } from '@/service';
 import { Comment, CommentSchema } from '@/model';
 import { handleRequest, toast_, cn } from '@/lib/func';
-import { toUploadInput } from '@/lib/func/utils';
-import { TextInput, AttachmentInput } from '@/component/ui';
-import { Button } from '@/component/ui';
+import { TextInput, AttachmentInput, Button } from '@/component/ui';
 
 interface Props {
     cardId: number;
@@ -17,10 +15,8 @@ export const CommentForm = ({ cardId, className, onCreated }: Props) => {
     const { form, submitHandler } = useMyForm({
         schema: CommentSchema,
         submitCallBack: async (data) => {
-            const files = data.files?.length ? await Promise.all(data.files.map(toUploadInput)) : [];
-
             await handleRequest({
-                data: { cardId, message: data.message, files },
+                data: { ...data, cardId },
                 fetch: (d) => commentService.create(d),
                 callback: (comment) => {
                     toast_('Комментарий добавлен');

@@ -1,4 +1,5 @@
-import { Illustration } from '@/component/ui/illustration';
+// В проекте отсутствует модуль иллюстраций.
+// import { Illustration } from '@/component/ui/illustration';
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/func';
 
@@ -42,9 +43,11 @@ export const NeedAuth = ({ className }: Props) => {
                 </div>
             </div>
 
+            {/* Illustration недоступен без модуля иллюстраций.
             <span className="art-seal">
                 <Illustration art="shield" />
             </span>
+            */}
         </main>
     );
 };

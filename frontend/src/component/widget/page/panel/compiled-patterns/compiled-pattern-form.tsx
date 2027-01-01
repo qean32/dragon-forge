@@ -4,9 +4,8 @@ import { handleRequest, toast_, cn } from '@/lib/func';
 import { modeEnum } from '@/config';
 import { compiledPatternService } from '@/service';
 import { useAttributeStore } from '@/store';
-import { FormActions } from '@/component/ui';
-import { SelectAttributePattern } from '@/component/ui/form/select/widget';
-import { CompiledPatternFormSchema, CompiledPatternSchema, ComplitedAttributePattern } from '@/model';
+import { FormActions, TextArea, SelectAttributePattern } from '@/component/ui';
+import { type CompiledPatternFormSchema, CompiledPatternSchema, type ComplitedAttributePattern } from '@/model';
 
 interface Props {
     defaultValues?: CompiledPatternFormSchema;
@@ -63,7 +62,10 @@ export const CompiledPatternForm = ({
         <FormProvider {...form}>
             <form onSubmit={submitHandler} className={cn('flex flex-col gap-6 flex-1', className)} noValidate>
                 <SelectAttributePattern />
-                <PatternAttributesInput />
+                {/* В проекте нет PatternAttributesInput. Используем существующее поле для JSON.
+                    <PatternAttributesInput />
+                */}
+                <TextArea name="attributes" label="Значения атрибутов" placeholder="{}" />
                 <p className="text-sm text-text-muted/70 leading-relaxed">
                     Значения атрибутов в формате JSON. Ключи — имена или ID атрибутов из выбранного набора.
                 </p>

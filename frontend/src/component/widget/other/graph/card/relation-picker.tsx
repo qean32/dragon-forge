@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useDebounce, useGetRequest } from '@/lib/hook';
-import type { Card } from '@/model';
-import type { Graph, GraphMode } from '@/model/card-graph';
+import type { Card, Graph, GraphMode } from '@/model';
 import { cardService } from '@/service';
 import { GraphIcon } from './graph-icon';
 import { relationError } from '@/lib/func/utils';

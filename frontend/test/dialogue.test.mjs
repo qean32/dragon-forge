@@ -7,8 +7,8 @@ import {
     edgePath,
     choiceIssue,
     dialogueSize,
-} from '../src/lib/func/dialogue.ts';
-import { fitGraph, gridStyle } from '../src/lib/func/card-graph.ts';
+} from '../src/lib/func/utils/dialogue.ts';
+import { fitGraph, gridStyle } from '../src/lib/func/utils/card-graph.ts';
 
 const line = (id, x = 0, y = 0) =>
     toPoint({ id, speaker: 2, kind: 1, text: 'Hello', outcome: '', choices: null, x, y });

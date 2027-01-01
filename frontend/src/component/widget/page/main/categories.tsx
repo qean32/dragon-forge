@@ -1,8 +1,9 @@
 import React from 'react';
 import { Icon, type IconName } from '@/assets/icon';
 import { useNavigate } from 'react-router-dom';
+import { useCategoriesStore } from '@/store';
 
-type CategoryKind = 'character' | 'entity' | 'map' | 'mechanics' | 'item';
+type CategoryKind = 'Персонаж' | 'Вид' | 'Карта' | 'Механика' | 'Предмет';
 
 interface Category {
     kind: CategoryKind;
@@ -12,23 +13,25 @@ interface Category {
 }
 
 const CATEGORIES: readonly Category[] = [
-    { kind: 'character', icon: 'person', label: 'Персонажи', count: 2418 },
-    { kind: 'entity', icon: 'beast', label: 'Существа', count: 1204 },
-    { kind: 'map', icon: 'map', label: 'Карты', count: 876 },
-    { kind: 'mechanics', icon: 'book', label: 'Механики', count: 1532 },
-    { kind: 'item', icon: 'sword', label: 'Предметы', count: 3609 },
+    { kind: 'Персонаж', icon: 'person', label: 'Персонажи', count: 2418 },
+    { kind: 'Вид', icon: 'beast', label: 'Существа', count: 1204 },
+    { kind: 'Карта', icon: 'map', label: 'Карты', count: 876 },
+    { kind: 'Механика', icon: 'book', label: 'Механики', count: 1532 },
+    { kind: 'Предмет', icon: 'sword', label: 'Предметы', count: 3609 },
 ] as const;
 
 const countFormatter = new Intl.NumberFormat('ru-RU');
 
 export const Categories: React.FC = () => {
     const navigate = useNavigate();
+    const categories = useCategoriesStore((state) => state.categories);
 
     const handleNavigate = React.useCallback(
-        (kind: CategoryKind) => {
-            navigate(`/catalog?kind=${kind}`);
+        ({ kind, label }: Category) => {
+            const category = categories?.find((item) => item.name === kind || item.name === label);
+            navigate(category ? '/catalog?categoryId=' + category.id : '/catalog');
         },
-        [navigate],
+        [categories, navigate],
     );
 
     return (
@@ -43,7 +46,7 @@ export const Categories: React.FC = () => {
                         <li key={c.kind}>
                             <button
                                 type="button"
-                                onClick={() => handleNavigate(c.kind)}
+                                onClick={() => handleNavigate(c)}
                                 className="group flex h-full w-full flex-col items-start gap-2 rounded-2xl border border-border bg-dark-primary p-5 text-left transition-colors hover:border-dragon-magic hover:bg-darkness focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dragon focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                             >
                                 <Icon name={c.icon} size={20} />

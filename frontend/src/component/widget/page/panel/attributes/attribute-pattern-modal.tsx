@@ -3,7 +3,7 @@ import { useGetRequest } from '@/lib/hook';
 import type { AttributePattern } from '@/model';
 import { modeEnum } from '@/config';
 import { attributePatternService } from '@/service';
-import { DialogShell } from '@/component/main/modal';
+import { DialogShell } from '@/component/main';
 import { EditorStatus } from '@/component/widget/modal';
 import { AttributePatternForm } from './attribute-pattern-form';
 

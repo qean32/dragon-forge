@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import * as React from 'react';
-import { Hint, HintContent, HintTrigger } from '@/component/ui/hint';
+import { Hint, HintContent, HintTrigger } from '@/component/ui';
 import { cn } from '@/lib/func';
 
 export interface SidebarItemProps {

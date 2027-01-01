@@ -1,10 +1,7 @@
-import { listAll } from '@/service/base.service';
+import { listAll, attributePatternService, attributeService, compiledPatternService } from '@/service';
 import { create } from 'zustand';
 import type { Attribute, AttributePattern, ComplitedAttributePattern } from '@/model';
 import { handleRequest } from '@/lib/func';
-import { attributePatternService } from '@/service/attribute-pattern.service';
-import { attributeService } from '@/service/attribute.service';
-import { compiledPatternService } from '@/service';
 
 interface AttributeState {
     attributes: Attribute[] | null;

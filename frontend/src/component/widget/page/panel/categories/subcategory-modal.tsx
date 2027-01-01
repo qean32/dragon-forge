@@ -3,7 +3,7 @@ import { useGetRequest } from '@/lib/hook';
 import type { SubCategory } from '@/model';
 import { modeEnum } from '@/config';
 import { categoryService } from '@/service';
-import { DialogShell } from '@/component/main/modal';
+import { DialogShell } from '@/component/main';
 import { EditorStatus } from '@/component/widget/modal';
 import { SubCategoryForm } from './subcategory-form';
 

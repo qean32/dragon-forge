@@ -1,6 +1,4 @@
-import type { Dialogue, DialogueNode, DialogueEdge } from '../../model';
-import type { DialogueGraph, DialoguePoint } from '../../model/dialogue';
-import type { Point } from '../../model/card-graph';
+import type { Dialogue, DialogueNode, DialogueEdge, DialogueGraph, DialoguePoint, Point } from '@/model';
 
 export const dialogueSize = { width: 222, height: 108, top: 24 };
 export const speakers = ['Без роли', 'Герой', 'NPC'] as const;

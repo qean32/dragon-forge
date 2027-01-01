@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ListResult } from '../../../bindings/dragonforge/pkg/service';
-import { DEFAULT_TAKE } from '@/service/base.service';
+import { DEFAULT_TAKE } from '@/service';
 import { useGetRequest } from './use-get-request';
 
 export interface BaseParam {

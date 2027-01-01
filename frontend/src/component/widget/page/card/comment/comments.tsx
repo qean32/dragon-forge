@@ -2,7 +2,7 @@ import * as React from 'react';
 import { cn, handleRequest, toast_ } from '@/lib/func';
 import type { Comment } from '@/model';
 import { commentService } from '@/service';
-import { CommentForm } from '@/component/widget/form/comment';
+import { CommentForm } from '@/component/widget/form';
 import { CommentList } from './comment-list';
 
 interface Props {

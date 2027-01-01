@@ -3,7 +3,7 @@ import { cn, getBetweenNumber } from '@/lib/func';
 import { Logo } from '@/component/ui';
 import { useBoolean } from '@/lib/hook';
 import { tip } from '@/config';
-import { Portal } from '@/component/core';
+import { Portal } from '@/component/main';
 
 interface Props {
     infinity?: boolean;

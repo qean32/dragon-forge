@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { EditIcon, FawIcon, TrashIcon } from '@/assets/icon';
 import { cn } from '@/lib/func';
 import type { Card } from '@/model';
-import { ViewAuthor } from '@/component/main/protected';
+import { ViewAuthor } from '@/component/main';
 import { Button } from '@/component/ui';
 import { ImageGallery } from './gallery';
 

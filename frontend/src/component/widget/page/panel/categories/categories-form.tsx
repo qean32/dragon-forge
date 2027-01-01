@@ -1,12 +1,11 @@
 import { FormProvider } from 'react-hook-form';
-import { FormActions, TextInput } from '@/component/ui';
+import { FormActions, TextInput, SelectAttributePattern } from '@/component/ui';
 import { CategorySchema, type Category, type CategoryFormSchema } from '@/model';
 import { useMyForm } from '@/lib/hook';
 import { categoryService } from '@/service';
 import { handleRequest, toast_ } from '@/lib/func';
 import { modeEnum } from '@/config';
 import { useCategoriesStore } from '@/store';
-import { SelectAttributePattern } from '@/component/ui/form/select/widget';
 
 interface Props {
     mode?: modeEnum;

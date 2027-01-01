@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { useGetRequest } from '@/lib/hook';
-import { useScenario } from '@/lib/hook/use-scenario';
-import { scenarioService } from '@/service/scenario.service';
+import { useGetRequest, useScenario } from '@/lib/hook';
+import { scenarioService } from '@/service';
 import type { Scenario } from '@/model';
-import { GraphIcon } from '@/component/widget/other/graph/card';
-import { EditorDialog } from '@/component/widget/other/graph/dialogue';
+import { GraphIcon, EditorDialog } from '@/component/widget';
 import { ChapterCards, CardPicker } from '@/component/widget/page/scenario/chapter-cards';
 import { ChapterEditor } from '@/component/widget/page/scenario/chapter-editor';
 import { ChapterNav } from '@/component/widget/page/scenario/chapter-nav';

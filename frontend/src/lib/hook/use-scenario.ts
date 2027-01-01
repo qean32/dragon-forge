@@ -1,10 +1,8 @@
 import { useCallback, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { handleRequest, type ParsedError } from '@/lib/func';
-import { setDraft } from '@/lib/func/scenario-drafts';
-import { scenarioService } from '@/service/scenario.service';
-import type { Scenario } from '@/model';
-import type { ScenarioModal, ApplyScenario } from '@/model/scenario';
+import { handleRequest, type ParsedError, setDraft } from '@/lib/func';
+import { scenarioService } from '@/service';
+import type { Scenario, ScenarioModal, ApplyScenario } from '@/model';
 
 export function useScenario(initial: Scenario, initialId: number) {
     const navigate = useNavigate();

@@ -1,11 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
-import { GraphCanvas } from '@/component/widget/card-graph/graph-canvas';
-import { GraphIcon } from '@/component/widget/card-graph/graph-icon';
-import { GraphPanel } from '@/component/widget/card-graph/graph-panel';
-import { CardDetails } from '@/component/widget/card-graph/card-details';
-import { RelationPicker } from '@/component/widget/card-graph/relation-picker';
-import { useGetRequest } from '@/lib/hook';
-import { useCardGraph } from '@/lib/hook/use-card-graph';
+import { GraphCanvas, GraphIcon, GraphPanel, CardDetails, RelationPicker } from '@/component/widget';
+import { useGetRequest, useCardGraph } from '@/lib/hook';
 import { cardService } from '@/service';
 import { useUserStore } from '@/store';
 import type { Card } from '@/model';

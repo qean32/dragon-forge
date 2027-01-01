@@ -8,9 +8,7 @@ export class CommentService {
     async create(data: CommentFormSchema & { cardId: number }): Promise<Comment> {
         const uploaded = data.files?.length ? await Promise.all(data.files.map(toUploadInput)) : [];
 
-        const files: FileUploadInput[] = uploaded
-            .filter((v): v is Exclude<typeof v, string> => typeof v !== 'string')
-            .map((v) => v as FileUploadInput);
+        const files = uploaded.filter((v): v is FileUploadInput => typeof v !== 'string');
 
         return Create({
             cardId: data.cardId,

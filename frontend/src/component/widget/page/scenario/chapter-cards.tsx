@@ -2,11 +2,9 @@ import { memo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { cardService } from '@/service';
 import { useDebounce, useGetRequest } from '@/lib/hook';
-import { Cover } from '@/component/ui/illustration';
-import type { Chapter, CardLink } from '@/model';
-import type { ApplyScenario, ScenarioModal } from '@/model/scenario';
-import { EditorDialog, type FormProps } from '../dialogue/editor-dialog';
-import { GraphIcon } from '../card-graph/graph-icon';
+import { Cover } from '@/component/ui';
+import type { Chapter, CardLink, ApplyScenario, ScenarioModal } from '@/model';
+import { EditorDialog, type FormProps, GraphIcon } from '@/component/widget/other/graph';
 import { ScenarioIcon } from './scenario-icon';
 
 function CardCaption({ card }: { card: CardLink }) {

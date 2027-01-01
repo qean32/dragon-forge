@@ -1,8 +1,8 @@
 import { FormProvider } from 'react-hook-form';
 import { FormActions, TextInput } from '@/component/ui';
 import { useMyForm } from '@/lib/hook';
-import { ScenarioSchema, type ScenarioDetails } from '@/model';
-import { scenarioService } from '@/service/scenario.service';
+import { ScenarioSchema, type Scenario, type ScenarioDetails } from '@/model';
+import { scenarioService } from '@/service';
 import { handleRequest, toast_, cn } from '@/lib/func';
 import { modeEnum } from '@/config';
 
@@ -14,7 +14,7 @@ interface Props {
     revision?: number;
     busy?: boolean;
     error?: string;
-    onSuccess?: (scenario: ScenarioDetails) => void;
+    onSuccess?: (scenario: Scenario) => void;
     onClose?: () => void;
     submit?: (data: ScenarioDetails) => void | Promise<void>;
 }
@@ -60,7 +60,7 @@ export const ScenarioForm = ({
                 fetch: fetchFn,
                 callback: (scenario) => {
                     toast_(isUpdate ? 'Сценарий обновлён' : 'Сценарий создан');
-                    onSuccess?.(scenario as unknown as ScenarioDetails);
+                    onSuccess?.(scenario);
                     onClose?.();
                 },
             });

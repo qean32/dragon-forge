@@ -1,9 +1,9 @@
 import { useId } from 'react';
 import { useGetRequest } from '@/lib/hook';
-import type { DialogueGraph } from '@/model/dialogue';
+import type { Dialogue, DialogueGraph } from '@/model';
 import { modeEnum } from '@/config';
-import { dialogueService } from '@/service/dialogue.service';
-import { DialogShell } from '@/component/main/modal';
+import { dialogueService } from '@/service';
+import { DialogShell } from '@/component/main';
 import { EditorStatus } from '@/component/widget/modal';
 import { DialogueForm } from './dialogue-form';
 
@@ -12,7 +12,7 @@ type Props = (
     | { mode: modeEnum.update; dialogueId: number }
 ) & {
     onClose: () => void;
-    onSuccess?: (graph: DialogueGraph) => void;
+    onSuccess?: (dialogue: Dialogue) => void;
 };
 
 export const RedactorDialogueModal = (props: Props) => {
@@ -36,9 +36,6 @@ export const RedactorDialogueModal = (props: Props) => {
         return <EditorStatus error={error} retry={refetch} onClose={onClose} />;
     }
 
-    const details = graph?.details;
-    const revision = graph && 'revision' in graph ? (graph as { revision?: number }).revision : undefined;
-
     return (
         <DialogShell
             titleId={titleId}
@@ -49,16 +46,9 @@ export const RedactorDialogueModal = (props: Props) => {
             <DialogueForm
                 mode={mode}
                 dialogueId={dialogueId}
-                revision={revision}
-                defaultValues={
-                    mode === modeEnum.update && details
-                        ? {
-                            title: details.title,
-                            description: details.description,
-                        }
-                        : undefined
-                }
-                onSuccess={(d) => onSuccess?.(graph as DialogueGraph)}
+                revision={graph?.revision}
+                defaultValues={graph?.details}
+                onSuccess={onSuccess}
                 onClose={onClose}
             />
         </DialogShell>

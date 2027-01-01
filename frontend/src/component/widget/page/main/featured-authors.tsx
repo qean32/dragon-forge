@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Title } from '@/component/ui/title';
+import { Title } from '@/component/ui';
 import { Icon } from '@/assets/icon';
 
 interface Author {

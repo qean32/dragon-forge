@@ -3,19 +3,20 @@ import { cardService, type CardFilters } from '@/service';
 import type { Card as CardModel, FilterFormSchema } from '@/model';
 import { cn } from '@/lib/func';
 import { DynamicPagination } from '@/component/main';
-import { Card } from '@/pages';
+import { Card } from './card';
 import { FilterCatalog } from '../../form';
 import { ErrorNotification } from '../../notification';
 import { CatalogLoading } from '../../skeleton';
 
 interface Props {
     authorId?: number;
+    initialFilters?: FilterFormSchema;
     className?: string;
     onTotal?: (count: number | null) => void;
 }
 
-export function CardCatalog({ authorId, className, onTotal }: Props) {
-    const [filters, setFilters] = useState<FilterFormSchema>({});
+export function CardCatalog({ authorId, initialFilters, className, onTotal }: Props) {
+    const [filters, setFilters] = useState<FilterFormSchema>(initialFilters ?? {});
     const title = authorId === undefined ? 'Каталог' : 'Работы автора';
     const param: CardFilters = {
         take: 10,
@@ -35,7 +36,11 @@ export function CardCatalog({ authorId, className, onTotal }: Props) {
             )}
         >
             <div className="w-full shrink-0 min-[900px]:w-fit">
-                <FilterCatalog className="min-[900px]:sticky min-[900px]:top-6" onChange={setFilters} />
+                <FilterCatalog
+                    className="min-[900px]:sticky min-[900px]:top-6"
+                    defaultValues={initialFilters}
+                    onChange={setFilters}
+                />
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-8">
                 <DynamicPagination<CardModel, CardFilters>

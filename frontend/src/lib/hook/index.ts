@@ -11,4 +11,7 @@ export * from './use-mutation-request'
 export * from './use-debounce'
 export * from './use-logout'
 
+export * from './use-markdown'
+export * from './use-scenario'
+
 export * from './graph'

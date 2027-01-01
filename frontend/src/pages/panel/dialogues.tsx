@@ -1,59 +1,57 @@
 import { Icon } from '@/assets/icon';
-import { listAll } from '@/service/base.service';
+import { listAll, dialogueService } from '@/service';
 import { ManagementList } from './management-list';
-import { useCallback, useMemo } from 'react';
-import { Layout } from '@/component/core';
-import { Button, DialogueCard, StatBadge, PageHeader, ControlledSearch } from '@/component/ui';
+import { useCallback, useState } from 'react';
+import { Layout } from '@/component/main';
+import { Button, StatBadge, PageHeader, ControlledSearch } from '@/component/ui';
 import { useMutationRequest, useDebounce } from '@/lib/hook';
-import { ConfirmModal } from '@/component/widget';
+import { CardSkeleton, ConfirmModal } from '@/component/widget';
 import { handleRequest, toast_ } from '@/lib/func';
-import type { DialogueDetails } from '@/model';
+import type { Dialogue } from '@/model';
 import { modeEnum } from '@/config';
-import { useDialogueStore, useModal } from '@/store';
-import { dialogueService } from '@/service';
-import { RedactorDialogueModal } from '@/component/widget/modal/redactor/redactor-dialogue';
-import { DialogueLoading } from '@/component/widget/skeleton/loading/dialogue-loading';
-import * as React from 'react';
+import { useModal } from '@/store';
+import { DialogueItem, RedactorDialogueModal } from '@/component/widget/page/panel/dialogues';
+// В проекте нет отдельного индикатора загрузки диалогов.
+// import { DialogueLoading } from '@/component/widget/skeleton/loading/dialogue-loading';
 
-export const Dialogues = () => {
+export default function Dialogues() {
     const { open, close } = useModal();
-    const refetch = useDialogueStore((state) => state.refetch);
+    // useDialogueStore отсутствует. Список обновляет useMutationRequest.
+    // const refetch = useDialogueStore((state) => state.refetch);
 
-    const [rawSearch, setRawSearch] = React.useState('');
+    const [rawSearch, setRawSearch] = useState('');
     const search = useDebounce(rawSearch.trim(), 250);
 
     const {
         items: dialogues,
         loading,
         error,
-        actions: { refetch: retry, deleteItem, pushItem, updateItem },
-    } = useMutationRequest(() => listAll((p) => dialogueService.list({ ...p, search })));
-
-    const totalNodes = useMemo(
-        () => dialogues.reduce((acc, d) => acc + (d.nodeCount ?? 0), 0),
-        [dialogues],
+        actions: { refetch, deleteItem, pushItem, updateItem },
+    } = useMutationRequest(
+        (query) => listAll((p) => dialogueService.list({ ...p, search: query })),
+        search,
     );
 
     const handleCreate = useCallback(() => {
         open(RedactorDialogueModal, {
             mode: modeEnum.create,
-            onSuccess: pushItem,
+            onSuccess: search ? refetch : pushItem,
         });
-    }, [open, pushItem]);
+    }, [open, pushItem, refetch, search]);
 
     const handleUpdate = useCallback(
-        (dialogue: DialogueDetails) => {
+        (dialogue: Dialogue) => {
             open(RedactorDialogueModal, {
                 dialogueId: dialogue.id,
                 mode: modeEnum.update,
-                onSuccess: updateItem,
+                onSuccess: search ? refetch : updateItem,
             });
         },
-        [open, updateItem],
+        [open, updateItem, refetch, search],
     );
 
     const handleDelete = useCallback(
-        (dialogue: DialogueDetails) => {
+        (dialogue: Dialogue) => {
             open(ConfirmModal, {
                 title: `Удалить диалог "${dialogue.details.title}"?`,
                 variant: 'danger',
@@ -67,11 +65,10 @@ export const Dialogues = () => {
                         },
                     });
                     close();
-                    refetch();
                 },
             });
         },
-        [open, close, deleteItem, refetch],
+        [open, close, deleteItem],
     );
 
     return (
@@ -82,7 +79,6 @@ export const Dialogues = () => {
             ]}
         >
             <PageHeader
-                icon="chat"
                 title="Диалоги"
                 description="Управление диалогами: создание, редактирование и удаление."
                 actions={
@@ -91,7 +87,6 @@ export const Dialogues = () => {
                             Добавить диалог
                         </Button>
                         <StatBadge label="Диалогов" value={dialogues.length} />
-                        <StatBadge label="Реплик" value={totalNodes} />
                     </div>
                 }
             />
@@ -109,14 +104,15 @@ export const Dialogues = () => {
                 items={dialogues}
                 loading={loading}
                 error={error}
-                retry={retry}
-                Loading={DialogueLoading}
+                retry={refetch}
+                // Loading={DialogueLoading} — компонент отсутствует, используем общий скелетон.
+                Loading={CardSkeleton}
                 emptyMessage={
                     search ? 'По запросу «' + search + '» ничего не найдено' : undefined
                 }
             >
                 {(dialogue) => (
-                    <DialogueCard
+                    <DialogueItem
                         dialogue={dialogue}
                         onUpdate={handleUpdate}
                         onDelete={handleDelete}
@@ -125,4 +121,4 @@ export const Dialogues = () => {
             </ManagementList>
         </Layout>
     );
-};
+}

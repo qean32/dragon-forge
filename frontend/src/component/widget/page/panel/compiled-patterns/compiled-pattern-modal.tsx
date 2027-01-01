@@ -2,9 +2,9 @@ import { useId } from 'react';
 import { useGetRequest } from '@/lib/hook';
 import { modeEnum } from '@/config';
 import { compiledPatternService } from '@/service';
-import { ComplitedAttributePattern } from '@/model';
-import { CompiledPatternForm } from '.';
-import { DialogShell } from '@/component/main/modal';
+import type { ComplitedAttributePattern } from '@/model';
+import { CompiledPatternForm } from './compiled-pattern-form';
+import { DialogShell } from '@/component/main';
 import { EditorStatus } from '@/component/widget/modal';
 
 type Props = (

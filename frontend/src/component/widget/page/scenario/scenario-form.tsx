@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { EditorDialog, type FormProps } from '../dialogue/editor-dialog';
+import { EditorDialog, type FormProps } from '@/component/widget/other/graph';
 import type { ScenarioDetails } from '@/model';
 
 interface Props extends FormProps {

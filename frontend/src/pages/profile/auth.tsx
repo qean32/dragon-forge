@@ -1,13 +1,12 @@
 import * as React from 'react';
-import { Title } from '@/component/ui/title';
+import { Title, Background } from '@/component/ui';
 import { cn } from '@/lib/func';
-import { Background } from '@/component/ui';
-import { AuthForm, RegistrationForm } from '@/component/widget/form';
+import { AuthForm, RegistrationForm } from '@/component/widget';
 
 type Mode = 'login' | 'register';
 
-export const Auth = () => {
-    const [mode, setMode] = React.useState<Mode>('login');
+export const Auth = ({ initialMode = 'login' }: { initialMode?: Mode }) => {
+    const [mode, setMode] = React.useState<Mode>(initialMode);
     const isLogin = mode === 'login';
 
     const toRegister = React.useCallback(() => setMode('register'), []);

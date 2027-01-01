@@ -1,17 +1,17 @@
 import { Icon } from '@/assets/icon';
 import { ManagementList } from './management-list';
 import { useCallback, useMemo } from 'react';
-import { Layout } from '@/component/core';
-import { Button, CategoryCard, PageHeader, StatBadge } from '@/component/ui';
+import { Layout } from '@/component/main';
+import { Button, PageHeader, StatBadge } from '@/component/ui';
 import { categoryService } from '@/service';
 import type { Category, SubCategory } from '@/model';
 import { useMutationRequest } from '@/lib/hook';
+import { CategoriesLoading, ConfirmModal } from '@/component/widget';
 import {
-    CategoriesLoading,
-    ConfirmModal,
+    CategoryItem,
     RedactorCategoryModal,
     RedactorSubCategoryModal,
-} from '@/component/widget';
+} from '@/component/widget/page/panel/categories';
 import { handleRequest, toast_ } from '@/lib/func';
 import { modeEnum } from '@/config';
 import { useCategoriesStore, useModal } from '@/store';
@@ -143,7 +143,6 @@ export const Categories = () => {
             ]}
         >
             <PageHeader
-                icon="grid"
                 title="Категории"
                 description="Управление структурой каталога: категории и вложенные подкатегории."
                 actions={
@@ -165,7 +164,7 @@ export const Categories = () => {
                 Loading={CategoriesLoading}
             >
                 {(category) => (
-                    <CategoryCard
+                    <CategoryItem
                         category={category}
                         onUpdateCategory={handleUpdateCategory}
                         onDeleteCategory={handleDeleteCategory}

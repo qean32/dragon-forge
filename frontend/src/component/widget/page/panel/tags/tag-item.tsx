@@ -1,7 +1,6 @@
-import { Icon } from '@/assets/icon';
+import { Icon, TrashIcon } from '@/assets/icon';
 import type { Tag } from '@/model';
-import { Button } from '../form';
-import { TrashIcon } from '@/assets/icon';
+import { Button } from '@/component/ui';
 
 interface Props {
     tag: Tag;

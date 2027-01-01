@@ -1,10 +1,8 @@
 import { useCallback, useState } from 'react';
-import { handleRequest, toast_ } from '@/lib/func';
-import { expandGraph, relationError } from '@/lib/func/card-graph';
-import type { Card } from '@/model';
-import type { Graph, GraphMode, Point } from '@/model/card-graph';
+import { handleRequest, toast_, expandGraph, relationError } from '@/lib/func';
+import type { Card, Graph, GraphMode, Point } from '@/model';
 import { cardService } from '@/service';
-import { useGetRequest } from './use-get-request';
+import { useGetRequest } from '../use-get-request';
 
 const explore: GraphMode = { kind: 'explore' };
 

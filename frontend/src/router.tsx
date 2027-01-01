@@ -7,8 +7,8 @@ import { Sidebar } from './component/widget/sidebar';
 const Scenarios = lazy(() => import('@/pages/panel/scenarios'));
 const Scenario = lazy(() => import('@/pages/redactor/scenario'));
 const Dialogues = lazy(() => import('@/pages/panel/dialogues'));
-const Dialogue = lazy(() => import('@/pages/dialogue'));
-const CardGraph = lazy(() => import('@/pages/card-graph'));
+const Dialogue = lazy(() => import('@/pages/graph/dialogue'));
+const CardGraph = lazy(() => import('@/pages/graph/card-graph'));
 
 const CardPage = () => {
     const { id } = useParams();
@@ -124,6 +124,7 @@ export const Router = () => (
             {/* profile */}
             <Route element={<page.Profile />} path="/profile/:id" />
             <Route element={<page.Auth />} path="/auth" />
+            <Route element={<page.Auth initialMode="register" />} path="/register" />
             <Route element={<page.ChangePassword />} path="/change-psw" />
             <Route element={<page.ResetPassword />} path="/reset-psw" />
 

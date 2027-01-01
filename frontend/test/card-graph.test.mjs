@@ -10,7 +10,7 @@ import {
     NODE_WIDTH,
     relationError,
     zoomAt,
-} from '../src/lib/func/card-graph.ts';
+} from '../src/lib/func/utils/card-graph.ts';
 
 const card = (id, ...ids) => ({ id, related: ids.map((id) => ({ id })) });
 const root = expandGraph(new Map(), card(1, 2, 3, 4));

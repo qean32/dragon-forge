@@ -1,7 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import type { PointerEvent, MouseEvent, KeyboardEvent } from 'react';
-import type { Point, Viewport } from '@/model/card-graph';
-import { fitGraph, NODE_WIDTH, zoomAt, cardSize, type Positions } from '@/lib/func/card-graph';
+import type { Point, Viewport } from '@/model';
+import { fitGraph, NODE_WIDTH, zoomAt, cardSize, type Positions } from '@/lib/func';
 
 type Gesture =
     | { kind: 'pan'; pointer: number; start: Point; origin: Viewport }

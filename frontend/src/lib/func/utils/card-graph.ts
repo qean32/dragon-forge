@@ -1,5 +1,4 @@
-import type { Card } from '../../model';
-import type { Graph, GraphEdge, GraphNode, Point, Viewport } from '../../model/card-graph';
+import type { Card, Graph, GraphEdge, GraphNode, Point, Viewport } from '@/model';
 
 export const NODE_WIDTH = 156;
 export const NODE_HEIGHT = 208;

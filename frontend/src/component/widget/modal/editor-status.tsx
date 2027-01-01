@@ -1,4 +1,4 @@
-import { DialogShell } from '@/component/main/modal';
+import { DialogShell } from '@/component/main';
 import { useId } from 'react';
 import { ErrorNotification } from '../notification';
 

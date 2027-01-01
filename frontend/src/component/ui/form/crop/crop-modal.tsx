@@ -1,5 +1,4 @@
-import { toast_ } from '@/lib/func';
-import { getCroppedImg } from '@/lib/func/utils';
+import { toast_, getCroppedImg } from '@/lib/func';
 import { useCallback, useState } from 'react';
 import Cropper, { type Area } from 'react-easy-crop';
 import { Button } from '../button';

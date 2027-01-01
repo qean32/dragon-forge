@@ -1,19 +1,20 @@
 import { Icon } from '@/assets/icon';
-import { listAll } from '@/service/base.service';
+import { listAll, attributePatternService, attributeService } from '@/service';
 import { ManagementList } from './management-list';
 import { useCallback, useMemo } from 'react';
-import { Layout } from '@/component/core';
-import { Button, AttributePatternCard, StatBadge, PageHeader } from '@/component/ui';
+import { Layout } from '@/component/main';
+import { Button, StatBadge, PageHeader } from '@/component/ui';
 import { useMutationRequest } from '@/lib/hook';
-import { ConfirmModal } from '@/component/widget';
+import { ConfirmModal, AttributePatternLoading } from '@/component/widget';
 import { handleRequest, toast_ } from '@/lib/func';
 import type { Attribute, AttributePattern } from '@/model';
 import { modeEnum } from '@/config';
 import { useAttributeStore, useModal } from '@/store';
-import { attributePatternService, attributeService } from '@/service';
-import { RedactorAttributePatternModal } from '@/component/widget/modal/redactor/redactor-attribute-pattern';
-import { RedactorAttributeModal } from '@/component/widget/modal/redactor/redactor-attribute';
-import { AttributePatternLoading } from '@/component/widget/skeleton/loading/attribute-pattern-loading';
+import {
+    AttributePatternItem,
+    RedactorAttributeModal,
+    RedactorAttributePatternModal,
+} from '@/component/widget/page/panel/attributes';
 
 export const AttributePatterns = () => {
     const { open, close } = useModal();
@@ -126,7 +127,6 @@ export const AttributePatterns = () => {
             ]}
         >
             <PageHeader
-                icon="stats"
                 title="Наборы атрибутов"
                 description="Управление наборами атрибутов: создание, редактирование и удаление."
                 actions={
@@ -152,7 +152,7 @@ export const AttributePatterns = () => {
                 Loading={AttributePatternLoading}
             >
                 {(pattern) => (
-                    <AttributePatternCard
+                    <AttributePatternItem
                         pattern={pattern}
                         onUpdateStat={handleUpdateStat}
                         onUpdate={handleUpdate}

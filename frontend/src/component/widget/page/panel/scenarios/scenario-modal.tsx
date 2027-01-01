@@ -1,11 +1,11 @@
-import { EditorStatus } from './editor-status';
+import { EditorStatus } from '@/component/widget/modal';
 import { useId } from 'react';
 import { useGetRequest } from '@/lib/hook';
 import type { Scenario } from '@/model';
 import { modeEnum } from '@/config';
-import { ScenarioForm } from '../../form';
-import { scenarioService } from '@/service/scenario.service';
-import { DialogShell } from '@/component/core';
+import { ScenarioForm } from './scenario-form';
+import { scenarioService } from '@/service';
+import { DialogShell } from '@/component/main';
 
 type Props = (
     | { mode: modeEnum.create; scenarioId?: never }
@@ -36,8 +36,6 @@ export const RedactorScenarioModal = (props: Props) => {
         return <EditorStatus error={error} retry={refetch} onClose={onClose} />;
     }
 
-    const revision = scenario && 'revision' in scenario ? scenario.revision : undefined;
-
     return (
         <DialogShell
             titleId={titleId}
@@ -48,16 +46,9 @@ export const RedactorScenarioModal = (props: Props) => {
             <ScenarioForm
                 mode={mode}
                 scenarioId={scenarioId}
-                revision={revision}
-                defaultValues={
-                    mode === modeEnum.update && scenario
-                        ? {
-                            title: scenario.details.title,
-                            description: scenario.details.description,
-                        }
-                        : undefined
-                }
-                onSuccess={(s) => onSuccess?.(s as unknown as Scenario)}
+                revision={scenario?.revision}
+                defaultValues={scenario?.details}
+                onSuccess={onSuccess}
                 onClose={onClose}
             />
         </DialogShell>

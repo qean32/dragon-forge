@@ -1,7 +1,7 @@
 import { useId } from 'react';
-import { TagForm } from '@/component/widget/form/modal/tag';
+import { TagForm } from './tag-form';
 import type { Tag } from '@/model';
-import { DialogShell } from '@/component/core';
+import { DialogShell } from '@/component/main';
 
 interface Props {
     onClose: () => void;

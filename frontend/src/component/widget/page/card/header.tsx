@@ -9,8 +9,11 @@ interface Props {
 
 export const Header = ({ data, className }: Props) => {
     const crumbs = [
-        data.category && { name: data.category.name, href: `/category/${data.category.id}` },
-        data.subCategory && { name: data.subCategory.name, href: `/subcategory/${data.subCategory.id}` },
+        data.category && { name: data.category.name, href: `/catalog?categoryId=${data.category.id}` },
+        data.subCategory && {
+            name: data.subCategory.name,
+            href: `/catalog?categoryId=${data.categoryId}&subCategoryId=${data.subCategory.id}`,
+        },
     ].filter((c): c is { name: string; href: string } => !!c?.name?.trim());
 
     const titleId = React.useId();

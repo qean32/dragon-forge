@@ -1,6 +1,5 @@
 import * as rpc from '../../bindings/dragonforge/pkg/service/dialogueservice';
-import type { DialogueDetails, DialogueVersion } from '@/model';
-import type { DialogueAction, DialogueGraph } from '@/model/dialogue';
+import type { DialogueDetails, DialogueVersion, DialogueAction, DialogueGraph } from '@/model';
 import { parseWailsError } from '@/lib/func/handler-request';
 import { toGraph } from '@/lib/func/utils';
 

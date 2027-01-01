@@ -1,6 +1,5 @@
 import { memo, useMemo } from 'react';
-import type { DialogueGraph, DialoguePoint, Editor } from '@/model/dialogue';
-import type { Point } from '@/model/card-graph';
+import type { DialogueGraph, DialoguePoint, Editor, Point } from '@/model';
 import { DialogueIcon } from './dialogue-icon';
 import { speakers, edgePath, dialogueSize, gridStyle } from '@/lib/func/utils';
 import { useGraphViewport } from '@/lib/hook';

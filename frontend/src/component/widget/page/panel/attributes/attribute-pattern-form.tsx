@@ -1,12 +1,11 @@
 import { FormProvider } from 'react-hook-form';
-import { FormActions, TextInput } from '@/component/ui';
+import { FormActions, TextInput, SelectAttributes } from '@/component/ui';
 import { useMyForm } from '@/lib/hook';
 import { AttributePatternFormSchema, AttributePatternSchema, type AttributePattern } from '@/model';
 import { attributePatternService } from '@/service';
 import { handleRequest, toast_, cn } from '@/lib/func';
 import { modeEnum } from '@/config';
 import { useAttributeStore } from '@/store';
-import { SelectAttributes } from '@/component/ui/form/select/widget';
 
 interface Props {
     defaultValues?: AttributePatternFormSchema;

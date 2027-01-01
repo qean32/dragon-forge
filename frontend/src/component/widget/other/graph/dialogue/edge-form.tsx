@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import type { DialogueEdge } from '@/model';
-import type { DialoguePoint } from '@/model/dialogue';
+import type { DialogueEdge, DialoguePoint } from '@/model';
 import { EditorDialog, type GraphFormProps } from './editor-dialog';
 import { choiceIssue } from '@/lib/func/utils';
 

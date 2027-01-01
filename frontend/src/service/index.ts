@@ -7,3 +7,6 @@ export * from "./comment.service";
 export * from "./attribute.service";
 export * from "./attribute-pattern.service";
 export * from "./compiled-pattern.service";
+export * from "./dialogue.service";
+export * from "./scenario.service";
+export * from "./base.service";

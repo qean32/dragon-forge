@@ -1,6 +1,5 @@
-import { getStaticUrl } from '@/lib/func';
+import { getStaticUrl, cn } from '@/lib/func';
 import { useModal } from '@/store';
-import { cn } from '@/lib/func';
 import { Media } from '@/component/ui';
 import { ImageModal } from '@/component/widget/modal';
 

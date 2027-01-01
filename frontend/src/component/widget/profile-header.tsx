@@ -1,10 +1,9 @@
 import * as React from 'react';
-import { Title } from '@/component/ui/title';
+import { Title, TextButton } from '@/component/ui';
 import { cn } from '@/lib/func';
-import { useLogout } from '@/lib/hook/use-logout';
+import { useLogout } from '@/lib/hook';
 import type { User } from '@/model';
-import { ViewAuthor } from '@/component/core/protected';
-import { TextButton } from '../form';
+import { ViewAuthor } from '@/component/main';
 
 interface Props {
     user: User;
@@ -56,7 +55,7 @@ export const ProfileHeader = ({ user, className, onEdit }: Props) => {
                         )}
                     </div>
 
-                    <ViewAuthor payload_id={user.id}>
+                    <ViewAuthor found_id={user.id}>
                         <div className="flex gap-3">
                             <TextButton onClick={onEdit} disabled={!onEdit}>
                                 Редактировать профиль

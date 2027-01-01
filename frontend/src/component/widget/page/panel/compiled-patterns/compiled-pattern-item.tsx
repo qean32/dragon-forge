@@ -1,5 +1,4 @@
-import { Icon } from '@/assets/icon';
-import { EditIcon, TrashIcon } from '@/assets/icon';
+import { Icon, EditIcon, TrashIcon } from '@/assets/icon';
 import { Button } from '@/component/ui';
 import { ComplitedAttributePattern } from '@/model';
 

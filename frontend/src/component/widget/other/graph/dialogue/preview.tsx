@@ -1,5 +1,5 @@
 import { useState, useRef, useLayoutEffect } from 'react';
-import type { DialogueGraph } from '@/model/dialogue';
+import type { DialogueGraph } from '@/model';
 import { EditorDialog } from './editor-dialog';
 import { speakers } from '@/lib/func/utils';
 

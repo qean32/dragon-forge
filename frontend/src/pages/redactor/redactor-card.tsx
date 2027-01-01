@@ -6,8 +6,7 @@ import { cardService } from '@/service';
 import { useCategoriesStore, useAttributeStore } from '@/store';
 import type { Card, FileValue } from '@/model';
 import { Layout } from '@/component/main';
-import { CardForm } from '@/component/widget/form';
-import { NoFoundNotification } from '@/component/widget/notification';
+import { CardForm, NoFoundNotification } from '@/component/widget';
 import { isFileUploadInput } from '@/lib/func/utils';
 
 const toDefaultUpload = (s: unknown): FileValue | null => {
@@ -27,7 +26,7 @@ const RedactorShell = ({ mode, children, breadcrumbLabel }: ShellProps) => (
     <Layout
         breadcrumbs={[
             { label: 'Главная', href: '/' },
-            { label: breadcrumbLabel, href: `/${breadcrumbLabel}` },
+            { label: breadcrumbLabel, href: '/catalog' },
             { label: mode === modeEnum.update ? 'Редактирование' : 'Создание' },
         ]}
     >

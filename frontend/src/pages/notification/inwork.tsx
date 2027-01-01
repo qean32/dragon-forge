@@ -1,4 +1,5 @@
-import { Illustration } from '@/component/ui/illustration';
+// В проекте отсутствует модуль иллюстраций.
+// import { Illustration } from '@/component/ui/illustration';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/func';
 
@@ -31,8 +32,10 @@ export const Inwork = ({ className }: Props) => (
             </Link>
         </div>
 
+        {/* Illustration недоступен без модуля иллюстраций.
         <span className="art-seal">
             <Illustration art="hammer" />
         </span>
+        */}
     </main>
 );

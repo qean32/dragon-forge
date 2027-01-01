@@ -1,11 +1,19 @@
 import { useCallback } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { Card as CardItem, DownloadJsonButton, GalleryCard, Slider } from '@/component/ui';
-import { GraphIcon } from '@/component/widget/card-graph/graph-icon';
-import { Layout } from '@/component/core';
-import { Credits, Description, Header, Stats, CardAttributes, LeftSide } from '@/component/widget/card';
-import { Comments } from '@/component/widget/page/card/comment';
-import { ConfirmModal, NoFoundNotification } from '@/component/widget';
+import { DownloadJsonButton } from '@/component/ui';
+import { Layout } from '@/component/main';
+import {
+    Attributes,
+    Comments,
+    Credits,
+    Description,
+    GalleryCard,
+    Header,
+    MediaPanel,
+    Stats,
+} from '@/component/widget/page/card';
+import { Card as CardItem } from '@/component/widget/page/catalog';
+import { ConfirmModal, GraphIcon, NoFoundNotification, Slider } from '@/component/widget';
 import type { Card as CardModel } from '@/model';
 import { cardService } from '@/service';
 import { useGetRequest } from '@/lib/hook';
@@ -60,12 +68,15 @@ export const Card = () => {
             maxWidth="max-w-[1400px]"
             breadcrumbs={[
                 { label: 'Главная', href: '/' },
-                { label: card.category?.name ?? 'Карточки', href: '/cards' },
+                {
+                    label: card.category?.name ?? 'Карточки',
+                    href: card.category ? '/catalog?categoryId=' + card.category.id : '/catalog',
+                },
                 { label: card.name },
             ]}
         >
             <div className="grid grid-cols-1 gap-6 min-[900px]:grid-cols-[260px_1fr] min-[900px]:gap-8 2xl:grid-cols-[320px_1fr] 2xl:gap-10">
-                <LeftSide card={card} onDelete={handleDelete} />
+                <MediaPanel card={card} onDelete={handleDelete} />
 
                 <div className="flex min-w-0 flex-col gap-6">
                     <Header data={card} />
@@ -88,7 +99,7 @@ export const Card = () => {
 
                     <Description description={card.description} />
 
-                    <CardAttributes
+                    <Attributes
                         attributes={card.attributes}
                         attributePattern={card.category?.attributePattern}
                         compiledPatterns={card.complitedAttributePatterns}

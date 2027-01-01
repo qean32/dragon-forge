@@ -1,15 +1,11 @@
 import { memo, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import type { ScenarioVersion } from '@/model';
-import type { ApplyScenario } from '@/model/scenario';
-import { useGetRequest } from '@/lib/hook';
-import type { ParsedError } from '@/lib/func';
-import { getDraft } from '@/lib/func/scenario-drafts';
-import { useMarkdown, type MarkdownProps } from '@/lib/hook/use-markdown';
-import type { Format } from '@/lib/func/scenario';
-import { scenarioService } from '@/service/scenario.service';
-import { GraphIcon } from '../card-graph/graph-icon';
+import type { ScenarioVersion, ApplyScenario } from '@/model';
+import { useGetRequest, useMarkdown, type MarkdownProps } from '@/lib/hook';
+import { type ParsedError, getDraft, type Format } from '@/lib/func';
+import { scenarioService } from '@/service';
+import { GraphIcon } from '@/component/widget/other/graph';
 import { ScenarioIcon } from './scenario-icon';
 
 interface Props {

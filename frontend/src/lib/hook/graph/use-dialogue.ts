@@ -1,8 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { handleRequest, type ParsedError } from '@/lib/func';
-import type { DialogueGraph, Editor, SaveAction } from '@/model/dialogue';
-import type { Point } from '@/model/card-graph';
-import { dialogueService } from '@/service/dialogue.service';
+import type { DialogueGraph, Editor, SaveAction, Point } from '@/model';
+import { dialogueService } from '@/service';
 
 export function useDialogue(initial: DialogueGraph) {
     const [graph, setGraph] = useState(initial);

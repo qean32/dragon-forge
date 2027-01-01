@@ -53,8 +53,6 @@ export const TextInput = ({
                     aria-describedby={textError && !noError ? `${id}-error` : undefined}
                     className={cn(
                         'w-full ui-field px-3.5 py-2.5 text-sm transition-all duration-200',
-                        'disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-dark-sm',
-                        'focus:outline-none focus-visible:outline-none',
                         'bg-dark-primary',
                         textError && 'border-dragon',
                         'placeholder:text-text-muted',

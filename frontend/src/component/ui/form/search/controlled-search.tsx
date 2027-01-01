@@ -1,6 +1,5 @@
-import { Icon } from '@/assets/icon';
+import { Icon, CloseIcon } from '@/assets/icon';
 import React from 'react';
-import { CloseIcon } from '@/assets/icon';
 import { cn } from '@/lib/func';
 
 interface Props {

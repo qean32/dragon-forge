@@ -1,6 +1,5 @@
 import * as rpc from '../../bindings/dragonforge/pkg/service/scenarioservice';
-import type { ScenarioDetails, ScenarioVersion, Scenario } from '@/model';
-import type { ScenarioAction } from '@/model/scenario';
+import type { ScenarioDetails, ScenarioVersion, Scenario, ScenarioAction } from '@/model';
 import { parseWailsError } from '@/lib/func/handler-request';
 
 const messages: Record<string, string> = {

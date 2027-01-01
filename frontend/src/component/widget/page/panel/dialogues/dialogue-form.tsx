@@ -1,10 +1,10 @@
 import { FormProvider } from 'react-hook-form';
 import { FormActions, TextInput } from '@/component/ui';
 import { useMyForm } from '@/lib/hook';
-import { dialogueService } from '@/service/dialogue.service';
+import { dialogueService } from '@/service';
 import { handleRequest, toast_, cn } from '@/lib/func';
 import { modeEnum } from '@/config';
-import { DialogueDetails, DialogueSchema } from '@/model';
+import { type Dialogue, type DialogueDetails, DialogueSchema } from '@/model';
 
 interface Props {
     defaultValues?: Partial<DialogueDetails>;
@@ -14,7 +14,7 @@ interface Props {
     revision?: number;
     busy?: boolean;
     error?: string;
-    onSuccess?: (dialogue: DialogueDetails) => void;
+    onSuccess?: (dialogue: Dialogue) => void;
     onClose?: () => void;
     submit?: (data: DialogueDetails) => void | Promise<void>;
 }
@@ -60,7 +60,7 @@ export const DialogueForm = ({
                 fetch: fetchFn,
                 callback: (dialogue) => {
                     toast_(isUpdate ? 'Диалог обновлён' : 'Диалог создан');
-                    onSuccess?.(dialogue as unknown as DialogueDetails);
+                    onSuccess?.(dialogue);
                     onClose?.();
                 },
             });

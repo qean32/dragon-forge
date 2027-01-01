@@ -4,10 +4,19 @@ import { useMyForm } from '@/lib/hook';
 import { cardService } from '@/service';
 import { handleRequest, toast_, cn } from '@/lib/func';
 import { modeEnum } from '@/config';
-import { FormSectionTitle, TextInput, TextArea, CropImgInput, GalleryInput } from '@/component/ui';
-import { Button } from '@/component/ui';
-import { CardFormSchema, AttributePattern, CardSchema, ComplitedAttributePattern, Card } from '@/model';
-import { SelectTags, SelectSubCategory, SelectCompiledPatterns, SelectRelatedCards } from '@/component/ui/form/select/widget';
+import {
+    FormSectionTitle,
+    TextInput,
+    TextArea,
+    CropImgInput,
+    GalleryInput,
+    Button,
+    SelectTags,
+    SelectSubCategory,
+    SelectCompiledPatterns,
+    SelectRelatedCards,
+} from '@/component/ui';
+import { type CardFormSchema, type AttributePattern, CardSchema, type ComplitedAttributePattern, type Card } from '@/model';
 
 interface Props {
     defaultValues?: Partial<CardFormSchema>;
@@ -26,8 +35,9 @@ export const CardForm = ({
     defaultValues,
     cardId,
     mode = modeEnum.create,
-    attributePattern,
-    compiledPatterns = [],
+    // Для AttributesInput, которого пока нет в проекте.
+    // attributePattern,
+    // compiledPatterns = [],
     initialRelated = [],
 }: Props) => {
     const navigate = useNavigate();
@@ -98,12 +108,14 @@ export const CardForm = ({
                     </section>
                 </div>
 
+                {/* В проекте нет AttributesInput. При редактировании сохраняем исходные значения.
                 <section className="flex flex-col gap-4">
                     <AttributesInput
                         attributePattern={attributePattern}
                         compiledPatterns={compiledPatterns}
                     />
                 </section>
+                */}
 
                 <section className="flex flex-col gap-4">
                     <FormSectionTitle>Наборы атрибутов</FormSectionTitle>

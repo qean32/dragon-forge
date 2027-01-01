@@ -1,6 +1,6 @@
-import { FileValue } from "@/model";
-import { FileUploadInput } from "../../../bindings/dragonforge/pkg/service";
-import { fileToDataUrl } from "./file-to-data-url";
+import type { FileValue } from "@/model";
+import type { FileUploadInput } from "../../../../bindings/dragonforge/pkg/service";
+import { fileToDataUrl } from "../file-to-data-url";
 
 export const isFileUploadInput = (v: unknown): v is FileUploadInput => {
     if (!v || typeof v !== "object") return false;

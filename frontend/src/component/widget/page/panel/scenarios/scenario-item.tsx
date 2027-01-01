@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { EditIcon, TrashIcon } from '@/assets/icon';
 import { Button } from '@/component/ui';
+import { chapterCount } from '@/lib/func';
 import type { Scenario } from '@/model';
 
 interface Props {

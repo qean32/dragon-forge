@@ -1,4 +1,4 @@
-import { Toast } from "@/component/ui";
+import { Toast } from "@/component/widget/other/toast";
 import toast from "react-hot-toast";
 
 export const toast_ = (message: string) => {

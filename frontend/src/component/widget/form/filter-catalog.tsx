@@ -3,26 +3,26 @@ import { FormProvider, useWatch } from 'react-hook-form';
 import { cn } from '@/lib/func';
 import { Icon } from '@/assets/icon';
 import { useMyForm, useDebouncedCallback } from '@/lib/hook';
-import { FilterFormSchema, FilterSchema } from '@/model';
+import { type FilterFormSchema, FilterSchema } from '@/model';
 import { useCategoriesStore } from '@/store';
-import { Search, Select, Title } from '@/component/ui';
-import { TextButton } from '@/component/ui';
-import { SelectTags, SelectSubCategory } from '@/component/ui/form/select/widget';
+import { Search, Select, Title, TextButton, SelectTags, SelectSubCategory } from '@/component/ui';
 
 interface Props {
     className?: string;
+    defaultValues?: FilterFormSchema;
     onChange?: (values: FilterFormSchema) => void;
 }
 
-export const FilterCatalog = ({ className, onChange }: Props) => {
+export const FilterCatalog = ({ className, defaultValues, onChange }: Props) => {
     const { form, clear } = useMyForm({
         schema: FilterSchema,
+        defaultValues,
         submitCallBack: async () => { },
     });
 
     const categories = useCategoriesStore((state) => state.categories);
 
-    const values = useWatch({ control: form.control }) as FilterFormSchema;
+    const values = useWatch({ control: form.control });
 
     const debouncedOnChange = useDebouncedCallback(onChange ?? (() => { }), 400);
 
@@ -57,7 +57,10 @@ export const FilterCatalog = ({ className, onChange }: Props) => {
                                 Фильтры
                             </Title>
                         </div>
-                        <TextButton onClick={() => clear()} className="shrink-0">
+                        <TextButton
+                            onClick={() => clear({ search: '', tags: [] })}
+                            className="shrink-0"
+                        >
                             Сбросить
                         </TextButton>
                     </div>

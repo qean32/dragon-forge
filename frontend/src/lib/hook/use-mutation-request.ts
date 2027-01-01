@@ -3,11 +3,14 @@ import type { IdType } from '@/model';
 import type { ListResult } from '../../../bindings/dragonforge/pkg/service';
 import { useGetRequest } from './use-get-request';
 
-export function useMutationRequest<T extends IdType>(fetch: () => Promise<ListResult<T>>) {
+export function useMutationRequest<T extends IdType>(
+    fetch: (search: string) => Promise<ListResult<T>>,
+    search = '',
+) {
     const [items, setItems] = useState<T[]>([]);
     const { loading, error, refetch } = useGetRequest({
         fetch,
-        params: undefined,
+        params: search,
         onSuccess: ({ data }) => setItems(data ?? []),
     });
 

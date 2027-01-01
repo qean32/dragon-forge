@@ -1,6 +1,6 @@
 import type { ComponentType, ReactNode } from 'react';
 import type { IdType } from '@/model';
-import { ErrorNotification, NoFoundNotification } from '@/component/widget/notification';
+import { ErrorNotification, NoFoundNotification } from '@/component/widget';
 
 interface Props<T extends IdType> {
     className: string;

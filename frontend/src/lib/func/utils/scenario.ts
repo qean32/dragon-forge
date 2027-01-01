@@ -1,4 +1,4 @@
-import type { Chapter } from '../../model';
+import type { Chapter } from '@/model';
 
 export function chapterOrder(chapters: Chapter[], id: number, offset: -1 | 1): number[] {
     const ids = chapters.map((ch) => ch.id);

@@ -1,6 +1,5 @@
 import { memo, useCallback, useMemo } from 'react';
-import type { Card } from '@/model';
-import type { Graph, Point } from '@/model/card-graph';
+import type { Card, Graph, Point } from '@/model';
 import { CardArt } from './card-art';
 import { GraphZoom } from './graph-zoom';
 import { Crown } from './graph-icon';

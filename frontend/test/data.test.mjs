@@ -5,7 +5,7 @@ import {
     evaluateFormula,
     parseAttributes,
     updateAttribute,
-} from '../src/lib/func/attributes.ts';
+} from '../src/lib/func/utils/attributes.ts';
 import { listAll, validateId } from '../src/service/base.service.ts';
 
 test('formulas accept zero, repeated names and missing values', () => {

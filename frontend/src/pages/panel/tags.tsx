@@ -8,9 +8,8 @@ import type { Tag } from '@/model';
 import { useModal, useTagsStore } from '@/store';
 import { Layout } from '@/component/main';
 import { PageHeader, Button, StatBadge, ControlledSearch } from '@/component/ui';
-import { ConfirmModal } from '@/component/widget/modal';
-import { CreateTagModal } from '@/component/widget/page/panel/tags';
-import { TagLoading } from '@/component/widget/skeleton';
+import { ConfirmModal, TagLoading } from '@/component/widget';
+import { CreateTagModal, TagItem } from '@/component/widget/page/panel/tags';
 
 interface TagOption {
     value: number;
@@ -82,7 +81,6 @@ export const Tags = () => {
             ]}
         >
             <PageHeader
-                icon="tag"
                 title="Теги"
                 description="Управление тегами: создание и удаление. Обновление не поддерживается."
                 actions={
@@ -108,7 +106,7 @@ export const Tags = () => {
                 Loading={TagLoading}
                 emptyMessage={search ? 'По запросу «' + search + '» ничего не найдено' : undefined}
             >
-                {(tag) => <TagCard tag={tag} onDelete={handleDelete} />}
+                {(tag) => <TagItem tag={tag} onDelete={handleDelete} />}
             </ManagementList>
         </Layout>
     );

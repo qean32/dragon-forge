@@ -5,8 +5,7 @@ import { RegistrationSchema } from '@/model';
 import { authService, type AuthResult } from '@/service';
 import { handleRequest, toast_ } from '@/lib/func';
 import { useUserStore } from '@/store/user';
-import { TextInput, Checkbox } from '@/component/ui';
-import { Button, GoogleButton, TextButton } from '@/component/ui';
+import { TextInput, Checkbox, Button, GoogleButton, TextButton } from '@/component/ui';
 
 interface Props {
     onSwitch: () => void;

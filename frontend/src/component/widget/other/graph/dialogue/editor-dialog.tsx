@@ -1,6 +1,6 @@
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { DialogueIcon } from './dialogue-icon';
-import type { DialogueGraph, SaveAction } from '@/model/dialogue';
+import type { DialogueGraph, SaveAction } from '@/model';
 import { GraphIcon } from '../card';
 
 export interface FormProps {

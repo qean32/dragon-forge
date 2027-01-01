@@ -1,9 +1,10 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Layout, DynamicPagination } from '@/component/core';
+import { Layout, DynamicPagination } from '@/component/main';
 import type { User } from '@/model';
 import { userService } from '@/service';
 import { ErrorNotification, UsersLoading } from '@/component/widget';
-import { ControlledSearch, PageHeader, UserCard } from '@/component/ui';
+import { ControlledSearch, PageHeader } from '@/component/ui';
+import { UserItem } from '@/component/widget/page/panel/community';
 import { useDebounce } from '@/lib/hook';
 
 const take = 10;
@@ -25,7 +26,7 @@ export const Community = () => {
         setRawSearch(value);
     }, []);
 
-    const renderCard = useCallback((user: User) => <UserCard user={user} />, []);
+    const renderCard = useCallback((user: User) => <UserItem user={user} />, []);
 
     const renderError = useCallback(
         ({ onRetry }: { onRetry: () => void }) => (
@@ -41,7 +42,6 @@ export const Community = () => {
     return (
         <Layout breadcrumbs={[{ label: 'Главная', href: '/' }, { label: 'Пользователи' }]}>
             <PageHeader
-                icon="users"
                 title="Пользователи"
                 description="Список зарегистрированных пользователей. Используйте поиск для фильтрации."
             />

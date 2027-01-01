@@ -1,32 +1,34 @@
 import { Icon } from '@/assets/icon';
-import { listAll } from '@/service/base.service';
+import { listAll, scenarioService } from '@/service';
 import { ManagementList } from './management-list';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useMutationRequest, useDebounce } from '@/lib/hook';
 import { handleRequest, toast_ } from '@/lib/func';
-import type { ScenarioDetails } from '@/model';
+import type { Scenario } from '@/model';
 import { modeEnum } from '@/config';
-import * as React from 'react';
 import { Layout } from '@/component/main';
 import { PageHeader, Button, StatBadge, ControlledSearch } from '@/component/ui';
-import { ConfirmModal } from '@/component/widget/modal';
-import { RedactorScenarioModal } from '@/component/widget/page/panel/scenarios';
-import { scenarioService } from '@/service/scenario.service';
+import { CardSkeleton, ConfirmModal } from '@/component/widget';
+import { ScenarioItem, RedactorScenarioModal } from '@/component/widget/page/panel/scenarios';
 import { useModal } from '@/store';
 
-export const Scenarios = () => {
+export default function Scenarios() {
     const { open, close } = useModal();
-    const refetch = useScenarioStore((state) => state.refetch);
+    // useScenarioStore отсутствует. Список обновляет useMutationRequest.
+    // const refetch = useScenarioStore((state) => state.refetch);
 
-    const [rawSearch, setRawSearch] = React.useState('');
+    const [rawSearch, setRawSearch] = useState('');
     const search = useDebounce(rawSearch.trim(), 250);
 
     const {
         items: scenarios,
         loading,
         error,
-        actions: { refetch: retry, deleteItem, pushItem, updateItem },
-    } = useMutationRequest(() => listAll((p) => scenarioService.list({ ...p, search })));
+        actions: { refetch, deleteItem, pushItem, updateItem },
+    } = useMutationRequest(
+        (query) => listAll((p) => scenarioService.list({ ...p, search: query })),
+        search,
+    );
 
     const totalChapters = useMemo(
         () => scenarios.reduce((acc, s) => acc + (s.chapterCount ?? 0), 0),
@@ -36,23 +38,23 @@ export const Scenarios = () => {
     const handleCreate = useCallback(() => {
         open(RedactorScenarioModal, {
             mode: modeEnum.create,
-            onSuccess: pushItem,
+            onSuccess: search ? refetch : pushItem,
         });
-    }, [open, pushItem]);
+    }, [open, pushItem, refetch, search]);
 
     const handleUpdate = useCallback(
-        (scenario: ScenarioDetails) => {
+        (scenario: Scenario) => {
             open(RedactorScenarioModal, {
                 scenarioId: scenario.id,
                 mode: modeEnum.update,
-                onSuccess: updateItem,
+                onSuccess: search ? refetch : updateItem,
             });
         },
-        [open, updateItem],
+        [open, updateItem, refetch, search],
     );
 
     const handleDelete = useCallback(
-        (scenario: ScenarioDetails) => {
+        (scenario: Scenario) => {
             open(ConfirmModal, {
                 title: `Удалить сценарий "${scenario.details.title}"?`,
                 variant: 'danger',
@@ -66,11 +68,10 @@ export const Scenarios = () => {
                         },
                     });
                     close();
-                    refetch();
                 },
             });
         },
-        [open, close, deleteItem, refetch],
+        [open, close, deleteItem],
     );
 
     return (
@@ -81,7 +82,6 @@ export const Scenarios = () => {
             ]}
         >
             <PageHeader
-                icon="book"
                 title="Сценарии"
                 description="Управление сценариями: создание, редактирование и удаление."
                 actions={
@@ -108,14 +108,15 @@ export const Scenarios = () => {
                 items={scenarios}
                 loading={loading}
                 error={error}
-                retry={retry}
-                Loading={ScenarioLoading}
+                retry={refetch}
+                // Loading={ScenarioLoading} — компонент отсутствует, используем общий скелетон.
+                Loading={CardSkeleton}
                 emptyMessage={
                     search ? 'По запросу «' + search + '» ничего не найдено' : undefined
                 }
             >
                 {(scenario) => (
-                    <ScenarioCard
+                    <ScenarioItem
                         scenario={scenario}
                         onUpdate={handleUpdate}
                         onDelete={handleDelete}
@@ -124,4 +125,4 @@ export const Scenarios = () => {
             </ManagementList>
         </Layout>
     );
-};
+}

@@ -1,16 +1,19 @@
 import { Icon } from '@/assets/icon';
-import { listAll } from '@/service/base.service';
+import { listAll, compiledPatternService } from '@/service';
 import { ManagementList } from './management-list';
 import { useCallback } from 'react';
-import { Layout } from '@/component/core';
-import { Button, CompiledPatternCard, StatBadge, PageHeader } from '@/component/ui';
+import { Layout } from '@/component/main';
+import { Button, StatBadge, PageHeader } from '@/component/ui';
 import { useMutationRequest } from '@/lib/hook';
-import { CompiledPatternLoading, ConfirmModal, RedactorCompiledPatternModal } from '@/component/widget';
+import { CompiledPatternLoading, ConfirmModal } from '@/component/widget';
+import {
+    CompiledPatternItem,
+    RedactorCompiledPatternModal,
+} from '@/component/widget/page/panel/compiled-patterns';
 import { handleRequest, toast_ } from '@/lib/func';
-import type { CompiledPattern } from '@/model';
+import type { ComplitedAttributePattern } from '@/model';
 import { modeEnum } from '@/config';
 import { useAttributeStore, useModal } from '@/store';
-import { compiledPatternService } from '@/service';
 
 export const CompiledPatterns = () => {
     const { open, close } = useModal();
@@ -31,7 +34,7 @@ export const CompiledPatterns = () => {
     }, [open, pushItem]);
 
     const handleUpdate = useCallback(
-        (pattern: CompiledPattern) => {
+        (pattern: ComplitedAttributePattern) => {
             open(RedactorCompiledPatternModal, {
                 compiledPatternId: pattern.id,
                 mode: modeEnum.update,
@@ -42,7 +45,7 @@ export const CompiledPatterns = () => {
     );
 
     const handleDelete = useCallback(
-        (pattern: CompiledPattern) => {
+        (pattern: ComplitedAttributePattern) => {
             open(ConfirmModal, {
                 title: `Удалить заполненный набор #${pattern.id}?`,
                 variant: 'danger',
@@ -71,7 +74,6 @@ export const CompiledPatterns = () => {
             ]}
         >
             <PageHeader
-                icon="layers"
                 title="Заполненные наборы"
                 description="Управление заполненными наборами атрибутов: создание, редактирование и удаление."
                 actions={
@@ -93,7 +95,7 @@ export const CompiledPatterns = () => {
                 Loading={CompiledPatternLoading}
             >
                 {(pattern) => (
-                    <CompiledPatternCard pattern={pattern} onUpdate={handleUpdate} onDelete={handleDelete} />
+                    <CompiledPatternItem pattern={pattern} onUpdate={handleUpdate} onDelete={handleDelete} />
                 )}
             </ManagementList>
         </Layout>

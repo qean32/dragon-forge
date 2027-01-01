@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Title } from '@/component/ui/title';
+import { Title } from '@/component/ui';
 import { nameProject, slogan } from '@/config';
 
 const STATS = [

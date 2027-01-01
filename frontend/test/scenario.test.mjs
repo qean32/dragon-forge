@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { chapterOrder, chapterCount, formatMarkdown, reviewDraft } from '../src/lib/func/scenario.ts';
+import { chapterOrder, chapterCount, formatMarkdown, reviewDraft } from '../src/lib/func/utils/scenario.ts';
 
 test('moving chapters returns a permutation and preserves the original rows', () => {
     const rows = [{ id: 7 }, { id: 8 }, { id: 1 }];

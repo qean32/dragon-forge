@@ -1,7 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { getDraft, setDraft } from '@/lib/func/scenario-drafts';
-import { formatMarkdown, reviewDraft, type Format } from '@/lib/func/scenario';
-import type { ApplyScenario } from '@/model/scenario';
+import { getDraft, setDraft, formatMarkdown, reviewDraft, type Format } from '@/lib/func';
+import type { ApplyScenario } from '@/model';
 
 export interface MarkdownProps {
     id: number;

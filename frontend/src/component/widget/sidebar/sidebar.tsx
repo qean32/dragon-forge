@@ -4,7 +4,7 @@ import { cn } from '@/lib/func';
 import { SidebarItem } from './sidebar-item';
 import { Icon, type IconName } from '@/assets/icon';
 import { useBack, useLogout } from '@/lib/hook';
-import { ProfileAvatar } from '@/component/ui/profile/profile-avatar';
+import { ProfileAvatar } from '@/component/ui';
 
 interface Props {
     className?: string;

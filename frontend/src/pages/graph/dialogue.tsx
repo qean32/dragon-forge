@@ -1,17 +1,18 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { GraphIcon } from '@/component/widget/card-graph/graph-icon';
-import { DialogueIcon } from '@/component/widget/dialogue/dialogue-icon';
-import { DialogueCanvas } from '@/component/widget/dialogue/dialogue-canvas';
-import { DetailsForm } from '@/component/widget/dialogue/details-form';
-import { NodeForm } from '@/component/widget/dialogue/node-form';
-import { EdgeForm } from '@/component/widget/dialogue/edge-form';
-import { Preview } from '@/component/widget/dialogue/preview';
-import { useGetRequest } from '@/lib/hook';
-import { useDialogue } from '@/lib/hook/use-dialogue';
+import {
+    GraphIcon,
+    DialogueIcon,
+    DialogueCanvas,
+    DetailsForm,
+    NodeForm,
+    EdgeForm,
+    Preview,
+} from '@/component/widget';
+import { useGetRequest, useDialogue } from '@/lib/hook';
 import { handleRequest } from '@/lib/func';
-import { dialogueService } from '@/service/dialogue.service';
-import type { DialogueGraph } from '@/model/dialogue';
+import { dialogueService } from '@/service';
+import type { DialogueGraph } from '@/model';
 
 function Workspace({ initial, refresh }: { initial: DialogueGraph; refresh: () => void }) {
     const { graph, error, onError, editor, busy, conflict, open, close, save, move } = useDialogue(initial);

@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 import type { User } from '@/model';
-import { decodeJwt } from '@/lib/func';
-import { userService } from '@/service';
+// Общие экспорты подключают scenario-drafts, который подписывается на это хранилище.
+import { decodeJwt } from '@/lib/func/decode-jwt';
+import { userService } from '@/service/user.service';
 import { Load } from '../../bindings/dragonforge/pkg/service/tokenservice';
 
 interface JwtPayload {

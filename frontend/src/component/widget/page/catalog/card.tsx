@@ -29,6 +29,7 @@ export const Card = ({ data, variant = 'grid', className, priority = false }: Pr
                 <Cover card={data} priority={priority} />
                 {data.category && (
                     <span className="cover-class" title={data.category.name}>
+                        <Icon name="cards" size={16} />
                     </span>
                 )}
             </div>

@@ -4,8 +4,7 @@ import { cn, handleRequest, toast_ } from '@/lib/func';
 import { useMyForm } from '@/lib/hook';
 import { ResetPasswordSchema } from '@/model';
 import { authService } from '@/service';
-import { FormSectionTitle, TextInput } from '@/component/ui';
-import { Button } from '@/component/ui';
+import { FormSectionTitle, TextInput, Button } from '@/component/ui';
 
 interface Props {
     className?: string;

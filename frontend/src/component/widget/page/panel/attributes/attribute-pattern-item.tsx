@@ -1,7 +1,6 @@
-import { Icon } from '@/assets/icon';
+import { Icon, EditIcon, TrashIcon } from '@/assets/icon';
 import type { AttributePattern, Attribute } from '@/model';
-import { EditIcon, TrashIcon } from '@/assets/icon';
-import { Button } from '../form';
+import { Button } from '@/component/ui';
 
 interface Props {
     pattern: AttributePattern;

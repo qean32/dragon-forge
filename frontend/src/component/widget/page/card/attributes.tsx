@@ -1,8 +1,7 @@
 import * as React from 'react';
-import { cn } from '@/lib/func';
+import { cn, type AttributesMap, calculateAttributes, parseAttributes } from '@/lib/func';
 import { AttributeTable } from '@/component/ui';
-import { AttributesMap, calculateAttributes, parseAttributes } from '@/lib/func/utils';
-import { Attribute, AttributePattern, ComplitedAttributePattern } from '@/model';
+import type { Attribute, AttributePattern, ComplitedAttributePattern } from '@/model';
 
 interface TableProps {
     title: string;

@@ -1,5 +1,5 @@
 import { Icon } from '@/assets/icon';
-import { cn } from '@/lib/func';
+import { cn } from '@/lib/func/cn';
 
 interface ToastProps {
     t: { id: string; visible: boolean };

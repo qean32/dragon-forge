@@ -4,7 +4,7 @@ import type { User } from '@/model';
 import { userService } from '@/service';
 import { Layout } from '@/component/main';
 import { CardCatalog } from '@/component/widget/page/catalog';
-import { ProfileHeader } from '@/component/widget/profile-header';
+import { ProfileHeader } from '@/component/widget';
 
 export const Profile = () => {
     const { id } = useParams();
