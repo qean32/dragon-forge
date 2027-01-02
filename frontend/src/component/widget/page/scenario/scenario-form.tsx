@@ -1,62 +1,70 @@
-import { useState } from 'react';
-import { EditorDialog, type FormProps } from '@/component/widget/other/graph';
-import type { ScenarioDetails } from '@/model';
+import { FormProvider } from 'react-hook-form';
+import { FormActions, TextInput } from '@/component/ui';
+import {
+    ScenarioSchema,
+    type Scenario,
+    type ScenarioFormSchema,
+    type ScenarioVersion,
+} from '@/model';
+import { useMyForm } from '@/lib/hook';
+import { scenarioService } from '@/service';
+import { handleRequest, toast_ } from '@/lib/func';
 
-interface Props extends FormProps {
-    kind: 'scenario' | 'chapter';
-    initial?: ScenarioDetails;
-    submit: (details: ScenarioDetails) => void;
-    remove?: () => void;
+interface Props {
+    version: ScenarioVersion;
+    defaultValues?: Partial<ScenarioFormSchema>;
+    onClose: () => void;
+    onSuccess?: (scenario: Scenario) => void;
 }
 
-export function ScenarioForm({ kind, initial, submit, remove, ...props }: Props) {
-    const [title, setTitle] = useState(initial?.title ?? '');
-    const [description, setDescription] = useState(initial?.description ?? '');
-    const chapter = kind === 'chapter';
-    const heading = chapter
-        ? initial
-            ? 'Изменить главу'
-            : 'Новая глава'
-        : initial
-          ? 'Настройки сценария'
-          : 'Новый сценарий';
+export const ScenarioForm = ({ version, defaultValues, onClose, onSuccess }: Props) => {
+    const { form, submitHandler } = useMyForm({
+        schema: ScenarioSchema,
+        defaultValues,
+        submitCallBack: async (data) => {
+            const d = data as ScenarioFormSchema;
+            await handleRequest({
+                data,
+                fetch: () =>
+                    scenarioService.change(version, {
+                        type: 'details',
+                        details: {
+                            title: d.title,
+                            description: d.description ?? '',
+                        },
+                    }),
+                callback: (r) => {
+                    toast_('Сценарий обновлён');
+                    onSuccess?.(r);
+                    onClose();
+                },
+            });
+        },
+    });
+
     return (
-        <EditorDialog
-            {...props}
-            title={heading}
-            accept={initial ? 'Сохранить' : chapter ? 'Добавить главу' : 'Создать сценарий'}
-            submit={() => submit({ title: title.trim(), description })}
-            remove={remove}
-            warning={
-                (chapter ? 'Глава' : 'Сценарий') +
-                ' «' +
-                initial?.title +
-                '» и ' +
-                (chapter ? 'её текст будут удалены.' : 'тексты всех глав будут удалены.') +
-                ' Прикреплённые карточки останутся в каталоге.'
-            }
-        >
-            <label>
-                {chapter ? 'Название главы' : 'Название сценария'}
-                <input
-                    value={title}
-                    onChange={(event) => setTitle(event.target.value)}
-                    required
-                    pattern=".*\S.*"
-                    placeholder={chapter ? 'Например, Пролог' : 'Например, Пепел королевства'}
+        <FormProvider {...form}>
+            <form onSubmit={submitHandler} noValidate className="flex flex-1 flex-col gap-4">
+                <TextInput
+                    name="title"
+                    type="text"
+                    noError
+                    label="Название сценария"
+                    placeholder="Например: Пепел королевства"
+                    maxLength={120}
                 />
-            </label>
-            {!chapter && (
-                <label>
-                    Описание
-                    <textarea
-                        rows={4}
-                        value={description}
-                        onChange={(event) => setDescription(event.target.value)}
-                        placeholder="Кратко опишите сюжетную линию"
-                    />
-                </label>
-            )}
-        </EditorDialog>
+                <TextInput
+                    name="description"
+                    noError
+                    label="Описание"
+                    placeholder="Кратко опишите сюжетную линию"
+                />
+                <FormActions
+                    submitLabel="Обновить"
+                    isSubmitting={form.formState.isSubmitting}
+                    onCancel={onClose}
+                />
+            </form>
+        </FormProvider>
     );
-}
+};

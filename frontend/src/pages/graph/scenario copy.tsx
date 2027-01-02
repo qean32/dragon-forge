@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { useGetRequest, useScenario } from '@/lib/hook';
-import { scenarioService } from '@/service';
+import { useGetRequest } from '@/lib/hook';
+import { useScenario } from '@/lib/hook/use-scenario';
+import { scenarioService } from '@/service/scenario.service';
 import type { Scenario } from '@/model';
+import '@/style/custom/card-graph.css';
+import '@/style/custom/dialogue.css';
+import '@/style/custom/scenario.css';
 import { GraphIcon, EditorDialog } from '@/component/widget';
-import { ChapterCards, CardPicker } from '@/component/widget/page/scenario/chapter-cards';
-import { ChapterEditor } from '@/component/widget/page/scenario/chapter-editor';
-import { ChapterNav } from '@/component/widget/page/scenario/chapter-nav';
-import { ScenarioForm } from '@/component/widget/page/scenario/scenario-form';
-import { ScenarioIcon } from '@/component/widget/page/scenario/scenario-icon';
+import { ScenarioForm } from '@/component/widget/page/panel/scenarios';
+import { ScenarioIcon, ChapterNav, ChapterEditor, ChapterCards, CardPicker, ChapterForm } from '@/component/widget/page/scenario';
 
 function Workspace({ initial, reload }: { initial: Scenario; reload: () => void }) {
     const [params, setParams] = useSearchParams();
@@ -126,7 +127,7 @@ function Workspace({ initial, reload }: { initial: Scenario; reload: () => void 
                 {chapter && showCards && <ChapterCards chapter={chapter} disabled={disabled} open={open} />}
             </div>
             {modal?.type === 'details' && (
-                <ScenarioForm
+                <ChapterForm
                     {...form}
                     kind="scenario"
                     initial={scenario.details}
@@ -135,14 +136,14 @@ function Workspace({ initial, reload }: { initial: Scenario; reload: () => void 
                 />
             )}
             {modal?.type === 'add' && (
-                <ScenarioForm
+                <ChapterForm
                     {...form}
                     kind="chapter"
                     submit={({ title }) => apply({ type: 'add', title })}
                 />
             )}
             {modal?.type === 'rename' && chapter && (
-                <ScenarioForm
+                <ChapterForm
                     {...form}
                     kind="chapter"
                     initial={{ title: chapter.title, description: '' }}

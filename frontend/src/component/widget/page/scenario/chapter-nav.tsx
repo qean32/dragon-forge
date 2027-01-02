@@ -1,4 +1,4 @@
-import type { Chapter, ApplyScenario, ScenarioModal } from '@/model';
+import type { Chapter, ApplyScenario } from '@/model';
 import { chapterOrder, getDraft } from '@/lib/func';
 import { ScenarioIcon } from './scenario-icon';
 import { GraphIcon } from '@/component/widget/other/graph';
@@ -8,10 +8,18 @@ interface Props {
     active?: number;
     select: (id: number) => void;
     apply: ApplyScenario;
-    open: (modal: ScenarioModal) => void;
     disabled: boolean;
+    onCreate: () => void;
 }
-export function ChapterNav({ chapters, active, select, open, apply, disabled }: Props) {
+
+export function ChapterNav({
+    chapters,
+    active,
+    select,
+    apply,
+    disabled,
+    onCreate,
+}: Props) {
     return (
         <nav className="chapter-nav" aria-label="Оглавление">
             <h2>
@@ -65,7 +73,7 @@ export function ChapterNav({ chapters, active, select, open, apply, disabled }: 
                 type="button"
                 className="graph-square"
                 disabled={disabled}
-                onClick={() => open({ type: 'add' })}
+                onClick={onCreate}
             >
                 <GraphIcon name="plus" size={16} />
                 Добавить главу
