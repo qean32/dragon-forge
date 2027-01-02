@@ -5,76 +5,19 @@
     min-height: 100dvh;
     background: var(--color-dark);
 }
-.dialogue-list > header,
-.dialogue-modal header,
-.dialogue-modal footer,
 .dialogue-tools,
-.dialogue-pair,
 .dialogue-role,
 .dialogue-end {
     display: flex;
     align-items: center;
     gap: 12px;
 }
-.dialogue-list > header,
-.dialogue-modal header {
-    justify-content: space-between;
-}
-.dialogue-list > header h1,
 .dialogue-list > h1 {
     font-size: 28px;
     font-weight: 650;
 }
 .dialogue-list > * + * {
     margin-top: 24px;
-}
-.dialogue-list .graph-search {
-    max-width: 410px;
-}
-.dialogue-list > ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
-    gap: 16px;
-}
-.dialogue-list li a {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 12px;
-    border: var(--graph-border);
-    border-radius: var(--radius-panel);
-    background: var(--color-dark-card);
-    padding: 22px;
-    align-items: center;
-    height: 100%;
-}
-.dialogue-list li a:hover {
-    background: var(--color-dark-hover);
-    border-color: var(--color-dragon);
-}
-.dialogue-list h2 {
-    font-size: 17px;
-    font-weight: 650;
-    overflow-wrap: anywhere;
-}
-.dialogue-list li p {
-    grid-column: 1/-1;
-    color: var(--color-text-secondary);
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    overflow-wrap: anywhere;
-    align-self: start;
-    font-size: 14px;
-}
-.dialogue-list button,
-.dialogue-modal button {
-    cursor: pointer;
-}
-.dialogue-list button:disabled,
-.dialogue-modal button:disabled {
-    opacity: 0.55;
-    cursor: default;
 }
 .dialogue-workspace .graph-header h1 {
     min-width: 0;
@@ -87,15 +30,10 @@
     flex-shrink: 0;
     gap: 9px;
 }
-.dialogue-tools span {
+.dialogue-tools > span {
     font-size: 13px;
     color: var(--color-text-secondary);
     margin-right: 8px;
-}
-:is(.dialogue-list, .dialogue-tools, .dialogue-modal) .graph-square {
-    gap: 7px;
-    padding: 0 12px;
-    font-size: 14px;
 }
 .dialogue-empty {
     position: absolute;
@@ -247,130 +185,20 @@
 .dialogue-workspace .graph-surface[data-dragging='true'] .dialogue-line {
     cursor: grabbing;
 }
-.dialogue-modal {
-    margin: auto;
-    background: var(--color-dark-elevated);
-    color: var(--color-platinum);
-    width: min(560px, 92vw);
-    border: 1px solid #ffffff21;
-    border-radius: 18px;
-    box-shadow: 0 25px 90px #0009;
-    max-height: 94dvh;
-    padding: 0;
-    overflow: hidden;
-}
-.dialogue-modal::backdrop {
-    background: #09090bc2;
-    backdrop-filter: blur(3px);
-}
-.dialogue-modal form {
-    display: flex;
-    flex-direction: column;
-    max-height: calc(94dvh - 2px);
-}
-.dialogue-modal header,
-.dialogue-modal footer {
-    padding: 14px 22px;
-    flex-shrink: 0;
-}
-.dialogue-modal header {
-    border-bottom: var(--graph-border);
-}
-.dialogue-modal h2 {
-    font-size: 19px;
-    font-weight: 650;
-}
-.dialogue-modal footer {
-    border-top: var(--graph-border);
-    justify-content: flex-end;
-}
-.dialogue-modal fieldset {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    min-width: 0;
-}
-.dialogue-modal .dialogue-delete {
-    margin-right: auto;
-}
-.dialogue-delete svg,
-.dialogue-delete svg * {
-    color: var(--color-negative);
-}
-.dialogue-body,
-.dialogue-warning {
-    padding: 20px 22px;
-    overflow: auto;
-    overflow-wrap: anywhere;
-}
-.dialogue-modal label,
-.dialogue-modal h3 {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    min-width: 0;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--color-platinum);
-}
-.dialogue-modal label span,
-.dialogue-modal p {
-    color: var(--color-text-secondary);
-    font-size: 14px;
-}
-.dialogue-pair label {
-    flex: 1;
-}
-.dialogue-modal input:not([type='checkbox']),
-.dialogue-modal textarea,
-.dialogue-modal select {
-    width: 100%;
-    min-width: 0;
-    background: var(--color-dark-primary);
-    border: 1px solid #ffffff24;
-    border-radius: 9px;
-    padding: 10px 12px;
-    font-size: 14px;
-    line-height: 1.4;
-    color: var(--color-white);
-    resize: vertical;
-}
-.dialogue-modal :is(input, textarea, select):focus {
-    outline: var(--focus-ring);
-    outline-offset: 1px;
-}
-.dialogue-modal .dialogue-tick {
-    flex-direction: row;
-    align-items: center;
-    gap: 9px;
-}
-.dialogue-tick input {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--color-dragon);
-}
 .dialogue-choices {
     display: grid;
     gap: 10px;
 }
 .dialogue-choices > div {
     display: grid;
-    grid-template-columns: 1fr 1fr auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
     gap: 8px;
     align-items: center;
-}
-.dialogue-modal .dialogue-alert,
-.dialogue-modal label strong {
-    color: var(--color-negative);
-    font-size: 14px;
-}
-.dialogue-alert {
-    padding: 0 22px 14px;
 }
 .dialogue-preview > * + * {
     margin-top: 12px;
 }
-.dialogue-modal .dialogue-preview p {
+.dialogue-preview p {
     font-size: 17px;
     white-space: pre-wrap;
     color: var(--color-platinum);
@@ -385,68 +213,11 @@
     text-align: left;
 }
 @media (max-width: 960px) {
-    .dialogue-tools span {
+    .dialogue-tools > span {
         display: none;
     }
     .dialogue-workspace .graph-header {
         padding: 12px;
         gap: 8px;
     }
-}
-.dialogue-list > header,
-.dialogue-modal footer {
-    flex-wrap: wrap;
-}
-.dialogue-list > header h1 {
-    font-size: clamp(26px, 3vw, 36px);
-    letter-spacing: -0.025em;
-}
-.dialogue-list li a {
-    overflow: hidden;
-    grid-template-rows: auto auto 1fr;
-    align-content: start;
-    transition:
-        border-color 0.2s,
-        background 0.2s;
-}
-.dialogue-list li a > svg:first-of-type {
-    color: var(--color-dragon);
-}
-.dialogue-list li a > svg:last-of-type {
-    color: var(--color-text-secondary);
-}
-.story-strip {
-    grid-column: 1/-1;
-    height: 106px;
-    margin: -22px -22px 6px;
-    opacity: 0.81;
-    transition: opacity 0.2s;
-}
-.dialogue-list li a:is(:hover, :focus-visible) .story-strip {
-    opacity: 1;
-}
-.list-empty,
-.list-progress {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1.75rem;
-    text-align: center;
-    padding: clamp(40px, 10vh, 120px) 0;
-    color: var(--color-text-secondary);
-}
-.list-empty {
-    flex-direction: column;
-}
-.list-progress::before {
-    content: '';
-    width: 1.2rem;
-    height: 1.2rem;
-    border-radius: 50%;
-    border: 2px solid var(--color-edge);
-    border-top-color: var(--color-dragon);
-    animation: var(--animate-spin);
-}
-.dialogue-modal :is(input, textarea, select):focus-visible {
-    outline: var(--focus-ring);
 }

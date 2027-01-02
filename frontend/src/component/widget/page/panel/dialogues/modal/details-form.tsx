@@ -1,32 +1,23 @@
 import { FormProvider } from 'react-hook-form';
-import { FormActions, TextInput } from '@/component/ui';
-import { DialogueDetailsSchema, type DialogueDetailsFormSchema } from '@/model';
-import type { DialogueDetails } from '@/model';
+import { FormActions, TextArea, TextInput } from '@/component/ui';
+import { DialogueSchema, type DialogueDetails } from '@/model';
+import { toast_ } from '@/lib/func';
 import { useMyForm } from '@/lib/hook';
 
 interface Props {
     initial?: DialogueDetails;
     onClose: () => void;
-    onSuccess?: (details: DialogueDetails) => void;
-    submit: (details: DialogueDetails) => Promise<void> | void;
-    remove?: () => void;
+    submit: (details: DialogueDetails) => Promise<boolean>;
 }
 
-export const DetailsForm = ({ initial, onClose, onSuccess, submit, remove }: Props) => {
+export const DetailsForm = ({ initial, onClose, submit }: Props) => {
     const { form, submitHandler } = useMyForm({
-        schema: DialogueDetailsSchema,
-        defaultValues: {
-            title: initial?.title ?? '',
-            description: initial?.description ?? '',
-            context: initial?.context ?? '',
-        },
-        submitCallBack: async (data: DialogueDetailsFormSchema) => {
-            await submit({ title: data.title.trim(), description: data.description, context: data.context });
-            onSuccess?.({
-                title: data.title.trim(),
-                description: data.description,
-                context: data.context,
-            });
+        schema: DialogueSchema,
+        defaultValues: initial,
+        submitCallBack: async (details) => {
+            if (!(await submit(details))) return;
+            toast_(initial ? 'Диалог обновлён' : 'Диалог создан');
+            onClose();
         },
     });
 
@@ -38,14 +29,16 @@ export const DetailsForm = ({ initial, onClose, onSuccess, submit, remove }: Pro
                     type="text"
                     label="Название"
                     placeholder="Например, у городских ворот"
-                    maxLength={120}
+                    maxLength={100}
                 />
-                <TextInput
+                <TextArea
+                    rows={3}
                     name="description"
                     label="Описание"
                     placeholder="О чём этот разговор?"
                 />
-                <TextInput
+                <TextArea
+                    rows={3}
                     name="context"
                     label="Контекст"
                     placeholder="Место, участники и условия начала"
@@ -54,7 +47,6 @@ export const DetailsForm = ({ initial, onClose, onSuccess, submit, remove }: Pro
                     submitLabel={initial ? 'Сохранить' : 'Создать диалог'}
                     isSubmitting={form.formState.isSubmitting}
                     onCancel={onClose}
-                    onConfirm={remove}
                 />
             </form>
         </FormProvider>

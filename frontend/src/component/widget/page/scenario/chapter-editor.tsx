@@ -5,7 +5,6 @@ import type { ScenarioVersion, ApplyScenario } from '@/model';
 import { useGetRequest, useMarkdown, type MarkdownProps } from '@/lib/hook';
 import { type ParsedError, getDraft, type Format } from '@/lib/func';
 import { scenarioService } from '@/service';
-import { GraphIcon } from '@/component/widget/other/graph';
 import { Icon } from '@/assets/icon';
 import { Button } from '@/component/ui';
 
@@ -14,22 +13,20 @@ interface Props {
     version: ScenarioVersion;
     apply: ApplyScenario;
     disabled: boolean;
-    setCardsVisible: MarkdownProps['setCardsVisible'];
+    hideCards: MarkdownProps['hideCards'];
     fail: (e: ParsedError) => void;
 }
 
-export function ChapterEditor({ id, version, apply, disabled, fail, setCardsVisible }: Props) {
+export function ChapterEditor({ id, version, apply, disabled, fail, hideCards }: Props) {
     const [message, setMessage] = useState('');
     const { result, error, loading, refetch } = useGetRequest({
         params: id,
         fetch: (chapterId) => scenarioService.content(version, chapterId),
         errcallback: (e) => {
             setMessage(e.message);
-            if (e.code === 'Aborted' || e.code === 'NotFound') fail(e);
+            fail(e);
         },
     });
-
-    const handleRetry = useCallback(() => refetch(), [refetch]);
 
     if (loading)
         return (
@@ -41,7 +38,7 @@ export function ChapterEditor({ id, version, apply, disabled, fail, setCardsVisi
         return (
             <div className="story-notice">
                 <p role="alert">{message || 'Не удалось открыть главу'}</p>
-                <Button type="button" variant="secondary" size="sm" onClick={handleRetry}>
+                <Button type="button" variant="secondary" size="sm" onClick={refetch}>
                     Повторить загрузку
                 </Button>
                 {getDraft(id) && (
@@ -54,7 +51,7 @@ export function ChapterEditor({ id, version, apply, disabled, fail, setCardsVisi
         );
     return (
         <MarkdownEditor
-            setCardsVisible={setCardsVisible}
+            hideCards={hideCards}
             id={id}
             initial={result}
             apply={apply}
@@ -211,7 +208,7 @@ function MarkdownEditor(props: MarkdownProps) {
                                         title={label}
                                         icon={
                                             kind === 'link' ? (
-                                                <GraphIcon name="link" size={15} />
+                                                <Icon name="link" size={15} />
                                             ) : undefined
                                         }
                                         onClick={() => format(kind)}

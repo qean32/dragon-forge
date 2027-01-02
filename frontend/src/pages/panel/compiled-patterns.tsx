@@ -10,13 +10,14 @@ import {
     CompiledPatternItem,
     RedactorCompiledPatternModal,
 } from '@/component/widget/page/panel/compiled-patterns';
-import { handleRequest, toast_ } from '@/lib/func';
+import { handleMutation, toast_ } from '@/lib/func';
 import type { ComplitedAttributePattern } from '@/model';
 import { modeEnum } from '@/config';
-import { useAttributeStore, useModal } from '@/store';
+import { useAttributeStore, useModal, useUserStore } from '@/store';
 
 export const CompiledPatterns = () => {
-    const { open, close } = useModal();
+    const { open } = useModal();
+    const signedIn = useUserStore((state) => !!state.user);
     const refetch = useAttributeStore((state) => state.refetch);
 
     const {
@@ -49,21 +50,18 @@ export const CompiledPatterns = () => {
             open(ConfirmModal, {
                 title: `Удалить заполненный набор #${pattern.id}?`,
                 variant: 'danger',
-                onConfirm: async () => {
-                    await handleRequest({
-                        data: { id: pattern.id },
-                        fetch: (d) => compiledPatternService.delete(d.id),
-                        callback: () => {
-                            deleteItem(pattern);
-                            toast_('Заполненный набор удалён');
-                        },
-                    });
-                    close();
-                    refetch();
-                },
+                onConfirm: () => handleMutation({
+                    data: { id: pattern.id },
+                    fetch: (d) => compiledPatternService.delete(d.id),
+                    callback: () => {
+                        deleteItem(pattern);
+                        toast_('Заполненный набор удалён');
+                        refetch();
+                    },
+                }),
             });
         },
-        [open, close, deleteItem, refetch],
+        [open, deleteItem, refetch],
     );
 
     return (
@@ -75,12 +73,16 @@ export const CompiledPatterns = () => {
         >
             <PageHeader
                 title="Заполненные наборы"
-                description="Управление заполненными наборами атрибутов: создание, редактирование и удаление."
+                description={signedIn
+                    ? "Управление заполненными наборами атрибутов: создание, редактирование и удаление."
+                    : "Войдите, чтобы создавать и изменять заполненные наборы атрибутов."}
                 actions={
                     <div className="flex flex-wrap items-center gap-2">
-                        <Button icon={<Icon name="plus" />} onClick={handleCreate}>
-                            Добавить набор
-                        </Button>
+                        {signedIn && (
+                            <Button icon={<Icon name="plus" />} onClick={handleCreate}>
+                                Добавить набор
+                            </Button>
+                        )}
                         <StatBadge label="Наборов" value={patterns.length} />
                     </div>
                 }
@@ -95,7 +97,11 @@ export const CompiledPatterns = () => {
                 Loading={CompiledPatternLoading}
             >
                 {(pattern) => (
-                    <CompiledPatternItem pattern={pattern} onUpdate={handleUpdate} onDelete={handleDelete} />
+                    <CompiledPatternItem
+                        pattern={pattern}
+                        onUpdate={signedIn ? handleUpdate : undefined}
+                        onDelete={signedIn ? handleDelete : undefined}
+                    />
                 )}
             </ManagementList>
         </Layout>

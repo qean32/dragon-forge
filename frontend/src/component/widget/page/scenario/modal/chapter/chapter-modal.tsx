@@ -1,20 +1,16 @@
 import { useId } from 'react';
-import type { Scenario, ScenarioVersion } from '@/model';
 import { DialogShell } from '@/component/main';
+import type { ApplyScenario, Chapter } from '@/model';
 import { ChapterForm } from './chapter-form';
 
-type Props = {
-    version: ScenarioVersion;
+interface Props {
+    chapter?: Chapter;
+    apply: ApplyScenario;
     onClose: () => void;
-    onSuccess?: (updated: Scenario) => void;
-};
+}
 
-export const RedactorChapterModal = ({ version, onClose, onSuccess }: Props) => {
-    const titleId = useId();
-
-    return (
-        <DialogShell titleId={titleId} title="Новая глава" onClose={onClose}>
-            <ChapterForm version={version} onClose={onClose} onSuccess={onSuccess} />
-        </DialogShell>
-    );
-};
+export const RedactorChapterModal = ({ chapter, apply, onClose }: Props) => (
+    <DialogShell titleId={useId()} title={chapter ? 'Изменить главу' : 'Новая глава'} onClose={onClose}>
+        <ChapterForm chapter={chapter} apply={apply} onClose={onClose} />
+    </DialogShell>
+);

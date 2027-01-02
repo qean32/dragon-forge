@@ -13,17 +13,11 @@ export const DialoguePointSchema = z.object({
     id: z.number().int(),
     kind: z.union([z.literal(1), z.literal(2)]),
     speaker: SpeakerSchema,
-    text: z.string(),
+    text: z.string().trim().min(1, 'Введите текст реплики'),
     outcome: z.string(),
     x: z.number(),
     y: z.number(),
     choices: z.array(DialogueEdgeSchema),
-});
-
-export const DialogueDetailsSchema = z.object({
-    title: z.string().trim().min(1, 'Введите название'),
-    description: z.string(),
-    context: z.string(),
 });
 
 export const DialogueGraphSchema = z.object({
@@ -33,11 +27,10 @@ export const DialogueGraphSchema = z.object({
 
 export type DialogueEdgeFormSchema = z.infer<typeof DialogueEdgeSchema>;
 export type DialoguePointFormSchema = z.infer<typeof DialoguePointSchema>;
-export type DialogueDetailsFormSchema = z.infer<typeof DialogueDetailsSchema>;
 export type DialogueGraphFormSchema = z.infer<typeof DialogueGraphSchema>;
 
 export const NodeFormSchema = DialoguePointSchema.extend({
     label: z.string(),
-    start: z.boolean().optional(),
+    start: z.boolean(),
 });
 export type NodeFormSchemaType = z.infer<typeof NodeFormSchema>;

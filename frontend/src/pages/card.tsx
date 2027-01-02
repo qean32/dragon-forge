@@ -17,14 +17,14 @@ import { ConfirmModal, GraphIcon, NoFoundNotification, Slider } from '@/componen
 import type { Card as CardModel } from '@/model';
 import { cardService } from '@/service';
 import { useGetRequest } from '@/lib/hook';
-import { handleRequest, toast_, toSafeFilename } from '@/lib/func';
+import { handleMutation, toast_, toSafeFilename } from '@/lib/func';
 import { useModal } from '@/store';
 
 export const Card = () => {
     const { id } = useParams();
     const cardId = Number(id);
     const navigate = useNavigate();
-    const { open, close } = useModal();
+    const { open } = useModal();
 
     const { result: card, loading } = useGetRequest<{ id: number }, CardModel>({
         fetch: (d) => cardService.get(d.id),
@@ -37,19 +37,16 @@ export const Card = () => {
         open(ConfirmModal, {
             title: `Удалить карточку "${card.name}"?`,
             variant: 'danger',
-            onConfirm: async () => {
-                await handleRequest({
-                    data: { id: card.id },
-                    fetch: (d) => cardService.delete(d.id),
-                    callback: () => {
-                        toast_('Карточка удалена');
-                        close();
-                        navigate('/catalog');
-                    },
-                });
-            },
+            onConfirm: () => handleMutation({
+                data: card.id,
+                fetch: cardService.delete,
+                callback: () => {
+                    toast_('Карточка удалена');
+                    navigate('/catalog');
+                },
+            }),
         });
-    }, [card, open, close, navigate]);
+    }, [card, open, navigate]);
 
     if (loading) {
         return (

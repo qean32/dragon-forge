@@ -1,7 +1,7 @@
 import { AddRelation, Create, Get, GetList, Update, Delete } from '../../bindings/dragonforge/pkg/service/cardservice';
 import type { FileUploadInput, ListResult, UpdateInput } from '../../bindings/dragonforge/pkg/service/index';
 import type { Card, CardFormSchema } from '@/model';
-import { parseWailsError, toUploadInput } from '@/lib/func';
+import { localized, toUploadInput } from '@/lib/func';
 import { DEFAULT_TAKE, validateId } from './base.service';
 
 export interface CardFilters {
@@ -45,14 +45,13 @@ export class CardService {
         validateId(sourceId, 'sourceId');
         validateId(targetId, 'targetId');
         if (sourceId === targetId) throw new Error('Нельзя связать карточку с самой собой');
-        try {
-            return await AddRelation(sourceId, targetId);
-        } catch (error) {
-            const { code } = parseWailsError(error);
-            if (code === 'AlreadyExists') throw new Error('AlreadyExists: Карточки уже связаны');
-            if (code === 'NotFound') throw new Error('NotFound: Карточка не найдена');
-            throw error;
-        }
+        return localized(
+            {
+                AlreadyExists: 'Карточки уже связаны',
+                NotFound: 'Карточка не найдена',
+            },
+            () => AddRelation(sourceId, targetId),
+        );
     }
 
     get(id: number): Promise<Card> {

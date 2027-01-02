@@ -15,6 +15,7 @@ interface Props {
     defaultValue?: number | string | null;
     onChange?: (value: number) => void;
     anyLabel?: string;
+    allowClear?: boolean;
     disabled?: boolean;
 }
 
@@ -36,6 +37,7 @@ export const Select = ({
     defaultValue,
     onChange,
     anyLabel = 'Любой',
+    allowClear = true,
     disabled = false,
 }: Props) => {
     const { setValue, control } = useFormContext<Record<string, number | null>>();
@@ -124,12 +126,14 @@ export const Select = ({
                                 : 'scale-95 opacity-0 -translate-y-1',
                         )}
                     >
-                        <Option
-                            value={ANY_VALUE}
-                            label={anyLabel}
-                            isActive={value === ANY_VALUE}
-                            onSelect={handleSelect}
-                        />
+                        {allowClear && (
+                            <Option
+                                value={ANY_VALUE}
+                                label={anyLabel}
+                                isActive={value === ANY_VALUE}
+                                onSelect={handleSelect}
+                            />
+                        )}
                         {options.map((opt) => {
                             const num = Number(opt.value);
                             return (

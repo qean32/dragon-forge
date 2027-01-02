@@ -1,56 +1,46 @@
 import { useId } from 'react';
-import { useGetRequest } from '@/lib/hook';
-import type { Dialogue, DialogueGraph } from '@/model';
-import { modeEnum } from '@/config';
-import { dialogueService } from '@/service';
 import { DialogShell } from '@/component/main';
-import { EditorStatus } from '@/component/widget/modal';
-import { DialogueForm } from './dialogue-form';
+import { DetailsEditor } from '@/component/widget/modal';
+import { modeEnum } from '@/config';
+import type { Dialogue, DialogueDetails } from '@/model';
+import { dialogueService } from '@/service';
+import { DetailsForm } from './details-form';
 
-type Props = (
+interface Props {
+    initial?: DialogueDetails;
+    submit: (details: DialogueDetails) => Promise<boolean>;
+    onClose: () => void;
+}
+
+export const DialogueModal = ({ initial, submit, onClose }: Props) => (
+    <DialogShell
+        titleId={useId()}
+        title={initial ? 'Редактирование диалога' : 'Новый диалог'}
+        onClose={onClose}
+    >
+        <DetailsForm initial={initial} submit={submit} onClose={onClose} />
+    </DialogShell>
+);
+
+type RedactorProps = (
     | { mode: modeEnum.create; dialogueId?: never }
     | { mode: modeEnum.update; dialogueId: number }
 ) & {
     onClose: () => void;
+    onConflict?: () => void;
     onSuccess?: (dialogue: Dialogue) => void;
 };
 
-export const RedactorDialogueModal = (props: Props) => {
-    const { mode, onClose, onSuccess } = props;
-    const titleId = useId();
-
-    const dialogueId = mode === modeEnum.update ? props.dialogueId : undefined;
-
-    const {
-        result: graph,
-        loading,
-        error,
-        refetch,
-    } = useGetRequest<{ id: number }, DialogueGraph>({
-        fetch: (d) => dialogueService.get(d.id),
-        params: { id: dialogueId ?? 0 },
-        enabled: mode === modeEnum.update,
-    });
-
-    if (mode === modeEnum.update && (loading || !graph)) {
-        return <EditorStatus error={error} retry={refetch} onClose={onClose} />;
-    }
-
-    return (
-        <DialogShell
-            titleId={titleId}
-            title={mode === modeEnum.update ? 'Редактирование диалога' : 'Новый диалог'}
-            onClose={onClose}
-            className="flex h-full min-h-0 flex-1 flex-col gap-4"
-        >
-            <DialogueForm
-                mode={mode}
-                dialogueId={dialogueId}
-                revision={graph?.revision}
-                defaultValues={graph?.details}
-                onSuccess={onSuccess}
-                onClose={onClose}
-            />
-        </DialogShell>
-    );
-};
+export const RedactorDialogueModal = ({ dialogueId, onClose, onSuccess, onConflict }: RedactorProps) => (
+    <DetailsEditor<DialogueDetails, Dialogue>
+        id={dialogueId}
+        fetch={dialogueService.get}
+        create={dialogueService.create}
+        update={(current, details) => dialogueService.save(current, { type: 'details', details })}
+        onSuccess={onSuccess}
+        onConflict={onConflict}
+        onClose={onClose}
+    >
+        {(initial, submit) => <DialogueModal initial={initial} submit={submit} onClose={onClose} />}
+    </DetailsEditor>
+);

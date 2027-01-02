@@ -10,7 +10,7 @@ interface RequestOptions<Param, Response> {
 }
 
 type RequestState<T> =
-    { status: 'idle' | 'loading' | 'error'; result: null } | { status: 'success'; result: T };
+    { status: 'idle' | 'loading' | 'error'; result: null } | { status: 'success'; result: T; requestId: number };
 
 export function useGetRequest<Param, Response>(options: RequestOptions<Param, Response>) {
     const { enabled = true, params } = options;
@@ -38,7 +38,7 @@ export function useGetRequest<Param, Response>(options: RequestOptions<Param, Re
             fetch: latest.current.fetch,
             isActive: () => active,
             callback: (result) => {
-                setState({ status: 'success', result });
+                setState({ status: 'success', result, requestId: revision });
                 latest.current.onSuccess?.(result);
             },
             errcallback: (err) => {
@@ -55,6 +55,7 @@ export function useGetRequest<Param, Response>(options: RequestOptions<Param, Re
         loading: state.status === 'loading',
         error: state.status === 'error',
         result: state.result,
+        requestId: state.status === 'success' ? state.requestId : undefined,
         refetch,
     };
 }

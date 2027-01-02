@@ -1,6 +1,6 @@
 import * as rpc from '../../bindings/dragonforge/pkg/service/scenarioservice';
 import type { ScenarioDetails, ScenarioVersion, Scenario, ScenarioAction } from '@/model';
-import { parseWailsError } from '@/lib/func/handler-request';
+import { localized } from '@/lib/func/handler-request';
 
 const messages: Record<string, string> = {
     Aborted: 'Сценарий изменён в другой сессии. Обновите данные.',
@@ -11,16 +11,6 @@ const messages: Record<string, string> = {
     InvalidArgument: 'Проверьте название, порядок глав и размер текста.',
     Unavailable: 'Сервер или файловое хранилище недоступны. Повторите попытку.',
 };
-
-async function localized<T>(run: () => Promise<T>): Promise<T> {
-    try {
-        return await run();
-    } catch (e) {
-        const { code } = parseWailsError(e);
-        if (Object.hasOwnProperty.call(messages, code)) throw new Error(code + ': ' + messages[code]);
-        throw e;
-    }
-}
 
 function update(v: ScenarioVersion, a: ScenarioAction): Promise<Scenario> {
     switch (a.type) {
@@ -45,12 +35,12 @@ function update(v: ScenarioVersion, a: ScenarioAction): Promise<Scenario> {
 
 export const scenarioService = {
     list: ({ skip, take, search }: { skip: number; take: number; search: string }) =>
-        localized(() => rpc.GetList(skip, take, search)),
-    get: (id: number) => localized(() => rpc.Get(id)),
-    create: (details: ScenarioDetails) => localized(() => rpc.Create(details)),
-    remove: ({ id, revision }: ScenarioVersion) => localized(() => rpc.Delete({ id, revision })),
+        localized(messages, () => rpc.GetList(skip, take, search)),
+    get: (id: number) => localized(messages, () => rpc.Get(id)),
+    create: (details: ScenarioDetails) => localized(messages, () => rpc.Create(details)),
+    remove: ({ id, revision }: ScenarioVersion) => localized(messages, () => rpc.Delete({ id, revision })),
     content: ({ id, revision }: ScenarioVersion, chapterId: number) =>
-        localized(() => rpc.GetContent({ id, revision }, chapterId)),
+        localized(messages, () => rpc.GetContent({ id, revision }, chapterId)),
     change: ({ id, revision }: ScenarioVersion, action: ScenarioAction) =>
-        localized(() => update({ id, revision }, action)),
+        localized(messages, () => update({ id, revision }, action)),
 };

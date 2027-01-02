@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { GraphCanvas, GraphIcon, GraphPanel, CardDetails, RelationPicker } from '@/component/widget';
+import { Button } from '@/component/ui';
 import { useGetRequest, useCardGraph } from '@/lib/hook';
 import { cardService } from '@/service';
 import { useUserStore } from '@/store';
@@ -26,15 +27,15 @@ function Workspace({ root }: { root: Card }) {
                     {root.name}
                 </span>
                 {signedIn ? (
-                    <button
-                        className="graph-action"
+                    <Button
+                        variant="primary"
                         type="button"
                         disabled={saving || !selected.expanded}
                         onClick={picking ? close : connect}
                     >
                         <GraphIcon name={picking ? 'close' : 'link'} size={17} />
                         {picking ? 'Отмена' : 'Связать'}
-                    </button>
+                    </Button>
                 ) : (
                     <Link className="graph-action" to="/auth">
                         Войти
@@ -99,9 +100,9 @@ function LoadGraph({ id }: { id: number }) {
                 <>
                     <p role="alert">Не удалось открыть карточку</p>
                     {valid && (
-                        <button className="graph-action" type="button" onClick={refetch}>
+                        <Button onClick={refetch}>
                             Повторить загрузку
-                        </button>
+                        </Button>
                     )}
                     <Link to="/catalog">В каталог</Link>
                 </>

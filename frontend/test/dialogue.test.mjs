@@ -1,5 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { NodeFormSchema } from '../src/model/schema/dialogue-schema.ts';
+import { DialogueSchema } from '../src/model/schema/dialogue.schema.ts';
 import {
     toGraph,
     toPoint,
@@ -68,4 +70,16 @@ test('dialogue bounds and lattice use the same world transformation', () => {
         backgroundSize: '14px 14px',
         backgroundPosition: '8px 18px',
     });
+});
+
+test('editing a point preserves zero coordinates, the start flag and outgoing choices', () => {
+    const point = { ...line(1), choices: [edge('Продолжить')], start: true, label: '' };
+    assert.deepEqual(NodeFormSchema.parse(point), point);
+    assert.equal(NodeFormSchema.safeParse({ ...point, text: '   ' }).success, false);
+});
+
+test('dialogue settings keep context when the title changes', () => {
+    const details = { title: ' Встреча ', description: 'Город', context: 'После заката' };
+    assert.deepEqual(DialogueSchema.parse(details), { ...details, title: 'Встреча' });
+    assert.equal(DialogueSchema.safeParse({ title: '   ' }).success, false);
 });

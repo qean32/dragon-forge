@@ -390,23 +390,6 @@
     width: 100%;
 }
 
-.graph-search {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    border-radius: var(--radius-control);
-    padding: 10px 12px;
-    background: var(--color-dark-primary);
-    border: var(--graph-border);
-}
-.graph-search input {
-    min-width: 0;
-    flex: 1;
-    outline: none !important;
-}
-.graph-search:focus-within {
-    border-color: var(--graph-gold);
-}
 .graph-results button {
     display: flex;
     width: 100%;
@@ -427,21 +410,6 @@
 }
 .graph-results svg {
     flex: none;
-}
-.graph-pages {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-.graph-pages button:last-child svg {
-    transform: rotate(180deg);
-}
-.graph-search:focus-within {
-    outline: var(--focus-ring);
-    outline-offset: 2px;
-}
-.graph-search input:focus-visible {
-    outline: none;
 }
 .graph-zoom output {
     font-variant-numeric: tabular-nums;

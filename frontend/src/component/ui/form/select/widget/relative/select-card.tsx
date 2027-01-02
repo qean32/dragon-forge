@@ -6,11 +6,12 @@ import type { Card as CardModel } from '@/model';
 interface Props {
     data: CardModel;
     selected?: boolean;
+    disabled?: boolean;
     onToggle?: (card: CardModel) => void;
     className?: string;
 }
 
-export const SelectCard = ({ data, selected = false, onToggle, className }: Props) => {
+export const SelectCard = ({ data, selected = false, disabled, onToggle, className }: Props) => {
     const title = data.name?.trim() || 'Без названия';
     const subtitle = data.subtitle?.trim() || data.subCategory?.name || data.category?.name || undefined;
 
@@ -19,6 +20,7 @@ export const SelectCard = ({ data, selected = false, onToggle, className }: Prop
             type="button"
             onClick={() => onToggle?.(data)}
             aria-pressed={selected}
+            disabled={disabled}
             className={cn(
                 'group relative flex w-full flex-col overflow-hidden rounded-xl border text-left transition-colors',
                 selected

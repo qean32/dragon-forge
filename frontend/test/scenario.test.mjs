@@ -1,5 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { ChapterSchema } from '../src/model/schema/chapter.schema.ts';
+import { ScenarioSchema } from '../src/model/schema/scenario.schema.ts';
 import { chapterOrder, chapterCount, formatMarkdown, reviewDraft } from '../src/lib/func/utils/scenario.ts';
 
 test('moving chapters returns a permutation and preserves the original rows', () => {
@@ -53,4 +55,11 @@ test('draft comparison keeps unsaved content, including an empty chapter', () =>
     assert.deepEqual(reviewDraft(draft, 'after'), { text: 'after', conflict: false });
     assert.deepEqual(reviewDraft(draft, 'remote edit'), { text: 'after', conflict: true });
     assert.deepEqual(reviewDraft({ base: 'old', text: '' }, 'new'), { text: '', conflict: true });
+});
+
+test('scenario and chapter forms reject whitespace before making a request', () => {
+    for (const schema of [ScenarioSchema, ChapterSchema]) {
+        assert.equal(schema.safeParse({ title: '   ' }).success, false);
+        assert.equal(schema.parse({ title: '  Пролог  ' }).title, 'Пролог');
+    }
 });

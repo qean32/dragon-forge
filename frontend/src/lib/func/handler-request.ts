@@ -15,6 +15,23 @@ export function parseWailsError(e: unknown): ParsedError {
     return { code: 'Unknown', message: raw };
 }
 
+export async function localized<T>(
+    messages: Record<string, string>,
+    run: () => Promise<T>,
+): Promise<T> {
+    try {
+        return await run();
+    } catch (error) {
+        const { code } = parseWailsError(error);
+        if (Object.hasOwnProperty.call(messages, code)) throw new Error(code + ': ' + messages[code]);
+        throw error;
+    }
+}
+
+export function isRevisionConflict({ code }: ParsedError) {
+    return code === 'Aborted' || code === 'NotFound';
+}
+
 export interface HandleRequestOptions<T, R> {
     data: T;
     isActive?: () => boolean;
@@ -69,4 +86,18 @@ export async function handleRequest<T, R>({
     };
 
     return run(false);
+}
+
+// Для команд без тела ответа успешный void и ошибка дают undefined.
+// Окно можно закрыть только после выполнения callback.
+export async function handleMutation<T, R>(options: HandleRequestOptions<T, R>): Promise<boolean> {
+    let succeeded = false;
+    await handleRequest({
+        ...options,
+        callback: (result) => {
+            options.callback?.(result);
+            succeeded = true;
+        },
+    });
+    return succeeded;
 }

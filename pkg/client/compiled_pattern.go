@@ -30,7 +30,7 @@ func (c *ComplitedClient) Get(ctx context.Context, id int32) (*complited.Complit
 	return c.cc.Get(ctx, &complited.GetRequest{Id: id})
 }
 
-func (c *ComplitedClient) GetList(ctx context.Context, token string, req *complited.GetListRequest) (*complited.GetListResponse, error) {
+func (c *ComplitedClient) GetList(ctx context.Context, req *complited.GetListRequest) (*complited.GetListResponse, error) {
 	if req == nil {
 		req = &complited.GetListRequest{}
 	}

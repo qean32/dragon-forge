@@ -1,53 +1,54 @@
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import {
-    GraphIcon,
-    DialogueIcon,
-    DialogueCanvas
-} from '@/component/widget';
+import { Icon } from '@/assets/icon';
 import { Button } from '@/component/ui';
+import { ConfirmModal, DialogueCanvas, Preview } from '@/component/widget';
+import { DialogueModal, RedactorNodeModal, RedactorEdgeModal } from '@/component/widget/page/panel/dialogues';
 import { useGetRequest, useDialogue } from '@/lib/hook';
-import { handleRequest } from '@/lib/func';
+import { toast_ } from '@/lib/func';
 import { dialogueService } from '@/service';
-import type { DialogueGraph } from '@/model';
+import { useModal } from '@/store';
+import type { DialogueGraph, DialoguePoint, DialogueEdge, DialogueDetails } from '@/model';
 
 function Workspace({ initial, refresh }: { initial: DialogueGraph; refresh: () => void }) {
-    const { graph, error, onError, busy, conflict, open, close, save, move } =
-        useDialogue(initial);
-    const [removing, setRemoving] = useState(false);
+    const { graph, busy, conflict, save, move, remove } = useDialogue(initial);
+    const { open } = useModal();
     const navigate = useNavigate();
+    const disabled = busy || conflict;
 
-    const handleRemove = useCallback(async () => {
-        setRemoving(true);
-        await handleRequest({
-            data: graph,
-            fetch: dialogueService.remove,
-            errcallback: onError,
-            callback: () => navigate('/dialogues', { replace: true }),
+    const handleRemove = () => {
+        open(ConfirmModal, {
+            title: `Удалить диалог «${graph.details.title}»?`,
+            variant: 'danger',
+            onConfirm: async () => {
+                if (!(await remove())) return false;
+                toast_('Диалог удалён');
+                navigate('/dialogues', { replace: true });
+                return true;
+            },
         });
-        setRemoving(false);
-    }, [graph, onError, navigate]);
+    };
 
-    const handleRefresh = useCallback(() => refresh(), [refresh]);
+    const handleDetails = () => {
+        open(DialogueModal, {
+            initial: graph.details,
+            submit: (details: DialogueDetails) => save({ type: 'details', details }),
+        });
+    };
 
-    const handleDetails = useCallback(() => open({ type: 'details' }), [open]);
-    const handlePreview = useCallback(() => open({ type: 'preview' }), [open]);
-    const handleCreateEdge = useCallback(() => open({ type: 'edge' }), [open]);
-    const handleCreateNode = useCallback(() => open({ type: 'node' }), [open]);
+    const handleNode = useCallback((node?: DialoguePoint, parent?: DialoguePoint) => {
+        open(RedactorNodeModal, { graph, node, parent, save });
+    }, [graph, open, save]);
 
-    const handleDetailsSubmit = useCallback(
-        (details: DialogueGraph['details']) => save({ type: 'details', details }),
-        [save],
-    );
-
-    const props = { error, busy: busy || removing, close, conflict };
-    console.log(props, handleRemove, handleDetailsSubmit)
+    const handleEdge = useCallback((edge?: DialogueEdge) => {
+        open(RedactorEdgeModal, { graph, edge, save });
+    }, [graph, open, save]);
 
     return (
         <main className="card-graph dialogue-workspace">
             <header className="graph-header">
                 <Link className="graph-square" to="/dialogues" aria-label="Все диалоги">
-                    <GraphIcon name="back" />
+                    <Icon name="back" />
                 </Link>
                 <h1 title={graph.details.title}>{graph.details.title}</h1>
                 <Button
@@ -56,13 +57,14 @@ function Workspace({ initial, refresh }: { initial: DialogueGraph; refresh: () =
                     size="sm"
                     aria-label="Настройки диалога"
                     title="Настройки диалога"
-                    icon={<DialogueIcon name="edit" />}
+                    icon={<Icon name="edit" />}
+                    disabled={disabled}
                     onClick={handleDetails}
                 />
                 <div className="dialogue-tools">
                     {conflict ? (
-                        <Button type="button" variant="primary" size="sm" onClick={handleRefresh}>
-                            <DialogueIcon name="refresh" />
+                        <Button type="button" variant="primary" size="sm" onClick={refresh}>
+                            <Icon name="refresh" />
                             Обновить граф
                         </Button>
                     ) : (
@@ -75,8 +77,8 @@ function Workspace({ initial, refresh }: { initial: DialogueGraph; refresh: () =
                         variant="secondary"
                         size="sm"
                         disabled={!graph.nodes.length}
-                        icon={<DialogueIcon name="play" />}
-                        onClick={handlePreview}
+                        icon={<Icon name="play" />}
+                        onClick={() => open(Preview, { graph })}
                     >
                         Пройти
                     </Button>
@@ -85,13 +87,12 @@ function Workspace({ initial, refresh }: { initial: DialogueGraph; refresh: () =
                         variant="secondary"
                         size="sm"
                         disabled={
-                            busy ||
-                            conflict ||
+                            disabled ||
                             graph.nodes.length < 2 ||
                             graph.nodes.every((n) => n.kind === 2)
                         }
-                        icon={<GraphIcon name="link" size={16} />}
-                        onClick={handleCreateEdge}
+                        icon={<Icon name="link" size={16} />}
+                        onClick={() => handleEdge()}
                     >
                         Связать
                     </Button>
@@ -99,31 +100,44 @@ function Workspace({ initial, refresh }: { initial: DialogueGraph; refresh: () =
                         type="button"
                         variant="primary"
                         size="sm"
-                        disabled={busy || conflict}
-                        icon={<GraphIcon name="plus" />}
-                        onClick={handleCreateNode}
+                        disabled={disabled}
+                        icon={<Icon name="plus" />}
+                        onClick={() => handleNode()}
                     >
                         Реплика
                     </Button>
+                    <Button
+                        variant="danger"
+                        size="sm"
+                        title="Удалить диалог"
+                        aria-label="Удалить диалог"
+                        disabled={disabled}
+                        icon={<Icon name="trash" />}
+                        onClick={handleRemove}
+                    />
                 </div>
             </header>
 
-            <DialogueCanvas graph={graph} open={open} onMove={move} />
+            <DialogueCanvas
+                graph={graph}
+                onNode={handleNode}
+                onEdge={handleEdge}
+                onMove={move}
+                disabled={disabled}
+            />
         </main>
     );
 }
 
 function Load({ id }: { id: number }) {
     const valid = Number.isInteger(id) && id > 0 && id <= 2147483647;
-    const { result, loading, refetch } = useGetRequest({
+    const { result, loading, refetch, requestId } = useGetRequest({
         params: id,
         enabled: valid,
         fetch: dialogueService.get,
     });
 
-    const handleRefetch = useCallback(() => refetch(), [refetch]);
-
-    if (result) return <Workspace key={result.revision} initial={result} refresh={refetch} />;
+    if (result) return <Workspace key={requestId} initial={result} refresh={refetch} />;
 
     return (
         <main className="dialogue-list">
@@ -138,7 +152,7 @@ function Load({ id }: { id: number }) {
                             type="button"
                             variant="primary"
                             size="sm"
-                            onClick={handleRefetch}
+                            onClick={refetch}
                         >
                             Повторить загрузку
                         </Button>

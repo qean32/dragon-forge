@@ -30,7 +30,7 @@ func (c *CardClient) Get(ctx context.Context, id int32) (*card.Card, error) {
 	return c.cc.Get(ctx, &card.GetRequest{Id: id})
 }
 
-func (c *CardClient) GetList(ctx context.Context, token string, req *card.GetListRequest) (*card.GetListResponse, error) {
+func (c *CardClient) GetList(ctx context.Context, req *card.GetListRequest) (*card.GetListResponse, error) {
 	if req == nil {
 		req = &card.GetListRequest{}
 	}

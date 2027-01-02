@@ -15,9 +15,4 @@ export type DialogueAction =
     | { type: 'edge'; edge: DialogueEdge }
     | { type: 'removeEdge'; id: number };
 
-export type Editor =
-    | { type: 'details' }
-    | { type: 'node'; node?: DialoguePoint; parent?: DialoguePoint }
-    | { type: 'edge'; edge?: DialogueEdge }
-    | { type: 'preview' };
-export type SaveAction = (action: DialogueAction) => Promise<void>;
+export type SaveAction = (action: DialogueAction) => Promise<boolean>;

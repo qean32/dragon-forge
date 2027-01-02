@@ -67,15 +67,10 @@ func (s *CardService) Get(id int32) (model.Card, error) {
 }
 
 func (s *CardService) GetList(skip, take int32, categoryId, subCategoryId, authorId *int32, search *string, tagIds []int32) (ListResult[model.Card], error) {
-	token, err := s.tokens.accessToken()
-	if err != nil {
-		return ListResult[model.Card]{}, err
-	}
-
 	ctx, cancel := rpcContext()
 	defer cancel()
 
-	res, err := s.client.GetList(ctx, token, &card.GetListRequest{
+	res, err := s.client.GetList(ctx, &card.GetListRequest{
 		Skip:          skip,
 		Take:          take,
 		CategoryId:    categoryId,
@@ -85,7 +80,7 @@ func (s *CardService) GetList(skip, take int32, categoryId, subCategoryId, autho
 		TagIds:        tagIds,
 	})
 	if err != nil {
-		return ListResult[model.Card]{Data: []model.Card{}, Total: res.GetTotal()}, toErrDTO(err)
+		return ListResult[model.Card]{Data: []model.Card{}}, toErrDTO(err)
 	}
 	return mapList(res.GetData(), res.GetTotal(), cardToModel), nil
 }

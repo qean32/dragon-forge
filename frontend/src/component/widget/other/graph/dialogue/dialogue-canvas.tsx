@@ -1,5 +1,5 @@
 import { memo, useMemo } from 'react';
-import type { DialogueGraph, DialoguePoint, Editor, Point } from '@/model';
+import type { DialogueGraph, DialoguePoint, DialogueEdge, Point } from '@/model';
 import { DialogueIcon } from './dialogue-icon';
 import { speakers, edgePath, dialogueSize, gridStyle } from '@/lib/func/utils';
 import { useGraphViewport } from '@/lib/hook';
@@ -7,7 +7,9 @@ import { GraphIcon, GraphZoom } from '../card';
 
 interface Props {
     graph: DialogueGraph;
-    open: (editor: Editor) => void;
+    onNode: (node?: DialoguePoint, parent?: DialoguePoint) => void;
+    onEdge: (edge: DialogueEdge) => void;
+    disabled: boolean;
     onMove: (id: number, position: Point) => void;
 }
 
@@ -15,10 +17,11 @@ interface NodeProps {
     node: DialoguePoint;
     start: boolean;
     position: Point;
-    open: Props['open'];
+    onNode: Props['onNode'];
+    disabled: boolean;
 }
 
-const PointCard = memo(function PointCard({ node, start, position, open }: NodeProps) {
+const PointCard = memo(function PointCard({ node, start, position, onNode, disabled }: NodeProps) {
     const terminal = node.kind === 2;
     return (
         <li
@@ -31,7 +34,8 @@ const PointCard = memo(function PointCard({ node, start, position, open }: NodeP
                 type="button"
                 className="dialogue-line"
                 data-node={node.id}
-                onClick={() => open({ type: 'node', node })}
+                disabled={disabled}
+                onClick={() => onNode(node)}
             >
                 <span className="dialogue-role">
                     <DialogueIcon
@@ -56,7 +60,8 @@ const PointCard = memo(function PointCard({ node, start, position, open }: NodeP
                     className="dialogue-branch"
                     title="Добавить ветку"
                     aria-label={'Добавить ветку к реплике №' + node.id}
-                    onClick={() => open({ type: 'node', parent: node })}
+                    disabled={disabled}
+                    onClick={() => onNode(undefined, node)}
                 >
                     <GraphIcon name="plus" size={15} />
                 </button>
@@ -65,9 +70,9 @@ const PointCard = memo(function PointCard({ node, start, position, open }: NodeP
     );
 });
 
-type SceneProps = Pick<Props, 'graph' | 'open'> & { drag: { id: number; position: Point } | null };
+type SceneProps = Omit<Props, 'onMove'> & { drag: { id: number; position: Point } | null };
 
-const Scene = memo(function Scene({ graph, open, drag }: SceneProps) {
+const Scene = memo(function Scene({ graph, onNode, onEdge, disabled, drag }: SceneProps) {
     const byId = useMemo(() => new Map(graph.nodes.map((n) => [n.id, n])), [graph.nodes]);
     const position = (node: DialoguePoint) => (drag?.id === node.id ? drag.position : node);
     const edges = graph.nodes.flatMap((node) =>
@@ -107,7 +112,8 @@ const Scene = memo(function Scene({ graph, open, drag }: SceneProps) {
                     <li className="dialogue-choice" key={edge.id} style={{ left: x, top: y }}>
                         <button
                             type="button"
-                            onClick={() => open({ type: 'edge', edge })}
+                            disabled={disabled}
+                            onClick={() => onEdge(edge)}
                             title={edge.label}
                             aria-label={edge.label + ', переход от ' + edge.sourceId + ' к ' + edge.targetId}
                         >
@@ -123,7 +129,8 @@ const Scene = memo(function Scene({ graph, open, drag }: SceneProps) {
                         node={node}
                         start={node.id === graph.startId}
                         position={position(node)}
-                        open={open}
+                        onNode={onNode}
+                        disabled={disabled}
                     />
                 ))}
             </ul>
@@ -131,7 +138,7 @@ const Scene = memo(function Scene({ graph, open, drag }: SceneProps) {
     );
 });
 
-export const DialogueCanvas = memo(function DialogueCanvas({ graph, open, onMove }: Props) {
+export const DialogueCanvas = memo(function DialogueCanvas({ graph, onNode, onEdge, disabled, onMove }: Props) {
     const nodes = useMemo(() => new Map(graph.nodes.map((n) => [n.id, { position: n }])), [graph.nodes]);
     const { surface, events, view, drag, panning, fit, zoom } = useGraphViewport({
         nodes,
@@ -158,14 +165,14 @@ export const DialogueCanvas = memo(function DialogueCanvas({ graph, open, onMove
                         transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})`,
                     }}
                 >
-                    <Scene graph={graph} drag={drag} open={open} />
+                    <Scene graph={graph} drag={drag} onNode={onNode} onEdge={onEdge} disabled={disabled} />
                 </div>
             </div>
             {nodes.size === 0 ? (
                 <div className="dialogue-empty">
                     <DialogueIcon name="chat" size={40} />
                     <h2>С чего начнётся разговор?</h2>
-                    <button type="button" className="graph-action" onClick={() => open({ type: 'node' })}>
+                    <button type="button" className="graph-action" disabled={disabled} onClick={() => onNode()}>
                         <GraphIcon name="plus" />
                         Первая реплика
                     </button>

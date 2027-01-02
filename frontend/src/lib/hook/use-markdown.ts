@@ -7,10 +7,10 @@ export interface MarkdownProps {
     initial: string;
     apply: ApplyScenario;
     disabled: boolean;
-    setCardsVisible: (visible: boolean) => void;
+    hideCards: () => void;
 }
 
-export function useMarkdown({ id, initial, apply, disabled, setCardsVisible }: MarkdownProps) {
+export function useMarkdown({ id, initial, apply, disabled, hideCards }: MarkdownProps) {
     const area = useRef<HTMLTextAreaElement>(null);
     const [base, setBase] = useState(initial);
     const [draft] = useState(() => reviewDraft(getDraft(id), initial));
@@ -28,12 +28,12 @@ export function useMarkdown({ id, initial, apply, disabled, setCardsVisible }: M
         if (mode !== 'split') return;
         const narrow = window.matchMedia('(max-width:1120px)');
         function checkWidth() {
-            if (narrow.matches) setCardsVisible(false);
+            if (narrow.matches) hideCards();
         }
         checkWidth();
         narrow.addEventListener('change', checkWidth);
         return () => narrow.removeEventListener('change', checkWidth);
-    }, [mode, setCardsVisible]);
+    }, [mode, hideCards]);
 
     function change(value: string) {
         setText(value);

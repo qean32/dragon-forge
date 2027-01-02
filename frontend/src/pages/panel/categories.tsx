@@ -12,12 +12,12 @@ import {
     RedactorCategoryModal,
     RedactorSubCategoryModal,
 } from '@/component/widget/page/panel/categories';
-import { handleRequest, toast_ } from '@/lib/func';
+import { handleMutation, toast_ } from '@/lib/func';
 import { modeEnum } from '@/config';
 import { useCategoriesStore, useModal } from '@/store';
 
 export const Categories = () => {
-    const { open, close } = useModal();
+    const { open } = useModal();
     const refetch = useCategoriesStore((state) => state.refetch);
 
     const {
@@ -93,21 +93,18 @@ export const Categories = () => {
             open(ConfirmModal, {
                 title: `Удалить категорию "${category.name}"?`,
                 variant: 'danger',
-                onConfirm: async () => {
-                    await handleRequest({
-                        data: { id: category.id },
-                        fetch: (d) => categoryService.delete(d.id),
-                        callback: () => {
-                            deleteItem(category);
-                            toast_('Категория удалена');
-                        },
-                    });
-                    close();
-                    refetch();
-                },
+                onConfirm: () => handleMutation({
+                    data: { id: category.id },
+                    fetch: (d) => categoryService.delete(d.id),
+                    callback: () => {
+                        deleteItem(category);
+                        toast_('Категория удалена');
+                        refetch();
+                    },
+                }),
             });
         },
-        [open, close, deleteItem, refetch],
+        [open, deleteItem, refetch],
     );
 
     const handleDeleteSubCategory = useCallback(
@@ -115,24 +112,21 @@ export const Categories = () => {
             open(ConfirmModal, {
                 title: `Удалить подкатегорию "${sub.name}"?`,
                 variant: 'danger',
-                onConfirm: async () => {
-                    await handleRequest({
-                        data: { id: sub.id },
-                        fetch: (d) => categoryService.deleteSub(d.id),
-                        callback: () => {
-                            updateItem({
-                                ...category,
-                                subCategories: category.subCategories?.filter((sc) => sc.id !== sub.id) ?? [],
-                            });
-                            toast_('Подкатегория удалена');
-                        },
-                    });
-                    close();
-                    refetch();
-                },
+                onConfirm: () => handleMutation({
+                    data: { id: sub.id },
+                    fetch: (d) => categoryService.deleteSub(d.id),
+                    callback: () => {
+                        updateItem({
+                            ...category,
+                            subCategories: category.subCategories?.filter((sc) => sc.id !== sub.id) ?? [],
+                        });
+                        toast_('Подкатегория удалена');
+                        refetch();
+                    },
+                }),
             });
         },
-        [open, close, updateItem, refetch],
+        [open, updateItem, refetch],
     );
 
     return (

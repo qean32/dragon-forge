@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import type { DialogueGraph, DialoguePoint } from '@/model';
+import type { SaveAction, DialogueGraph, DialoguePoint } from '@/model';
 import { DialogShell } from '@/component/main';
 import { NodeForm } from './node-form';
 
@@ -8,11 +8,10 @@ interface Props {
     node?: DialoguePoint;
     parent?: DialoguePoint;
     onClose: () => void;
-    onSuccess?: () => void;
-    save: Parameters<typeof NodeForm>[0]['save'];
+    save: SaveAction;
 }
 
-export const RedactorNodeModal = ({ graph, node, parent, onClose, onSuccess, save }: Props) => {
+export const RedactorNodeModal = ({ graph, node, parent, onClose, save }: Props) => {
     const titleId = useId();
     return (
         <DialogShell
@@ -27,7 +26,6 @@ export const RedactorNodeModal = ({ graph, node, parent, onClose, onSuccess, sav
                 parent={parent}
                 save={save}
                 onClose={onClose}
-                onSuccess={onSuccess}
             />
         </DialogShell>
     );

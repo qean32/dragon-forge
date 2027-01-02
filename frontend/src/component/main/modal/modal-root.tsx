@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { Portal } from '../portal';
 import { cn } from '@/lib/func';
 import type { ModalEntry } from '@/store';
 
@@ -30,14 +30,6 @@ export const MRoot = ({ entry, isTop, onClose }: Props) => {
             id = requestAnimationFrame(() => setState(stateModal.open));
         });
         return () => cancelAnimationFrame(id);
-    }, []);
-
-    useEffect(() => {
-        const prev = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        return () => {
-            document.body.style.overflow = prev;
-        };
     }, []);
 
     const closing = useRef(false);
@@ -95,40 +87,41 @@ export const MRoot = ({ entry, isTop, onClose }: Props) => {
         return () => document.removeEventListener('keydown', onTab);
     }, [isTop]);
 
-    return createPortal(
-        <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4"
-            data-state={state}
-            role="presentation"
-        >
+    return (
+        <Portal>
             <div
-                className={cn(
-                    'absolute inset-0 bg-black/80 backdrop-blur-[2px] transition-opacity duration-300 ease-out',
-                    state === stateModal.open ? 'opacity-100' : 'opacity-0',
-                    !isTop && 'pointer-events-none',
-                )}
-                onClick={() => isTop && closeWithAnimation()}
-                aria-hidden="true"
-            />
-
-            <div
-                ref={contentRef}
-                tabIndex={-1}
-                className={cn(
-                    'relative z-10 flex w-full flex-col rounded-panel border border-edge bg-darkness p-4 shadow-panel sm:p-6',
-                    'max-h-[calc(100dvh-2rem)] overflow-y-auto',
-                    'transition-all duration-300 max-w-[90vh] min-h-110',
-                    state === stateModal.open
-                        ? 'opacity-100 translate-y-0 scale-100'
-                        : 'opacity-0 translate-y-3 scale-95',
-                    !isTop && 'pointer-events-none opacity-50',
-                )}
-                style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
-                onClick={(e) => e.stopPropagation()}
+                className="fixed inset-0 z-50 flex items-center justify-center p-4"
+                data-state={state}
+                role="presentation"
             >
-                {entry.render(closeWithAnimation)}
+                <div
+                    className={cn(
+                        'absolute inset-0 bg-black/80 backdrop-blur-[2px] transition-opacity duration-300 ease-out',
+                        state === stateModal.open ? 'opacity-100' : 'opacity-0',
+                        !isTop && 'pointer-events-none',
+                    )}
+                    onClick={() => isTop && closeWithAnimation()}
+                    aria-hidden="true"
+                />
+
+                <div
+                    ref={contentRef}
+                    tabIndex={-1}
+                    className={cn(
+                        'relative z-10 flex w-full flex-col rounded-panel border border-edge bg-darkness p-4 shadow-panel sm:p-6',
+                        'max-h-[calc(100dvh-2rem)] overflow-y-auto',
+                        'transition-all duration-300 max-w-[90vh] min-h-110',
+                        state === stateModal.open
+                            ? 'opacity-100 translate-y-0 scale-100'
+                            : 'opacity-0 translate-y-3 scale-95',
+                        !isTop && 'pointer-events-none opacity-50',
+                    )}
+                    style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
+                    onClick={(e) => e.stopPropagation()}
+                >
+                    {entry.render(closeWithAnimation)}
+                </div>
             </div>
-        </div>,
-        document.body,
+        </Portal>
     );
 };

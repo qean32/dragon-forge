@@ -5,6 +5,7 @@ export const DialogueTitle = z
         error: (issue) =>
             issue.input === undefined ? 'Название диалога обязательно' : undefined,
     })
+    .trim()
     .min(2, { message: 'Минимальная длина - 2' })
     .max(100, { message: 'Максимальная длина - 100' });
 

@@ -6,7 +6,17 @@ export const ModalHost: React.FC = () => {
     const stack = useModalStore((s) => s.stack);
     const close = useModalStore((s) => s.close);
 
-    if (stack.length === 0) return null;
+    const visible = stack.length > 0;
+    React.useEffect(() => {
+        if (!visible) return;
+        const previous = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        return () => {
+            document.body.style.overflow = previous;
+        };
+    }, [visible]);
+
+    if (!visible) return null;
 
     return (
         <>

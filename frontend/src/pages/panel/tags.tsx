@@ -3,7 +3,7 @@ import { ManagementList } from './management-list';
 import * as React from 'react';
 import { useMutationRequest, useDebounce, useLocalFilter } from '@/lib/hook';
 import { tagService } from '@/service';
-import { handleRequest, toast_ } from '@/lib/func';
+import { handleMutation, toast_ } from '@/lib/func';
 import type { Tag } from '@/model';
 import { useModal, useTagsStore } from '@/store';
 import { Layout } from '@/component/main';
@@ -18,7 +18,7 @@ interface TagOption {
 }
 
 export const Tags = () => {
-    const { open, close } = useModal();
+    const { open } = useModal();
     const refetch = useTagsStore((state) => state.refetch);
 
     const {
@@ -56,21 +56,18 @@ export const Tags = () => {
             open(ConfirmModal, {
                 title: `Удалить тег "${tag.name}"?`,
                 variant: 'danger',
-                onConfirm: async () => {
-                    await handleRequest({
-                        data: { id: tag.id },
-                        fetch: (d) => tagService.delete(d.id),
-                        callback: () => {
-                            deleteItem(tag);
-                            toast_('Тег удалён');
-                        },
-                    });
-                    close();
-                    refetch();
-                },
+                onConfirm: () => handleMutation({
+                    data: { id: tag.id },
+                    fetch: (d) => tagService.delete(d.id),
+                    callback: () => {
+                        deleteItem(tag);
+                        toast_('Тег удалён');
+                        refetch();
+                    },
+                }),
             });
         },
-        [open, close, deleteItem, refetch],
+        [open, deleteItem, refetch],
     );
 
     return (

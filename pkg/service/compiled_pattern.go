@@ -48,22 +48,17 @@ func (s *ComplitedService) Get(id int32) (model.ComplitedAttributePattern, error
 }
 
 func (s *ComplitedService) GetList(skip, take int32, AttributePatternId *int32, search *string) (ListResult[model.ComplitedAttributePattern], error) {
-	token, err := s.tokens.accessToken()
-	if err != nil {
-		return ListResult[model.ComplitedAttributePattern]{}, err
-	}
-
 	ctx, cancel := rpcContext()
 	defer cancel()
 
-	res, err := s.client.GetList(ctx, token, &complited.GetListRequest{
+	res, err := s.client.GetList(ctx, &complited.GetListRequest{
 		Skip:               skip,
 		Take:               take,
 		AttributePatternId: AttributePatternId,
 		Search:             search,
 	})
 	if err != nil {
-		return ListResult[model.ComplitedAttributePattern]{Data: []model.ComplitedAttributePattern{}, Total: res.GetTotal()}, toErrDTO(err)
+		return ListResult[model.ComplitedAttributePattern]{Data: []model.ComplitedAttributePattern{}}, toErrDTO(err)
 	}
 	return mapList(res.GetData(), res.GetTotal(), complitedToModel), nil
 }

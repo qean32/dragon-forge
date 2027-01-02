@@ -1,10 +1,12 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import { FormActions } from '@/component/ui';
+import { handleMutation, isRevisionConflict, type HandleRequestOptions } from '@/lib/func';
 import { AlertIcon } from '@/assets/icon';
 
 interface Props {
     title: string;
-    onConfirm: () => void;
+    description?: string;
+    onConfirm: () => Promise<boolean>;
     onClose: () => void;
     confirmLabel?: string;
     cancelLabel?: string;
@@ -13,6 +15,7 @@ interface Props {
 
 export const ConfirmModal = ({
     title,
+    description = 'Это действие нельзя отменить.',
     onConfirm,
     onClose,
     confirmLabel = 'Подтвердить',
@@ -20,6 +23,15 @@ export const ConfirmModal = ({
     variant = 'default',
 }: Props) => {
     const titleId = useId();
+    const [submitting, setSubmitting] = useState(false);
+
+    const handleConfirm = async () => {
+        if (submitting) return;
+        setSubmitting(true);
+        if (await onConfirm()) onClose();
+        else setSubmitting(false);
+    };
+
     const isDanger = variant === 'danger';
 
     return (
@@ -37,11 +49,12 @@ export const ConfirmModal = ({
                     <h2 id={titleId} className="font-semibold text-lg sm:text-xl text-platinum leading-snug">
                         {title}
                     </h2>
-                    <p className="mt-1 text-sm text-text-secondary">Это действие нельзя отменить.</p>
+                    <p className="mt-1 text-sm text-text-secondary">{description}</p>
                 </div>
             </div>
             <FormActions
-                onConfirm={onConfirm}
+                onConfirm={handleConfirm}
+                isSubmitting={submitting}
                 onCancel={onClose}
                 submitLabel={confirmLabel}
                 cancelLabel={cancelLabel}
@@ -50,3 +63,20 @@ export const ConfirmModal = ({
         </div>
     );
 };
+
+// После конфликта подтверждение относится к старой версии. Для новой нужно открыть окно заново.
+export async function confirmVersionedDelete<T>(
+    options: Pick<HandleRequestOptions<T, void>, 'data' | 'fetch' | 'callback'>,
+    refresh: () => void,
+) {
+    let stale = false;
+    const deleted = await handleMutation({
+        ...options,
+        errcallback: (error) => {
+            if (!isRevisionConflict(error)) return;
+            stale = true;
+            refresh();
+        },
+    });
+    return deleted || stale;
+}

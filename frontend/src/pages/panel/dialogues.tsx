@@ -4,24 +4,19 @@ import { ManagementList } from './management-list';
 import { useCallback, useState } from 'react';
 import { Layout } from '@/component/main';
 import { Button, StatBadge, PageHeader, ControlledSearch } from '@/component/ui';
-import { useMutationRequest, useDebounce } from '@/lib/hook';
-import { CardSkeleton, ConfirmModal } from '@/component/widget';
-import { handleRequest, toast_ } from '@/lib/func';
+import { useMutationRequest } from '@/lib/hook';
+import { CardSkeleton, ConfirmModal, confirmVersionedDelete } from '@/component/widget';
+import { toast_ } from '@/lib/func';
 import type { Dialogue } from '@/model';
 import { modeEnum } from '@/config';
 import { useModal } from '@/store';
-import { RedactorDialogueModal } from '@/component/widget/page/panel/dialogues/modal';
-import { DialogueItem } from '@/component/widget/page/panel/dialogues/dialogue-item';
-// В проекте нет отдельного индикатора загрузки диалогов.
-// import { DialogueLoading } from '@/component/widget/skeleton/loading/dialogue-loading';
+import { DialogueItem, RedactorDialogueModal } from '@/component/widget/page/panel/dialogues';
 
 export default function Dialogues() {
-    const { open, close } = useModal();
-    // useDialogueStore отсутствует. Список обновляет useMutationRequest.
-    // const refetch = useDialogueStore((state) => state.refetch);
+    const { open } = useModal();
 
     const [rawSearch, setRawSearch] = useState('');
-    const search = useDebounce(rawSearch.trim(), 250);
+    const search = rawSearch.trim();
 
     const {
         items: dialogues,
@@ -46,6 +41,7 @@ export default function Dialogues() {
                 dialogueId: dialogue.id,
                 mode: modeEnum.update,
                 onSuccess: search ? refetch : updateItem,
+                onConflict: refetch,
             });
         },
         [open, updateItem, refetch, search],
@@ -56,20 +52,17 @@ export default function Dialogues() {
             open(ConfirmModal, {
                 title: `Удалить диалог "${dialogue.details.title}"?`,
                 variant: 'danger',
-                onConfirm: async () => {
-                    await handleRequest({
-                        data: { id: dialogue.id, revision: dialogue.revision },
-                        fetch: (d) => dialogueService.remove(d),
-                        callback: () => {
-                            deleteItem(dialogue);
-                            toast_('Диалог удалён');
-                        },
-                    });
-                    close();
-                },
+                onConfirm: () => confirmVersionedDelete({
+                    data: { id: dialogue.id, revision: dialogue.revision },
+                    fetch: dialogueService.remove,
+                    callback: () => {
+                        deleteItem(dialogue);
+                        toast_('Диалог удалён');
+                    },
+                }, refetch),
             });
         },
-        [open, close, deleteItem],
+        [open, deleteItem, refetch],
     );
 
     return (
@@ -96,6 +89,7 @@ export default function Dialogues() {
                 <ControlledSearch
                     value={rawSearch}
                     setValue={setRawSearch}
+                    debounceMs={250}
                     placeholder="Поиск по названию"
                 />
             </div>
@@ -106,7 +100,6 @@ export default function Dialogues() {
                 loading={loading}
                 error={error}
                 retry={refetch}
-                // Loading={DialogueLoading} — компонент отсутствует, используем общий скелетон.
                 Loading={CardSkeleton}
                 emptyMessage={
                     search ? 'По запросу «' + search + '» ничего не найдено' : undefined

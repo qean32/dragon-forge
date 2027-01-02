@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { EditIcon, TrashIcon } from '@/assets/icon';
 import { chapterCount } from '@/lib/func';
 import type { Scenario } from '@/model';
-import { CardAvatar, Initial, CardActionButton } from '../ui';
+import { CardAvatar, CardMeta, Initial, CardActionButton } from '../ui';
 
 interface Props {
     scenario: Scenario;
@@ -26,9 +26,7 @@ export const ScenarioItem = ({ scenario, onUpdate, onDelete, busy = false }: Pro
                             {details.title}
                         </h3>
                     </Link>
-                    <p className="mt-0.5 text-xs text-text-secondary">
-                        #{id} · {chapterCount(chapters)}
-                    </p>
+                    <CardMeta id={id}>{chapterCount(chapters)}</CardMeta>
                 </div>
                 {onUpdate && (
                     <CardActionButton

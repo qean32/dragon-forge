@@ -1,8 +1,10 @@
 import { FormProvider, useFieldArray } from 'react-hook-form';
-import { FormActions, TextInput } from '@/component/ui';
-import { type DialoguePoint, type DialogueGraph, NodeFormSchema, NodeFormSchemaType } from '@/model';
+import { Button, Checkbox, FormActions, Select, TextArea, TextInput } from '@/component/ui';
+import { ConfirmModal } from '@/component/widget/modal';
+import { type DialoguePoint, type DialogueGraph, NodeFormSchema, type SaveAction } from '@/model';
+import { useModal } from '@/store';
 import { useMyForm } from '@/lib/hook';
-import { choiceIssue, nextPosition, speakers } from '@/lib/func/utils';
+import { choiceIssue, nextPosition, speakers } from '@/lib/func';
 import { Icon } from '@/assets/icon';
 import { PointSelectField } from '../point-select-field';
 
@@ -11,17 +13,13 @@ interface Props {
     node?: DialoguePoint;
     parent?: DialoguePoint;
     onClose: () => void;
-    onSuccess?: () => void;
-    save: (action:
-        | { type: 'edit'; node: DialoguePoint; start: boolean }
-        | { type: 'create'; node: DialoguePoint; parentId: number; label: string; start: boolean }
-        | { type: 'removeNode'; id: number }
-    ) => Promise<void> | void;
+    save: SaveAction;
 }
 
-export const NodeForm = ({ graph, node, parent, onClose, onSuccess, save }: Props) => {
+export const NodeForm = ({ graph, node, parent, onClose, save }: Props) => {
+    const { open } = useModal();
     const id = node?.id ?? 0;
-    const isStart = !graph.nodes.length || graph.startId === id;
+    const isStart = !graph.nodes.length || graph.startId === node?.id;
     const targets = graph.nodes.filter((n) => n.id !== id);
 
     const { form, submitHandler } = useMyForm({
@@ -38,13 +36,9 @@ export const NodeForm = ({ graph, node, parent, onClose, onSuccess, save }: Prop
             label: '',
             start: isStart,
         },
-        submitCallBack: async (data: NodeFormSchemaType) => {
+        submitCallBack: async (data) => {
             const terminal = data.kind === 2;
 
-            if (!data.text.trim()) {
-                form.setError('text', { message: 'Введите текст реплики' });
-                return;
-            }
             if (parent && !data.label.trim()) {
                 form.setError('label', { message: 'Введите вариант ответа' });
                 return;
@@ -52,7 +46,7 @@ export const NodeForm = ({ graph, node, parent, onClose, onSuccess, save }: Prop
             if (
                 parent &&
                 parent.choices.some(
-                    (c) => c.label.toLowerCase() === data.label.trim().toLowerCase(),
+                    (c) => c.label.trim().toLowerCase() === data.label.trim().toLowerCase(),
                 )
             ) {
                 form.setError('label', { message: 'Введите уникальный вариант для исходной реплики' });
@@ -70,28 +64,17 @@ export const NodeForm = ({ graph, node, parent, onClose, onSuccess, save }: Prop
                 }
             }
 
-            const position =
-                node && data.x !== 0 && data.y !== 0
-                    ? { x: data.x, y: data.y }
-                    : nextPosition(graph.nodes, parent);
-            const base = { ...position, id: data.id, text: data.text, speaker: data.speaker };
-
+            const position = node ? { x: node.x, y: node.y } : nextPosition(graph.nodes, parent);
+            const base = { ...position, id, text: data.text, speaker: data.speaker };
             const point: DialoguePoint = terminal
                 ? { ...base, kind: 2, outcome: data.outcome, choices: [] }
                 : { ...base, kind: 1, outcome: '', choices: data.choices };
 
-            if (node) {
-                await save({ type: 'edit', node: point, start: data.start ?? false });
-            } else {
-                await save({
-                    type: 'create',
-                    node: point,
-                    parentId: parent?.id ?? 0,
-                    label: data.label.trim(),
-                    start: data.start ?? false,
-                });
-            }
-            onSuccess?.();
+            const start = isStart || data.start;
+            const saved = await save(node
+                ? { type: 'edit', node: point, start }
+                : { type: 'create', node: point, parentId: parent?.id ?? 0, label: data.label.trim(), start });
+            if (saved) onClose();
         },
     });
 
@@ -102,10 +85,17 @@ export const NodeForm = ({ graph, node, parent, onClose, onSuccess, save }: Prop
 
     const kind = form.watch('kind');
 
-    const handleRemove = async () => {
+    const handleRemove = () => {
         if (!node) return;
-        await save({ type: 'removeNode', id });
-        onSuccess?.();
+        open(ConfirmModal, {
+            title: 'Удалить реплику №' + id + ' и её переходы?',
+            variant: 'danger',
+            onConfirm: async () => {
+                if (!(await save({ type: 'removeNode', id }))) return false;
+                onClose();
+                return true;
+            },
+        });
     };
 
     return (
@@ -120,56 +110,26 @@ export const NodeForm = ({ graph, node, parent, onClose, onSuccess, save }: Prop
                     />
                 )}
 
-                <div className="dialogue-pair">
-                    <label>
-                        Говорящий
-                        <select
-                            value={form.watch('speaker')}
-                            onChange={(e) =>
-                                form.setValue(
-                                    'speaker',
-                                    e.target.value === '1' ? 1 : e.target.value === '2' ? 2 : 0,
-                                )
-                            }
-                        >
-                            {speakers.map((name, i) => (
-                                <option key={i} value={i}>
-                                    {name}
-                                </option>
-                            ))}
-                        </select>
-                    </label>
-                    <label>
-                        Тип точки
-                        <select
-                            value={kind === 2 ? 'end' : 'line'}
-                            onChange={(e) => {
-                                form.setValue('kind', e.target.value === 'end' ? 2 : 1);
-                                form.clearErrors('root');
-                            }}
-                        >
-                            <option value="line">Обычная</option>
-                            <option value="end">Финальная</option>
-                        </select>
-                    </label>
+                <div className="grid gap-4 sm:grid-cols-2">
+                    <Select
+                        name="speaker"
+                        title="Говорящий"
+                        icon={<Icon name="person" />}
+                        options={speakers.map((label, value) => ({ label, value }))}
+                        allowClear={false}
+                    />
+                    <Select
+                        name="kind"
+                        title="Тип точки"
+                        icon={<Icon name="chat" />}
+                        options={[{ value: 1, label: 'Обычная' }, { value: 2, label: 'Финальная' }]}
+                        allowClear={false}
+                        onChange={() => form.clearErrors('root')}
+                    />
                 </div>
 
-                <TextInput
-                    name="text"
-                    label="Текст реплики"
-                    placeholder="Что говорит персонаж?"
-                    required
-                />
-
-                <label className="dialogue-tick">
-                    <input
-                        type="checkbox"
-                        checked={form.watch('start') ?? false}
-                        disabled={isStart}
-                        onChange={(e) => form.setValue('start', e.target.checked)}
-                    />
-                    Начало диалога
-                </label>
+                <TextArea name="text" label="Текст реплики" rows={3} placeholder="Что говорит персонаж?" />
+                <Checkbox title="Начало диалога" disabled={isStart} {...form.register('start')} />
 
                 {kind === 2 ? (
                     <TextInput
@@ -194,27 +154,27 @@ export const NodeForm = ({ graph, node, parent, onClose, onSuccess, save }: Prop
                                     label={`Переход ${i + 1}`}
                                     nodes={targets}
                                 />
-                                <button
-                                    type="button"
-                                    className="graph-square"
+                                <Button
+                                    variant="ghost"
+                                    size="sm"
                                     aria-label={`Убрать вариант ${i + 1}`}
                                     onClick={() => remove(i)}
                                 >
                                     <Icon name="close" size={16} />
-                                </button>
+                                </Button>
                             </div>
                         ))}
                         {targets.length ? (
-                            <button
-                                type="button"
-                                className="graph-square"
+                            <Button
+                                variant="ghost"
+                                size="sm"
                                 onClick={() =>
                                     append({ id: 0, sourceId: id, targetId: 0, label: '' })
                                 }
                             >
                                 <Icon name="plus" size={16} />
                                 Добавить вариант
-                            </button>
+                            </Button>
                         ) : (
                             <p>Сохраните реплику и нажмите «+» рядом с ней, чтобы продолжить ветку.</p>
                         )}
@@ -227,11 +187,15 @@ export const NodeForm = ({ graph, node, parent, onClose, onSuccess, save }: Prop
                     </p>
                 )}
 
+                {node && (
+                    <Button variant="danger" disabled={form.formState.isSubmitting} onClick={handleRemove}>
+                        Удалить реплику
+                    </Button>
+                )}
                 <FormActions
                     submitLabel={node ? 'Сохранить' : parent ? 'Создать ветку' : 'Создать реплику'}
                     isSubmitting={form.formState.isSubmitting}
                     onCancel={onClose}
-                    onConfirm={node ? handleRemove : undefined}
                 />
             </form>
         </FormProvider>

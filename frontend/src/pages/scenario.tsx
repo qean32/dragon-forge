@@ -1,148 +1,100 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useCallback } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Icon } from '@/assets/icon';
 import { Layout } from '@/component/main';
-import { DownloadJsonButton, Button } from '@/component/ui';
-import { NoFoundNotification, ConfirmModal } from '@/component/widget';
+import { Button, DownloadJsonButton } from '@/component/ui';
+import { ConfirmModal, ErrorNotification, NoFoundNotification } from '@/component/widget';
 import {
-    ChapterNav,
-    ChapterEditor,
+    CardPickerModal,
     ChapterCards,
+    ChapterEditor,
+    ChapterNav,
+    RedactorChapterModal,
+    ScenarioModal,
 } from '@/component/widget/page/scenario';
-import { handleRequest, toast_, toSafeFilename } from '@/lib/func';
-import { useGetRequest, useScenario } from '@/lib/hook';
-import type { Chapter, Scenario as ScenarioModel } from '@/model';
+import { toast_, toSafeFilename } from '@/lib/func';
+import { useBoolean, useGetRequest, useScenario } from '@/lib/hook';
+import type { CardLink, Scenario as ScenarioModel } from '@/model';
 import { scenarioService } from '@/service';
 import { useModal } from '@/store';
-import {
-    ScenarioModal,
-    RedactorChapterModal,
-    CardPickerModal,
-} from '@/component/widget/page/scenario';
-import { Icon } from '@/assets/icon';
 
 export const Scenario = () => {
     const { id } = useParams();
     const scenarioId = Number(id);
-    const navigate = useNavigate();
-    const { open, close } = useModal();
-    const [params, setParams] = useSearchParams();
-    const [showCards, setShowCards] = useState(true);
-
-    const {
-        result: scenario,
-        loading,
-        refetch,
-    } = useGetRequest<{ id: number }, ScenarioModel>({
-        fetch: (d) => scenarioService.get(d.id),
-        params: { id: scenarioId },
+    const valid = Number.isInteger(scenarioId) && scenarioId > 0 && scenarioId <= 2147483647;
+    const { result, loading, error, refetch, requestId } = useGetRequest({
+        fetch: scenarioService.get,
+        params: scenarioId,
+        enabled: valid,
     });
 
-    const {
-        chapter,
-        select,
-        apply,
-        busy,
-        conflict,
-        fail,
-    } = useScenario(scenario ?? ({} as ScenarioModel), Number(params.get('chapter')));
+    if (valid && result?.id === scenarioId) {
+        return <Workspace key={result.id + ':' + requestId} initial={result} refresh={refetch} />;
+    }
 
-    const activeId = chapter?.id;
+    return (
+        <Layout maxWidth="max-w-[1400px]">
+            {!valid ? (
+                <NoFoundNotification message="Сценарий не найден" />
+            ) : error && !loading ? (
+                <ErrorNotification message="Не удалось загрузить сценарий" onRetry={refetch} />
+            ) : (
+                <p role="status">Загружаем сценарий…</p>
+            )}
+        </Layout>
+    );
+};
 
-    useEffect(() => {
-        if (activeId && String(activeId) !== params.get('chapter'))
-            setParams({ chapter: String(activeId) }, { replace: true });
-        if (!activeId && params.has('chapter')) setParams({}, { replace: true });
-    }, [activeId, params, setParams]);
+function Workspace({ initial, refresh }: { initial: ScenarioModel; refresh: () => void }) {
+    const navigate = useNavigate();
+    const { open } = useModal();
+    const { boolean: showCards, swap: toggleCards, off: hideCards } = useBoolean(true);
+    const { scenario, chapters, chapter, select, apply, busy, conflict, fail, remove } = useScenario(initial);
 
-    const handleDelete = useCallback(() => {
-        if (!scenario) return;
+    const handleDelete = () => {
         open(ConfirmModal, {
-            title: `Удалить сценарий "${scenario.details.title}"?`,
+            title: `Удалить сценарий «${scenario.details.title}»?`,
             variant: 'danger',
             onConfirm: async () => {
-                await handleRequest({
-                    data: { id: scenario.id, revision: scenario.revision },
-                    fetch: (d) => scenarioService.remove(d),
-                    callback: () => {
-                        toast_('Сценарий удалён');
-                        close();
-                        navigate('/scenarios');
-                    },
-                });
+                if (!(await remove())) return false;
+                toast_('Сценарий удалён');
+                navigate('/scenarios', { replace: true });
+                return true;
             },
         });
-    }, [open, close, navigate, scenario]);
+    };
 
-    const handleEditScenario = useCallback(() => {
-        if (!scenario) return;
+    const handleEditScenario = () => {
         open(ScenarioModal, {
-            scenarioId: scenario.id,
-            onClose: close,
-            onSuccess: () => {
-                close();
-                refetch();
-            },
+            initial: scenario.details,
+            submit: (details: ScenarioModel['details']) => apply({ type: 'details', details }),
         });
-    }, [open, close, refetch, scenario]);
+    };
 
-    const handleCreateChapter = useCallback(() => {
-        if (!scenario) return;
-        open(RedactorChapterModal, {
-            version: { id: scenario.id, revision: scenario.revision },
-            onClose: close,
-            onSuccess: () => {
-                close();
-                refetch();
-            },
+    const handleCreateChapter = () => open(RedactorChapterModal, { apply });
+
+    const handleRemoveChapter = () => {
+        if (!chapter) return;
+        open(ConfirmModal, {
+            title: `Удалить главу «${chapter.title}» вместе с её текстом?`,
+            variant: 'danger',
+            onConfirm: () => apply({ type: 'remove', id: chapter.id }),
         });
-    }, [open, close, refetch, scenario]);
-
-    const handleUpdateChapter = useCallback(
-        (target: Chapter) => {
-            if (!scenario) return;
-            open(RedactorChapterModal, {
-                chapter: target,
-                version: { id: scenario.id, revision: scenario.revision },
-                onClose: close,
-                onSuccess: () => {
-                    close();
-                    refetch();
-                },
-            });
-        },
-        [open, close, refetch, scenario],
-    );
+    };
 
     const handleAttach = useCallback(() => {
-        if (!scenario || !chapter) return;
-        open(CardPickerModal, {
-            chapter,
-            apply,
-            onClose: close,
-            onConfirm: () => {
-                close();
-                refetch();
-            },
+        if (chapter) open(CardPickerModal, { chapter, apply });
+    }, [open, chapter, apply]);
+
+    const handleDetach = useCallback((card: CardLink) => {
+        if (!chapter) return;
+        open(ConfirmModal, {
+            title: `Открепить «${card.name}» от главы «${chapter.title}»?`,
+            confirmLabel: 'Открепить',
+            description: 'Карточка останется в каталоге.',
+            onConfirm: () => apply({ type: 'detach', id: chapter.id, cardId: card.id }),
         });
-    }, [open, close, refetch, scenario, chapter, apply]);
-
-    const handleDetach = useCallback(() => { }, []);
-
-    const handleRefetch = useCallback(() => refetch(), [refetch]);
-
-    const handleToggleCards = useCallback(() => setShowCards((v) => !v), []);
-
-    if (loading) {
-        return (
-            <Layout maxWidth="max-w-[1400px]">
-                <div className="h-96 animate-pulse rounded-xl bg-dark-card" />
-            </Layout>
-        );
-    }
-
-    if (!scenario) {
-        return <NoFoundNotification message="Сценарий не найден" />;
-    }
+    }, [open, chapter, apply]);
 
     const details = scenario.details;
     const disabled = busy || conflict;
@@ -166,7 +118,7 @@ export const Scenario = () => {
                 />
                 <div className="scenario-actions">
                     {conflict ? (
-                        <Button type="button" variant="primary" size="sm" onClick={handleRefetch}>
+                        <Button type="button" variant="primary" size="sm" onClick={refresh}>
                             Обновить сценарий
                         </Button>
                     ) : busy ? (
@@ -180,7 +132,7 @@ export const Scenario = () => {
                             aria-expanded={showCards}
                             aria-controls={showCards ? 'chapter-cards' : undefined}
                             icon={<Icon name="cards" />}
-                            onClick={handleToggleCards}
+                            onClick={toggleCards}
                         >
                             Карточки <span>{chapter.cards?.length ?? 0}</span>
                         </Button>
@@ -211,8 +163,8 @@ export const Scenario = () => {
 
             <div className="scenario-layout">
                 <ChapterNav
-                    chapters={scenario.chapters ?? []}
-                    active={activeId}
+                    chapters={chapters}
+                    active={chapter?.id}
                     select={select}
                     apply={apply}
                     disabled={disabled}
@@ -232,13 +184,22 @@ export const Scenario = () => {
                                 aria-label="Изменить главу"
                                 title="Изменить главу"
                                 icon={<Icon name="edit" size={16} />}
-                                onClick={() => handleUpdateChapter(chapter)}
+                                onClick={() => open(RedactorChapterModal, { chapter, apply })}
+                            />
+                            <Button
+                                variant="ghost"
+                                size="sm"
+                                disabled={disabled}
+                                aria-label="Удалить главу"
+                                title="Удалить главу"
+                                icon={<Icon name="trash" size={16} />}
+                                onClick={handleRemoveChapter}
                             />
                         </header>
                         <ChapterEditor
                             key={chapter.id}
                             version={scenario}
-                            setCardsVisible={setShowCards}
+                            hideCards={hideCards}
                             id={chapter.id}
                             apply={apply}
                             disabled={disabled}
@@ -273,4 +234,4 @@ export const Scenario = () => {
             </div>
         </main>
     );
-};
+}

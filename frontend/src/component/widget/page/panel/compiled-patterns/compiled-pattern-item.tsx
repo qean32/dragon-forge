@@ -5,8 +5,8 @@ import { CardGlow, CardAvatar, CardMeta, CardActionButton } from '../ui';
 
 interface Props {
     pattern: ComplitedAttributePattern;
-    onUpdate: (pattern: ComplitedAttributePattern) => void;
-    onDelete: (pattern: ComplitedAttributePattern) => void;
+    onUpdate?: (pattern: ComplitedAttributePattern) => void;
+    onDelete?: (pattern: ComplitedAttributePattern) => void;
     busy?: boolean;
 }
 
@@ -38,23 +38,27 @@ export const CompiledPatternItem = ({ pattern, onUpdate, onDelete, busy = false 
                     </CardMeta>
                 </div>
 
-                <CardActionButton
-                    onClick={() => onUpdate(pattern)}
-                    disabled={busy}
-                    ariaLabel={`Редактировать заполненный набор #${pattern.id}`}
-                    variant="edit"
-                >
-                    <EditIcon aria-hidden="true" />
-                </CardActionButton>
+                {onUpdate && (
+                    <CardActionButton
+                        onClick={() => onUpdate(pattern)}
+                        disabled={busy}
+                        ariaLabel={`Редактировать заполненный набор #${pattern.id}`}
+                        variant="edit"
+                    >
+                        <EditIcon aria-hidden="true" />
+                    </CardActionButton>
+                )}
 
-                <CardActionButton
-                    onClick={() => onDelete(pattern)}
-                    disabled={busy}
-                    ariaLabel={`Удалить заполненный набор #${pattern.id}`}
-                    variant="delete"
-                >
-                    <TrashIcon aria-hidden="true" />
-                </CardActionButton>
+                {onDelete && (
+                    <CardActionButton
+                        onClick={() => onDelete(pattern)}
+                        disabled={busy}
+                        ariaLabel={`Удалить заполненный набор #${pattern.id}`}
+                        variant="delete"
+                    >
+                        <TrashIcon aria-hidden="true" />
+                    </CardActionButton>
+                )}
             </header>
 
             <div className="relative p-4">

@@ -1,82 +1,48 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { handleRequest, type ParsedError, setDraft } from '@/lib/func';
+import { useCallback } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { setDraft } from '@/lib/func';
+import type { Scenario, ApplyScenario } from '@/model';
 import { scenarioService } from '@/service';
-import type { Scenario, ScenarioModal, ApplyScenario } from '@/model';
+import { useVersionedMutation } from './use-mutation-request';
 
-export function useScenario(initial: Scenario, initialId: number) {
-    const navigate = useNavigate();
-    const [scenario, setScenario] = useState(initial);
-
-    useEffect(() => {
-        if (initial && initial.id) setScenario(initial);
-    }, [initial]);
-    const [active, select] = useState(initialId);
-    const chapters = scenario.chapters ?? [];
-    const chapter = chapters.find((c) => c.id === active) ?? chapters[0];
-    const [modal, setModal] = useState<ScenarioModal | null>(null);
-    const [busy, setBusy] = useState(false);
-    const pending = useRef(false);
-    const [error, setError] = useState('');
-    const [conflict, setConflict] = useState(false);
-    const open = useCallback((dialog: ScenarioModal | null) => {
-        if (!pending.current) {
-            setError('');
-            setModal(dialog);
-        }
-    }, []);
-    const fail = useCallback((e: ParsedError) => {
-        setError(e.message);
-        if (e.code === 'Aborted' || e.code === 'NotFound') setConflict(true);
-    }, []);
-    const apply = useCallback<ApplyScenario>(
-        async (action) => {
-            if (pending.current || conflict) return false;
-            pending.current = true;
-            setBusy(true);
-            setError('');
-            try {
-                const next = await handleRequest({
-                    data: action,
-                    fetch: (a) => scenarioService.change(scenario, a),
-                    errcallback: fail,
-                });
-                if (!next) return false;
-                setScenario(next);
-                if (action.type === 'add') select(next.chapters?.[next.chapterCount - 1]?.id ?? 0);
-                if (action.type === 'remove') {
-                    setDraft(action.id);
-                    const index = scenario.chapters?.findIndex((c) => c.id === action.id) ?? 0;
-                    select(next.chapters?.[Math.min(index, next.chapterCount - 1)]?.id ?? 0);
-                }
-                if (action.type === 'save') setDraft(action.id);
-                setModal(null);
-                return true;
-            } finally {
-                pending.current = false;
-                setBusy(false);
-            }
-        },
-        [scenario, conflict, fail],
+export function useScenario(initial: Scenario) {
+    const [params, setParams] = useSearchParams();
+    const { value: scenario, save, deleteItem, ...status } = useVersionedMutation(
+        initial,
+        scenarioService.change,
+        scenarioService.remove,
     );
-    async function remove() {
-        if (pending.current || conflict) return;
-        pending.current = true;
-        setBusy(true);
-        try {
-            await handleRequest({
-                data: scenario,
-                fetch: scenarioService.remove,
-                errcallback: fail,
-                callback: () => {
-                    scenario.chapters?.forEach((ch) => setDraft(ch.id));
-                    navigate('/scenarios', { replace: true });
-                },
-            });
-        } finally {
-            pending.current = false;
-            setBusy(false);
-        }
-    }
-    return { scenario, chapters, chapter, select, open, modal, busy, apply, error, conflict, fail, remove };
+    const chapters = scenario.chapters ?? [];
+    const activeId = Number(params.get('chapter'));
+    const chapter = chapters.find((item) => item.id === activeId) ?? chapters[0];
+
+    const select = useCallback((id?: number) => {
+        setParams((previous) => {
+            const next = new URLSearchParams(previous);
+            if (id) next.set('chapter', String(id));
+            else next.delete('chapter');
+            return next;
+        }, { replace: true });
+    }, [setParams]);
+
+    const apply = useCallback<ApplyScenario>((action) =>
+        save(action, (next) => {
+            if (action.type === 'add') {
+                select(next.chapters?.[next.chapterCount - 1]?.id);
+            }
+            if (action.type === 'remove') {
+                setDraft(action.id);
+                const index = chapters.findIndex((item) => item.id === action.id);
+                select(next.chapters?.[index]?.id ?? next.chapters?.[index - 1]?.id);
+            }
+            if (action.type === 'save') setDraft(action.id);
+        }), [save, chapters, select]);
+
+    const remove = useCallback(async () => {
+        if (!(await deleteItem())) return false;
+        chapters.forEach(({ id }) => setDraft(id));
+        return true;
+    }, [deleteItem, chapters]);
+
+    return { scenario, chapters, chapter, select, apply, remove, ...status };
 }

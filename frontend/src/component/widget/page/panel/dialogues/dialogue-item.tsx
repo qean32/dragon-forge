@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { EditIcon, TrashIcon } from '@/assets/icon';
 import type { Dialogue } from '@/model';
-import { CardAvatar, Initial, CardActionButton } from '../ui';
+import { CardAvatar, CardMeta, Initial, CardActionButton } from '../ui';
 
 interface Props {
     dialogue: Dialogue;
@@ -25,7 +25,7 @@ export const DialogueItem = ({ dialogue, onUpdate, onDelete, busy = false }: Pro
                             {details.title}
                         </h3>
                     </Link>
-                    <p className="mt-0.5 text-xs text-text-secondary">#{id}</p>
+                    <CardMeta id={id} />
                 </div>
                 {onUpdate && (
                     <CardActionButton

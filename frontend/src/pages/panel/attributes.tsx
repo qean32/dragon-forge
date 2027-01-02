@@ -6,7 +6,7 @@ import { Layout } from '@/component/main';
 import { Button, StatBadge, PageHeader } from '@/component/ui';
 import { useMutationRequest } from '@/lib/hook';
 import { ConfirmModal, AttributePatternLoading } from '@/component/widget';
-import { handleRequest, toast_ } from '@/lib/func';
+import { handleMutation, toast_ } from '@/lib/func';
 import type { Attribute, AttributePattern } from '@/model';
 import { modeEnum } from '@/config';
 import { useAttributeStore, useModal } from '@/store';
@@ -17,7 +17,7 @@ import {
 } from '@/component/widget/page/panel/attributes';
 
 export const AttributePatterns = () => {
-    const { open, close } = useModal();
+    const { open } = useModal();
     const refetch = useAttributeStore((state) => state.refetch);
 
     const {
@@ -55,21 +55,18 @@ export const AttributePatterns = () => {
             open(ConfirmModal, {
                 title: `Удалить набор "${pattern.name}"?`,
                 variant: 'danger',
-                onConfirm: async () => {
-                    await handleRequest({
-                        data: { id: pattern.id },
-                        fetch: (d) => attributePatternService.delete(d.id),
-                        callback: () => {
-                            deleteItem(pattern);
-                            toast_('Набор атрибутов удалён');
-                        },
-                    });
-                    close();
-                    refetch();
-                },
+                onConfirm: () => handleMutation({
+                    data: { id: pattern.id },
+                    fetch: (d) => attributePatternService.delete(d.id),
+                    callback: () => {
+                        deleteItem(pattern);
+                        toast_('Набор атрибутов удалён');
+                        refetch();
+                    },
+                }),
             });
         },
-        [open, close, deleteItem, refetch],
+        [open, deleteItem, refetch],
     );
 
     const handleCreateStat = useCallback(() => {
@@ -83,24 +80,21 @@ export const AttributePatterns = () => {
             open(ConfirmModal, {
                 title: `Удалить атрибут "${attribute.name}" из набора "${pattern.name}"?`,
                 variant: 'danger',
-                onConfirm: async () => {
-                    await handleRequest({
-                        data: { id: attribute.id },
-                        fetch: (d) => attributeService.delete(d.id),
-                        callback: () => {
-                            updateItem({
-                                ...pattern,
-                                attributes: pattern.attributes?.filter((s) => s.id !== attribute.id) ?? [],
-                            });
-                            toast_('Атрибут удалён');
-                        },
-                    });
-                    close();
-                    refetch();
-                },
+                onConfirm: () => handleMutation({
+                    data: { id: attribute.id },
+                    fetch: (d) => attributeService.delete(d.id),
+                    callback: () => {
+                        updateItem({
+                            ...pattern,
+                            attributes: pattern.attributes?.filter((s) => s.id !== attribute.id) ?? [],
+                        });
+                        toast_('Атрибут удалён');
+                        refetch();
+                    },
+                }),
             });
         },
-        [open, close, updateItem, refetch],
+        [open, updateItem, refetch],
     );
 
     const handleUpdateStat = useCallback(

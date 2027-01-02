@@ -2,23 +2,21 @@ import { Icon } from '@/assets/icon';
 import { listAll, scenarioService } from '@/service';
 import { ManagementList } from './management-list';
 import { useCallback, useMemo, useState } from 'react';
-import { useMutationRequest, useDebounce } from '@/lib/hook';
-import { handleRequest, toast_ } from '@/lib/func';
+import { useMutationRequest } from '@/lib/hook';
+import { toast_ } from '@/lib/func';
 import type { Scenario } from '@/model';
 import { modeEnum } from '@/config';
 import { Layout } from '@/component/main';
 import { PageHeader, Button, StatBadge, ControlledSearch } from '@/component/ui';
-import { CardSkeleton, ConfirmModal } from '@/component/widget';
+import { CardSkeleton, ConfirmModal, confirmVersionedDelete } from '@/component/widget';
 import { ScenarioItem, RedactorScenarioModal } from '@/component/widget/page/panel/scenarios';
 import { useModal } from '@/store';
 
 export default function Scenarios() {
-    const { open, close } = useModal();
-    // useScenarioStore отсутствует. Список обновляет useMutationRequest.
-    // const refetch = useScenarioStore((state) => state.refetch);
+    const { open } = useModal();
 
     const [rawSearch, setRawSearch] = useState('');
-    const search = useDebounce(rawSearch.trim(), 250);
+    const search = rawSearch.trim();
 
     const {
         items: scenarios,
@@ -48,6 +46,7 @@ export default function Scenarios() {
                 scenarioId: scenario.id,
                 mode: modeEnum.update,
                 onSuccess: search ? refetch : updateItem,
+                onConflict: refetch,
             });
         },
         [open, updateItem, refetch, search],
@@ -58,20 +57,17 @@ export default function Scenarios() {
             open(ConfirmModal, {
                 title: `Удалить сценарий "${scenario.details.title}"?`,
                 variant: 'danger',
-                onConfirm: async () => {
-                    await handleRequest({
-                        data: { id: scenario.id, revision: scenario.revision },
-                        fetch: (d) => scenarioService.remove(d),
-                        callback: () => {
-                            deleteItem(scenario);
-                            toast_('Сценарий удалён');
-                        },
-                    });
-                    close();
-                },
+                onConfirm: () => confirmVersionedDelete({
+                    data: { id: scenario.id, revision: scenario.revision },
+                    fetch: scenarioService.remove,
+                    callback: () => {
+                        deleteItem(scenario);
+                        toast_('Сценарий удалён');
+                    },
+                }, refetch),
             });
         },
-        [open, close, deleteItem],
+        [open, deleteItem, refetch],
     );
 
     return (
@@ -99,6 +95,7 @@ export default function Scenarios() {
                 <ControlledSearch
                     value={rawSearch}
                     setValue={setRawSearch}
+                    debounceMs={250}
                     placeholder="Поиск по названию"
                 />
             </div>
@@ -109,7 +106,6 @@ export default function Scenarios() {
                 loading={loading}
                 error={error}
                 retry={refetch}
-                // Loading={ScenarioLoading} — компонент отсутствует, используем общий скелетон.
                 Loading={CardSkeleton}
                 emptyMessage={
                     search ? 'По запросу «' + search + '» ничего не найдено' : undefined
