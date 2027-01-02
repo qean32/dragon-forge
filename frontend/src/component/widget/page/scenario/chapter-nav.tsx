@@ -1,7 +1,7 @@
 import type { Chapter, ApplyScenario } from '@/model';
 import { chapterOrder, getDraft } from '@/lib/func';
-import { ScenarioIcon } from './scenario-icon';
-import { GraphIcon } from '@/component/widget/other/graph';
+import { Icon } from '@/assets/icon';
+import { Button } from '@/component/ui';
 
 interface Props {
     chapters: Chapter[];
@@ -20,6 +20,14 @@ export function ChapterNav({
     disabled,
     onCreate,
 }: Props) {
+    const handleReorder = (chapterId: number, offset: -1 | 1) => {
+        apply({
+            type: 'reorder',
+            ids: chapterOrder(chapters, chapterId, offset),
+        });
+    };
+    console.log(chapters)
+
     return (
         <nav className="chapter-nav" aria-label="Оглавление">
             <h2>
@@ -47,21 +55,17 @@ export function ChapterNav({
                                 {([-1, 1] as const).map((offset) => {
                                     const title = offset === -1 ? 'Переместить выше' : 'Переместить ниже';
                                     return (
-                                        <button
-                                            type="button"
+                                        <Button
                                             key={offset}
+                                            type="button"
+                                            variant="ghost"
+                                            size="sm"
                                             disabled={disabled || !chapters[index + offset]}
                                             title={title}
                                             aria-label={title}
-                                            onClick={() =>
-                                                apply({
-                                                    type: 'reorder',
-                                                    ids: chapterOrder(chapters, c.id, offset),
-                                                })
-                                            }
-                                        >
-                                            <ScenarioIcon name={offset === -1 ? 'up' : 'down'} size={15} />
-                                        </button>
+                                            icon={<Icon name={offset === -1 ? 'up' : 'down'} size={15} />}
+                                            onClick={() => handleReorder(c.id, offset)}
+                                        />
                                     );
                                 })}
                             </div>
@@ -69,15 +73,16 @@ export function ChapterNav({
                     </li>
                 ))}
             </ol>
-            <button
+            <Button
                 type="button"
-                className="graph-square"
+                variant="secondary"
+                size="sm"
                 disabled={disabled}
+                icon={<Icon name="plus" size={16} />}
                 onClick={onCreate}
             >
-                <GraphIcon name="plus" size={16} />
                 Добавить главу
-            </button>
+            </Button>
         </nav>
     );
 }

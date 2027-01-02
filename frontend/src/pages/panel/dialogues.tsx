@@ -10,7 +10,8 @@ import { handleRequest, toast_ } from '@/lib/func';
 import type { Dialogue } from '@/model';
 import { modeEnum } from '@/config';
 import { useModal } from '@/store';
-import { DialogueItem, RedactorDialogueModal } from '@/component/widget/page/panel/dialogues';
+import { RedactorDialogueModal } from '@/component/widget/page/panel/dialogues/modal';
+import { DialogueItem } from '@/component/widget/page/panel/dialogues/dialogue-item';
 // В проекте нет отдельного индикатора загрузки диалогов.
 // import { DialogueLoading } from '@/component/widget/skeleton/loading/dialogue-loading';
 

@@ -5,7 +5,9 @@ import { ProtectedRouteAuth } from '@/pages/protected-route';
 import { Sidebar } from './component/widget/sidebar';
 
 const Scenarios = lazy(() => import('@/pages/panel/scenarios'));
-const Scenario = lazy(() => import('@/pages/scenario'));
+const Scenario = lazy(() =>
+    import('@/pages/scenario').then((m) => ({ default: m.Scenario })),
+);
 const Dialogues = lazy(() => import('@/pages/panel/dialogues'));
 const Dialogue = lazy(() => import('@/pages/graph/dialogue'));
 const CardGraph = lazy(() => import('@/pages/graph/card-graph'));

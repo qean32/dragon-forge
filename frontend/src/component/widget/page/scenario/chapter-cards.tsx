@@ -1,10 +1,8 @@
 import { memo } from 'react';
 import { Link } from 'react-router-dom';
-import { Cover } from '@/component/ui';
+import { Button, Cover } from '@/component/ui';
 import type { CardLink, Chapter } from '@/model';
-import { GraphIcon } from '@/component/widget/other/graph';
-import { ScenarioIcon } from './scenario-icon';
-import type { ScenarioVersion } from '@/model';
+import { Icon } from '@/assets/icon';
 
 function CardCaption({ card }: { card: CardLink }) {
     return (
@@ -22,37 +20,32 @@ function CardCaption({ card }: { card: CardLink }) {
 
 interface Props {
     chapter: Chapter;
-    version: ScenarioVersion;
     disabled: boolean;
-    open: any;
-    onSuccess?: () => void;
+    onAttach: () => void;
+    onDetach: (card: CardLink) => void;
 }
 
 export const ChapterCards = memo(function ChapterCards({
     chapter,
-    version,
     disabled,
-    open,
-    onSuccess,
+    onAttach,
+    onDetach,
 }: Props) {
     return (
         <aside id="chapter-cards" aria-labelledby="chapter-cards-heading">
             <h2 id="chapter-cards-heading">Карточки главы</h2>
-            <button
+
+            <Button
                 type="button"
-                className="graph-square"
+                variant="secondary"
+                size="sm"
                 disabled={disabled}
-                onClick={() =>
-                    open(ChapterAttachModal, {
-                        chapter,
-                        version,
-                        onSuccess,
-                    })
-                }
+                icon={<Icon name="clip" />}
+                onClick={onAttach}
             >
-                <ScenarioIcon name="clip" />
                 Прикрепить
-            </button>
+            </Button>
+
             {!!chapter.cards?.length ? (
                 <ul>
                     {chapter.cards.map((card) => (
@@ -60,22 +53,16 @@ export const ChapterCards = memo(function ChapterCards({
                             <Link to={'/card/' + card.id} title={card.name}>
                                 <CardCaption card={card} />
                             </Link>
-                            <button
+                            <Button
                                 type="button"
+                                variant="ghost"
+                                size="sm"
                                 title="Открепить"
                                 disabled={disabled}
                                 aria-label={'Открепить ' + card.name}
-                                onClick={() =>
-                                    open(ChapterDetachModal, {
-                                        chapter,
-                                        card,
-                                        version,
-                                        onSuccess,
-                                    })
-                                }
-                            >
-                                <GraphIcon name="close" size={15} />
-                            </button>
+                                onClick={() => onDetach(card)}
+                                icon={<Icon name="close" size={15} />}
+                            />
                         </li>
                     ))}
                 </ul>

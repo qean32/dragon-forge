@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { memo, useCallback, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import type { ScenarioVersion, ApplyScenario } from '@/model';
@@ -6,7 +6,8 @@ import { useGetRequest, useMarkdown, type MarkdownProps } from '@/lib/hook';
 import { type ParsedError, getDraft, type Format } from '@/lib/func';
 import { scenarioService } from '@/service';
 import { GraphIcon } from '@/component/widget/other/graph';
-import { ScenarioIcon } from './scenario-icon';
+import { Icon } from '@/assets/icon';
+import { Button } from '@/component/ui';
 
 interface Props {
     id: number;
@@ -19,7 +20,6 @@ interface Props {
 
 export function ChapterEditor({ id, version, apply, disabled, fail, setCardsVisible }: Props) {
     const [message, setMessage] = useState('');
-    // Переименование, перестановка и привязка карточек не заменяют текст активного редактора.
     const { result, error, loading, refetch } = useGetRequest({
         params: id,
         fetch: (chapterId) => scenarioService.content(version, chapterId),
@@ -28,6 +28,9 @@ export function ChapterEditor({ id, version, apply, disabled, fail, setCardsVisi
             if (e.code === 'Aborted' || e.code === 'NotFound') fail(e);
         },
     });
+
+    const handleRetry = useCallback(() => refetch(), [refetch]);
+
     if (loading)
         return (
             <p role="status" className="story-notice">
@@ -38,9 +41,9 @@ export function ChapterEditor({ id, version, apply, disabled, fail, setCardsVisi
         return (
             <div className="story-notice">
                 <p role="alert">{message || 'Не удалось открыть главу'}</p>
-                <button type="button" className="graph-square" onClick={refetch}>
+                <Button type="button" variant="secondary" size="sm" onClick={handleRetry}>
                     Повторить загрузку
-                </button>
+                </Button>
                 {getDraft(id) && (
                     <label>
                         Сохранённый в памяти черновик
@@ -118,34 +121,49 @@ function MarkdownEditor(props: MarkdownProps) {
         words,
     } = useMarkdown(props);
     const writing = mode !== 'view' && !comparing;
+
+    const handleTakeServer = useCallback(() => {
+        change(base);
+        setComparing(false);
+    }, [change, base, setComparing]);
+
+    const handleContinueDraft = useCallback(() => {
+        change(text);
+        setComparing(false);
+        setMode('write');
+    }, [change, text, setComparing, setMode]);
+
     return (
         <section className="chapter-editor" aria-label="Редактор главы" onKeyDown={shortcut}>
             <div className="story-controls">
                 <div role="group" aria-label="Режим редактора">
                     {modes.map(([key, label, icon]) => (
-                        <button
-                            type="button"
+                        <Button
                             key={key}
+                            type="button"
+                            variant="ghost"
+                            size="sm"
                             disabled={comparing}
                             aria-pressed={mode === key}
+                            icon={<Icon name={icon} size={15} />}
                             onClick={() => setMode(key)}
                         >
-                            <ScenarioIcon name={icon} size={15} />
                             {label}
-                        </button>
+                        </Button>
                     ))}
                 </div>
-                <button
-                    className="graph-action"
+                <Button
                     type="button"
+                    variant="primary"
+                    size="sm"
                     title="Сохранить (Ctrl+S)"
                     aria-keyshortcuts="Control+s Meta+s"
+                    icon={<Icon name="save" size={16} />}
                     onClick={save}
                     disabled={!dirty || disabled || saving || comparing}
                 >
-                    <ScenarioIcon name="save" size={16} />
                     Сохранить
-                </button>
+                </Button>
             </div>
             {comparing ? (
                 <div className="draft-review">
@@ -159,27 +177,22 @@ function MarkdownEditor(props: MarkdownProps) {
                         <textarea readOnly value={text} />
                     </label>
                     <div>
-                        <button
+                        <Button
                             type="button"
-                            className="graph-square"
-                            onClick={() => {
-                                change(base);
-                                setComparing(false);
-                            }}
+                            variant="secondary"
+                            size="sm"
+                            onClick={handleTakeServer}
                         >
                             Взять с сервера
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                             type="button"
-                            className="graph-action"
-                            onClick={() => {
-                                change(text);
-                                setComparing(false);
-                                setMode('write');
-                            }}
+                            variant="primary"
+                            size="sm"
+                            onClick={handleContinueDraft}
                         >
                             Продолжить с черновиком
-                        </button>
+                        </Button>
                     </div>
                 </div>
             ) : (
@@ -188,16 +201,23 @@ function MarkdownEditor(props: MarkdownProps) {
                         <div className="story-source">
                             <div role="group" aria-label="Форматирование Markdown">
                                 {formats.map(([kind, label, mark]) => (
-                                    <button
+                                    <Button
                                         type="button"
+                                        variant="ghost"
+                                        size="sm"
                                         disabled={saving}
                                         key={kind}
                                         aria-label={label}
                                         title={label}
+                                        icon={
+                                            kind === 'link' ? (
+                                                <GraphIcon name="link" size={15} />
+                                            ) : undefined
+                                        }
                                         onClick={() => format(kind)}
                                     >
-                                        {kind === 'link' ? <GraphIcon name="link" size={15} /> : mark}
-                                    </button>
+                                        {kind === 'link' ? undefined : mark}
+                                    </Button>
                                 ))}
                             </div>
                             <textarea
