@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { handleRequest, type ParsedError, setDraft } from '@/lib/func';
 import { scenarioService } from '@/service';
@@ -7,6 +7,10 @@ import type { Scenario, ScenarioModal, ApplyScenario } from '@/model';
 export function useScenario(initial: Scenario, initialId: number) {
     const navigate = useNavigate();
     const [scenario, setScenario] = useState(initial);
+
+    useEffect(() => {
+        if (initial && initial.id) setScenario(initial);
+    }, [initial]);
     const [active, select] = useState(initialId);
     const chapters = scenario.chapters ?? [];
     const chapter = chapters.find((c) => c.id === active) ?? chapters[0];

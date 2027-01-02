@@ -26,7 +26,6 @@ export function ChapterNav({
             ids: chapterOrder(chapters, chapterId, offset),
         });
     };
-    console.log(chapters)
 
     return (
         <nav className="chapter-nav" aria-label="Оглавление">

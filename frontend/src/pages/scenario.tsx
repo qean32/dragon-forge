@@ -38,7 +38,6 @@ export const Scenario = () => {
     });
 
     const {
-        chapters,
         chapter,
         select,
         apply,
@@ -147,8 +146,6 @@ export const Scenario = () => {
 
     const details = scenario.details;
     const disabled = busy || conflict;
-
-    console.log(scenario)
 
     return (
         <main className="scenario-workspace">
